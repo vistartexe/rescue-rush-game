@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dsoskpfoob0ay"
-path="res://.godot/imported/AnimatedAutum.png-677a3473c43ad7f160488f074a6b81f0.ctex"
+uid="uid://gofle6qrrwa4"
+path="res://.godot/imported/bubble emotes july update.png-2302dd93c160a1a916baf068c68870e3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/animasi pohon/AnimatedTreeFree/AnimatedAutum.png"
-dest_files=["res://.godot/imported/AnimatedAutum.png-677a3473c43ad7f160488f074a6b81f0.ctex"]
+source_file="res://scenes/art/bubble emotes july update.png"
+dest_files=["res://.godot/imported/bubble emotes july update.png-2302dd93c160a1a916baf068c68870e3.ctex"]
 
 [params]
 

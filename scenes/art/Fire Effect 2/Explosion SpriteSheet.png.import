@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dpv886gu3hhbx"
-path="res://.godot/imported/fire pit.png-69da35c6dd83c397a20f567868f9feaf.ctex"
+uid="uid://b8m6boaoamo8c"
+path="res://.godot/imported/Explosion SpriteSheet.png-d4e4717c1c43cb51231f826f51218fba.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/fire pit.png"
-dest_files=["res://.godot/imported/fire pit.png-69da35c6dd83c397a20f567868f9feaf.ctex"]
+source_file="res://scenes/art/Fire Effect 2/Explosion SpriteSheet.png"
+dest_files=["res://.godot/imported/Explosion SpriteSheet.png-d4e4717c1c43cb51231f826f51218fba.ctex"]
 
 [params]
 

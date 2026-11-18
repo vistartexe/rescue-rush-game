@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://yexa1d3wnj1e"
-path="res://.godot/imported/Explosion SpriteSheet.png-09eab57dcefc6ba8e50be44318188b96.ctex"
+uid="uid://dodenn7yh37h2"
+path="res://.godot/imported/rumah hancur.png-28aa6760d523414eb60d4ea8082a7d97.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/Fire Effect 2/Explosion SpriteSheet.png"
-dest_files=["res://.godot/imported/Explosion SpriteSheet.png-09eab57dcefc6ba8e50be44318188b96.ctex"]
+source_file="res://scenes/art/rumah hancur.png"
+dest_files=["res://.godot/imported/rumah hancur.png-28aa6760d523414eb60d4ea8082a7d97.ctex"]
 
 [params]
 

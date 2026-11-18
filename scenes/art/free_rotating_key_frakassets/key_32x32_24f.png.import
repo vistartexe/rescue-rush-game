@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ptbdgp5r4lih"
-path="res://.godot/imported/Freedecorations.png-7cebfdca93546332d3fdea91667a32ae.ctex"
+uid="uid://gd3qtvlfkwvm"
+path="res://.godot/imported/key_32x32_24f.png-b5b58239cdfae44cdc11a158d5ba5f8f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/animasi pohon/AnimatedTreeFree/Freedecorations.png"
-dest_files=["res://.godot/imported/Freedecorations.png-7cebfdca93546332d3fdea91667a32ae.ctex"]
+source_file="res://scenes/art/free_rotating_key_frakassets/key_32x32_24f.png"
+dest_files=["res://.godot/imported/key_32x32_24f.png-b5b58239cdfae44cdc11a158d5ba5f8f.ctex"]
 
 [params]
 

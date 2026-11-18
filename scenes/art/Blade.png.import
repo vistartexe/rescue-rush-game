@@ -2,12 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cn3v1icikhjah"
-valid=false
+uid="uid://ckw6trivyqqhh"
+path="res://.godot/imported/Blade.png-178d49a29caf4ffdb950c556978f1baa.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
-source_file="res://art/animasi pohon/__MACOSX/AnimatedTreeFree/._AnimatedAutum.png"
+source_file="res://scenes/art/Blade.png"
+dest_files=["res://.godot/imported/Blade.png-178d49a29caf4ffdb950c556978f1baa.ctex"]
 
 [params]
 

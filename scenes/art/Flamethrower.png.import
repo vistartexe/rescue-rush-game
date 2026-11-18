@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ciageag5tjobk"
-path="res://.godot/imported/rescue_rush_npc_sheet.png-6ae8d423be816a4f9a05ee05d0f84d7f.ctex"
+uid="uid://c3vgav8xtc452"
+path="res://.godot/imported/Flamethrower.png-847e3d1a7926a46ab530a07a4a95e0dc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/rescue_rush_npc_sheet.png"
-dest_files=["res://.godot/imported/rescue_rush_npc_sheet.png-6ae8d423be816a4f9a05ee05d0f84d7f.ctex"]
+source_file="res://scenes/art/Flamethrower.png"
+dest_files=["res://.godot/imported/Flamethrower.png-847e3d1a7926a46ab530a07a4a95e0dc.ctex"]
 
 [params]
 

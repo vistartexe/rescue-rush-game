@@ -2,12 +2,12 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://biedbm1o5mt0w"
+uid="uid://cyhtb6egmdee0"
 valid=false
 
 [deps]
 
-source_file="res://art/animasi pohon/__MACOSX/AnimatedTreeFree/._Freedecorations.png"
+source_file="res://scenes/art/animasi pohon/__MACOSX/AnimatedTreeFree/._Freedecorations.png"
 
 [params]
 

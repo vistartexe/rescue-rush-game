@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bwdbf73l6g8nd"
-path="res://.godot/imported/rumah hancur.png-5306be4334a32c093f954380d7e2937c.ctex"
+uid="uid://d0drrlldq4m40"
+path="res://.godot/imported/Axe.png-78e1c814936f3345ccd7696d799336d3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/rumah hancur.png"
-dest_files=["res://.godot/imported/rumah hancur.png-5306be4334a32c093f954380d7e2937c.ctex"]
+source_file="res://scenes/art/Axe.png"
+dest_files=["res://.godot/imported/Axe.png-78e1c814936f3345ccd7696d799336d3.ctex"]
 
 [params]
 

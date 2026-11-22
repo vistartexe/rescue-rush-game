@@ -62,20 +62,20 @@ func _draw_lock_icon(parent: Control, center: Vector2) -> void:
 func _process(delta: float) -> void:
 	_time += delta
 	_grid_offset = fmod(_grid_offset + 18.0 * delta, 48.0)
-	queue_redraw() # Memicu animasi background setiap frame
+	queue_redraw()
 
 func _draw() -> void:
 	# 1. Warna dasar background biru gelap taktis
 	draw_rect(Rect2(Vector2.ZERO, Vector2(960, 540)), Color("0f1520"))
 
-	# 2. Grid taktis bergerak perlahan (efek peta radar)
+	# 2. Grid taktis bergerak perlahan
 	var grid_col := Color(0.22, 0.34, 0.50, 0.14)
 	for x in range(-48, 1008, 48):
 		draw_line(Vector2(x + _grid_offset, 0), Vector2(x + _grid_offset, 540), grid_col, 1.0)
 	for y in range(-48, 588, 48):
 		draw_line(Vector2(0, y + _grid_offset), Vector2(960, y + _grid_offset), grid_col, 1.0)
 
-	# 3. Gelombang Sonar / Radar Penyelamatan berdenyut di tengah
+	# 3. Gelombang Sonar / Radar Penyelamatan berdenyut
 	var center := Vector2(480, 275)
 	for i in range(3):
 		var progress := fmod(_time * 0.35 + i * 0.33, 1.0)
@@ -88,7 +88,7 @@ func _draw() -> void:
 	var sweep_end := center + Vector2(cos(angle), sin(angle)) * 450.0
 	draw_line(center, sweep_end, Color(0.96, 0.65, 0.14, 0.18), 2.0)
 
-	# 5. Cahaya sirene/beacon halus berkedip di pojok atas (merah & biru darurat)
+	# 5. Cahaya sirene halus berkedip di pojok atas
 	var pulse := (sin(_time * 3.0) + 1.0) * 0.5
 	draw_circle(Vector2(80, 45), 90.0, Color(0.9, 0.2, 0.2, 0.04 + pulse * 0.04))
 	draw_circle(Vector2(880, 45), 90.0, Color(0.2, 0.5, 0.95, 0.04 + (1.0 - pulse) * 0.04))
@@ -139,29 +139,31 @@ func _ready() -> void:
 	)
 	add_child(btn_lvl1)
 
-	# Potong 1 gambar rumah dari house.png agar tampil besar & jelas (bukan sprite sheet berderet)
-	if ResourceLoader.exists("res://assets/house.png"):
-		var full_tex := load("res://assets/house.png") as Texture2D
+	# Potong rumah kuning ke-3 yang sedang terbakar (indeks 2)
+	if ResourceLoader.exists("res://assets/house_kuning.png"):
+		var full_tex := load("res://assets/house_kuning.png") as Texture2D
 		var atlas := AtlasTexture.new()
 		atlas.atlas = full_tex
-		var frame_w := full_tex.get_height() # Mengambil kotak persegi pertama di kiri
-		atlas.region = Rect2(0, 0, frame_w, frame_w)
+		var cell_w := full_tex.get_width() / 6.0
+		var cell_h := full_tex.get_height()
+		atlas.region = Rect2(cell_w * 2, 0, cell_w, cell_h) # Ganti ke cell_w * 1 jika ingin gambar ke-2
 
 		var house_tex := TextureRect.new()
 		house_tex.texture = atlas
 		house_tex.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		house_tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		house_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		house_tex.position = Vector2(75, 22)
-		house_tex.size = Vector2(90, 82)
+		house_tex.position = Vector2(72, 16)
+		house_tex.size = Vector2(96, 96)
 		house_tex.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		btn_lvl1.add_child(house_tex)
 
+	# Animasi api menyala di atas atap rumah
 	if ResourceLoader.exists("res://assets/fire.png"):
 		var card_fire := AnimatedSprite2D.new()
 		card_fire.sprite_frames = Util.make_frames("res://assets/fire.png", 32, 32, [["burn", 0, 0, 4, 9.0]])
-		card_fire.position = Vector2(145, 45)
-		card_fire.scale = Vector2(1.5, 1.5)
+		card_fire.position = Vector2(128, 42)
+		card_fire.scale = Vector2(1.6, 1.6)
 		btn_lvl1.add_child(card_fire)
 		card_fire.play("burn")
 

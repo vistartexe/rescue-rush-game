@@ -2,61 +2,48 @@
 
 [ext_resource type="Script" uid="uid://dhfmq15ctwycf" path="res://scripts/level.gd" id="1_kbakr"]
 [ext_resource type="PackedScene" path="res://scenes/block.tscn" id="2_whttb"]
-[ext_resource type="PackedScene" uid="uid://hh6a4f1opohc" path="res://scenes/smoke_zone.tscn" id="4_ecxvw"]
-[ext_resource type="Texture2D" uid="uid://et7fnutyh254" path="res://assets/objects.png" id="6_twb68"]
-[ext_resource type="Texture2D" uid="uid://blnyjsgs81jfw" path="res://assets/truck.png" id="7_32a5u"]
 [ext_resource type="PackedScene" path="res://scenes/door.tscn" id="8_qimmj"]
 [ext_resource type="PackedScene" path="res://scenes/debris.tscn" id="10_vw3w6"]
 [ext_resource type="PackedScene" path="res://scenes/ladder.tscn" id="12_b7juh"]
 [ext_resource type="PackedScene" path="res://scenes/extinguisher.tscn" id="14_qgt56"]
-[ext_resource type="PackedScene" path="res://scenes/axe.tscn" id="16_eqebi"]
+[ext_resource type="PackedScene" uid="uid://bmahkkaeai12w" path="res://scenes/axe.tscn" id="16_eqebi"]
 [ext_resource type="PackedScene" path="res://scenes/key.tscn" id="17_whd20"]
 [ext_resource type="PackedScene" path="res://scenes/exit_zone.tscn" id="18_7jgmx"]
 [ext_resource type="PackedScene" path="res://scenes/fire.tscn" id="20_uyh5i"]
-[ext_resource type="PackedScene" path="res://scenes/victim_kakek.tscn" id="22_qtqsv"]
+[ext_resource type="PackedScene" uid="uid://dxxt1ylyuhjpo" path="res://scenes/victim_kakek.tscn" id="22_qtqsv"]
 [ext_resource type="PackedScene" path="res://scenes/victim_ibu.tscn" id="24_riaan"]
 [ext_resource type="PackedScene" path="res://scenes/victim_anak.tscn" id="25_g08dj"]
 [ext_resource type="PackedScene" uid="uid://ietllk3h80mo" path="res://scenes/player.tscn" id="26_s06ep"]
 [ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="28_rruc1"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xxmta"]
-atlas = ExtResource("6_twb68")
 region = Rect2(128, 64, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1ve87"]
-atlas = ExtResource("6_twb68")
 region = Rect2(160, 64, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fggmm"]
-atlas = ExtResource("6_twb68")
 region = Rect2(224, 96, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wwyva"]
-atlas = ExtResource("6_twb68")
 region = Rect2(0, 96, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dgcbh"]
-atlas = ExtResource("6_twb68")
 region = Rect2(160, 64, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r1t8k"]
-atlas = ExtResource("6_twb68")
 region = Rect2(224, 96, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cojun"]
-atlas = ExtResource("6_twb68")
 region = Rect2(128, 64, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ulm7r"]
-atlas = ExtResource("6_twb68")
 region = Rect2(160, 64, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cyse8"]
-atlas = ExtResource("6_twb68")
 region = Rect2(0, 96, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_35bf0"]
-atlas = ExtResource("7_32a5u")
 region = Rect2(0, 0, 64, 32)
 
 [node name="Level1" type="Node2D" unique_id=477521067]
@@ -165,29 +152,6 @@ position = Vector2(1296, 202)
 size = Vector2(8, 64)
 color = Color(0.290196, 0.2, 0.156863, 1)
 
-[node name="Asap" type="Node2D" parent="." unique_id=1743356882]
-
-[node name="AsapRuangTamu" parent="Asap" unique_id=1916284432 instance=ExtResource("4_ecxvw")]
-position = Vector2(420, 202)
-size = Vector2(230, 98)
-
-[node name="AsapDapur" parent="Asap" unique_id=1354273728 instance=ExtResource("4_ecxvw")]
-position = Vector2(650, 202)
-size = Vector2(650, 98)
-
-[node name="AsapBelakang" parent="Asap" unique_id=1700140066 instance=ExtResource("4_ecxvw")]
-position = Vector2(1300, 202)
-size = Vector2(484, 98)
-
-[node name="AsapKamarAnak" parent="Asap" unique_id=814765513 instance=ExtResource("4_ecxvw")]
-position = Vector2(0, 100)
-size = Vector2(800, 90)
-damage = 3.5
-
-[node name="AsapKamarTidur" parent="Asap" unique_id=736907624 instance=ExtResource("4_ecxvw")]
-position = Vector2(800, 100)
-size = Vector2(984, 90)
-
 [node name="Dekorasi" type="Node2D" parent="." unique_id=458758565]
 
 [node name="Rak1" type="Sprite2D" parent="Dekorasi" unique_id=1796589725]
@@ -285,7 +249,7 @@ position = Vector2(1160, 300)
 position = Vector2(240, 300)
 
 [node name="Kapak" parent="Objek" unique_id=2084709052 instance=ExtResource("16_eqebi")]
-position = Vector2(470, 300)
+position = Vector2(471, 293)
 
 [node name="Kunci" parent="Objek" unique_id=1607570742 instance=ExtResource("17_whd20")]
 position = Vector2(900, 300)
@@ -322,6 +286,9 @@ position = Vector2(1350, 190)
 [node name="Kakek" parent="Korban" unique_id=52761845 instance=ExtResource("22_qtqsv")]
 position = Vector2(1600, 300)
 
+[node name="Ayah" parent="Korban" unique_id=1938408468 instance=ExtResource("22_qtqsv")]
+position = Vector2(821, 301)
+
 [node name="Ibu" parent="Korban" unique_id=1480605555 instance=ExtResource("24_riaan")]
 position = Vector2(1500, 190)
 
@@ -329,6 +296,6 @@ position = Vector2(1500, 190)
 position = Vector2(260, 190)
 
 [node name="Player" parent="." unique_id=38189961 instance=ExtResource("26_s06ep")]
-position = Vector2(300, 300)
+position = Vector2(287, 301)
 
 [node name="HUD" parent="." unique_id=263704862 instance=ExtResource("28_rruc1")]

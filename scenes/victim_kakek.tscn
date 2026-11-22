@@ -1,45 +1,45 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene format=3 uid="uid://dxxt1ylyuhjpo"]
 
-[ext_resource type="Script" path="res://scripts/victim.gd" id="1_rml3f"]
-[ext_resource type="Texture2D" path="res://assets/npc.png" id="2_d0gv1"]
+[ext_resource type="Script" uid="uid://cfqud8e0ca7fq" path="res://scripts/victim.gd" id="1_rml3f"]
+[ext_resource type="Texture2D" uid="uid://bxiig0cul2it8" path="res://assets/rescue_rush_npc_sheet.png" id="2_fho0l"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_1ibr1"]
-atlas = ExtResource("2_d0gv1")
-region = Rect2(160, 0, 40, 40)
+[sub_resource type="AtlasTexture" id="AtlasTexture_t3gol"]
+atlas = ExtResource("2_fho0l")
+region = Rect2(200, 200, 40, 40)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_adiqo"]
-atlas = ExtResource("2_d0gv1")
-region = Rect2(200, 0, 40, 40)
+[sub_resource type="AtlasTexture" id="AtlasTexture_urs3p"]
+atlas = ExtResource("2_fho0l")
+region = Rect2(160, 200, 40, 40)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_a5bld"]
-atlas = ExtResource("2_d0gv1")
+[sub_resource type="AtlasTexture" id="AtlasTexture_lbe2w"]
+atlas = ExtResource("2_fho0l")
 region = Rect2(0, 0, 40, 40)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_f5luj"]
-atlas = ExtResource("2_d0gv1")
+[sub_resource type="AtlasTexture" id="AtlasTexture_xek74"]
+atlas = ExtResource("2_fho0l")
 region = Rect2(40, 0, 40, 40)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_dhmfk"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_1ibr1")
+"texture": SubResource("AtlasTexture_t3gol")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_adiqo")
+"texture": SubResource("AtlasTexture_urs3p")
 }],
-"loop": true,
+"loop": 1,
 "name": &"faint",
 "speed": 2.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_a5bld")
+"texture": SubResource("AtlasTexture_lbe2w")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_f5luj")
+"texture": SubResource("AtlasTexture_xek74")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 2.0
 }]
@@ -47,19 +47,19 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_imgdc"]
 size = Vector2(34, 16)
 
-[node name="VictimKakek" type="Area2D"]
+[node name="VictimKakek" type="Area2D" unique_id=1528834362]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("1_rml3f")
 victim_name = "Kakek"
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1972470433]
 sprite_frames = SubResource("SpriteFrames_dhmfk")
 animation = &"faint"
 autoplay = "faint"
 centered = false
 offset = Vector2(-20, -39)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=745128207]
 position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_imgdc")

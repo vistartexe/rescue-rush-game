@@ -1,7 +1,7 @@
-[gd_scene load_steps=23 format=3]
+[gd_scene format=3 uid="uid://ietllk3h80mo"]
 
-[ext_resource type="Script" path="res://scripts/player.gd" id="1_gn85u"]
-[ext_resource type="Texture2D" path="res://assets/firefighter.png" id="2_37ooc"]
+[ext_resource type="Script" uid="uid://dgg7y7ri0hf72" path="res://scripts/player.gd" id="1_gn85u"]
+[ext_resource type="Texture2D" uid="uid://c8jdcehssos0x" path="res://assets/firefighter.png" id="2_37ooc"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1yf4b"]
 atlas = ExtResource("2_37ooc")
@@ -94,7 +94,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gvnah")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 6.0
 }, {
@@ -117,7 +117,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_x45k1")
 }],
-"loop": true,
+"loop": 1,
 "name": &"run",
 "speed": 10.0
 }, {
@@ -128,7 +128,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_bfy5h")
 }],
-"loop": true,
+"loop": 1,
 "name": &"spray",
 "speed": 8.0
 }]
@@ -142,42 +142,42 @@ radius = 22.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0cdoq"]
 size = Vector2(64, 22)
 
-[node name="Player" type="CharacterBody2D"]
+[node name="Player" type="CharacterBody2D" unique_id=123343606]
 collision_layer = 2
 script = ExtResource("1_gn85u")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1724955919]
 sprite_frames = SubResource("SpriteFrames_a3fac")
 animation = &"idle"
 centered = false
 offset = Vector2(-16, -31)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2113504757]
 position = Vector2(0, -13)
 shape = SubResource("RectangleShape2D_tk2qq")
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=520095857]
 position = Vector2(0, -30)
 zoom = Vector2(2.4, 2.4)
 position_smoothing_enabled = true
 
-[node name="Interactor" type="Area2D" parent="."]
+[node name="Interactor" type="Area2D" parent="." unique_id=674924108]
 collision_layer = 0
 collision_mask = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactor"]
-position = Vector2(0, -14)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactor" unique_id=400785625]
+position = Vector2(2, -14)
 shape = SubResource("CircleShape2D_lp8bm")
 
-[node name="SprayArea" type="Area2D" parent="."]
+[node name="SprayArea" type="Area2D" parent="." unique_id=1281003099]
 collision_layer = 0
 collision_mask = 8
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SprayArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SprayArea" unique_id=629262157]
 position = Vector2(38, -14)
 shape = SubResource("RectangleShape2D_0cdoq")
 
-[node name="Water" type="CPUParticles2D" parent="SprayArea"]
+[node name="Water" type="CPUParticles2D" parent="SprayArea" unique_id=1461489552]
 position = Vector2(16, -14)
 emitting = false
 amount = 28

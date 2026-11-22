@@ -1,0 +1,212 @@
+extends Control
+
+const Util = preload("res://scripts/util.gd")
+
+var _time := 0.0
+var _grid_offset := 0.0
+
+func _make_style(bg_col: Color, border_col: Color, border_w: int = 3, shadow_col: Color = Color(0, 0, 0, 0), shadow_size: int = 0) -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = bg_col
+	sb.border_color = border_col
+	sb.set_border_width_all(border_w)
+	sb.set_corner_radius_all(6)
+	if shadow_size > 0:
+		sb.shadow_color = shadow_col
+		sb.shadow_size = shadow_size
+	return sb
+
+func _label(parent: Node, text: String, pos: Vector2, sz: Vector2, font_sz: int, col: Color = Color.WHITE) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.position = pos
+	l.size = sz
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.add_theme_font_size_override("font_size", font_sz)
+	l.add_theme_color_override("font_color", col)
+	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.85))
+	l.add_theme_constant_override("shadow_offset_x", 2)
+	l.add_theme_constant_override("shadow_offset_y", 2)
+	parent.add_child(l)
+	return l
+
+func _draw_lock_icon(parent: Control, center: Vector2) -> void:
+	var shackle := Panel.new()
+	shackle.position = center + Vector2(-14, -26)
+	shackle.size = Vector2(28, 22)
+	shackle.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var s_sb := StyleBoxFlat.new()
+	s_sb.bg_color = Color(0, 0, 0, 0)
+	s_sb.border_color = Color("7b8494")
+	s_sb.set_border_width_all(5)
+	s_sb.corner_radius_top_left = 12
+	s_sb.corner_radius_top_right = 12
+	shackle.add_theme_stylebox_override("panel", s_sb)
+	parent.add_child(shackle)
+
+	var body := ColorRect.new()
+	body.color = Color("7b8494")
+	body.position = center + Vector2(-20, -8)
+	body.size = Vector2(40, 30)
+	body.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(body)
+
+	var keyhole := ColorRect.new()
+	keyhole.color = Color("191e29")
+	keyhole.position = center + Vector2(-4, 2)
+	keyhole.size = Vector2(8, 12)
+	keyhole.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(keyhole)
+
+func _process(delta: float) -> void:
+	_time += delta
+	_grid_offset = fmod(_grid_offset + 18.0 * delta, 48.0)
+	queue_redraw() # Memicu animasi background setiap frame
+
+func _draw() -> void:
+	# 1. Warna dasar background biru gelap taktis
+	draw_rect(Rect2(Vector2.ZERO, Vector2(960, 540)), Color("0f1520"))
+
+	# 2. Grid taktis bergerak perlahan (efek peta radar)
+	var grid_col := Color(0.22, 0.34, 0.50, 0.14)
+	for x in range(-48, 1008, 48):
+		draw_line(Vector2(x + _grid_offset, 0), Vector2(x + _grid_offset, 540), grid_col, 1.0)
+	for y in range(-48, 588, 48):
+		draw_line(Vector2(0, y + _grid_offset), Vector2(960, y + _grid_offset), grid_col, 1.0)
+
+	# 3. Gelombang Sonar / Radar Penyelamatan berdenyut di tengah
+	var center := Vector2(480, 275)
+	for i in range(3):
+		var progress := fmod(_time * 0.35 + i * 0.33, 1.0)
+		var radius := progress * 460.0
+		var alpha := (1.0 - progress) * 0.25
+		draw_arc(center, radius, 0, TAU, 64, Color(0.96, 0.65, 0.14, alpha), 2.0)
+
+	# 4. Garis sapuan radar berputar pelan
+	var angle := _time * 0.8
+	var sweep_end := center + Vector2(cos(angle), sin(angle)) * 450.0
+	draw_line(center, sweep_end, Color(0.96, 0.65, 0.14, 0.18), 2.0)
+
+	# 5. Cahaya sirene/beacon halus berkedip di pojok atas (merah & biru darurat)
+	var pulse := (sin(_time * 3.0) + 1.0) * 0.5
+	draw_circle(Vector2(80, 45), 90.0, Color(0.9, 0.2, 0.2, 0.04 + pulse * 0.04))
+	draw_circle(Vector2(880, 45), 90.0, Color(0.2, 0.5, 0.95, 0.04 + (1.0 - pulse) * 0.04))
+
+func _ready() -> void:
+	# Partikel cahaya melayang halus
+	var dust := CPUParticles2D.new()
+	dust.position = Vector2(480, 270)
+	dust.amount = 30
+	dust.lifetime = 5.0
+	dust.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	dust.emission_rect_extents = Vector2(480, 270)
+	dust.direction = Vector2(0, -1)
+	dust.spread = 180.0
+	dust.gravity = Vector2(0, -5)
+	dust.initial_velocity_min = 8.0
+	dust.initial_velocity_max = 22.0
+	dust.scale_amount_min = 2.0
+	dust.scale_amount_max = 3.5
+	dust.color = Color(0.96, 0.75, 0.3, 0.4)
+	add_child(dust)
+
+	# Judul & Karakter Penyelamat
+	_label(self, "PILIH MISI", Vector2(0, 48), Vector2(960, 65), 50, Color("f5a623"))
+	_label(self, "Pilih operasi penyelamatan yang ingin dijalankan", Vector2(0, 112), Vector2(960, 32), 19, Color("c8d0dc"))
+
+	if ResourceLoader.exists("res://assets/firefighter.png"):
+		var rescuer_frames := Util.make_frames("res://assets/firefighter.png", 32, 32, [["idle", 0, 0, 8, 6.0]])
+		var icon_left := AnimatedSprite2D.new()
+		icon_left.sprite_frames = rescuer_frames
+		icon_left.position = Vector2(305, 78)
+		icon_left.scale = Vector2(2.0, 2.0)
+		add_child(icon_left)
+		icon_left.play("idle")
+
+	# Kartu TAHAP 1 (Aktif)
+	var btn_lvl1 := Button.new()
+	btn_lvl1.position = Vector2(215, 175)
+	btn_lvl1.size = Vector2(240, 210)
+	var sb1_normal := _make_style(Color(0.11, 0.14, 0.20, 0.92), Color("f5a623"), 4, Color(0.96, 0.65, 0.14, 0.3), 14)
+	var sb1_hover := _make_style(Color(0.15, 0.19, 0.26, 0.96), Color("ffd166"), 4, Color(1.0, 0.82, 0.4, 0.55), 18)
+	btn_lvl1.add_theme_stylebox_override("normal", sb1_normal)
+	btn_lvl1.add_theme_stylebox_override("hover", sb1_hover)
+	btn_lvl1.add_theme_stylebox_override("focus", sb1_hover)
+	btn_lvl1.add_theme_stylebox_override("pressed", sb1_normal)
+	btn_lvl1.pressed.connect(func():
+		get_tree().change_scene_to_file("res://scenes/cutscene_intro.tscn")
+	)
+	add_child(btn_lvl1)
+
+	# Potong 1 gambar rumah dari house.png agar tampil besar & jelas (bukan sprite sheet berderet)
+	if ResourceLoader.exists("res://assets/house.png"):
+		var full_tex := load("res://assets/house.png") as Texture2D
+		var atlas := AtlasTexture.new()
+		atlas.atlas = full_tex
+		var frame_w := full_tex.get_height() # Mengambil kotak persegi pertama di kiri
+		atlas.region = Rect2(0, 0, frame_w, frame_w)
+
+		var house_tex := TextureRect.new()
+		house_tex.texture = atlas
+		house_tex.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		house_tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		house_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		house_tex.position = Vector2(75, 22)
+		house_tex.size = Vector2(90, 82)
+		house_tex.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		btn_lvl1.add_child(house_tex)
+
+	if ResourceLoader.exists("res://assets/fire.png"):
+		var card_fire := AnimatedSprite2D.new()
+		card_fire.sprite_frames = Util.make_frames("res://assets/fire.png", 32, 32, [["burn", 0, 0, 4, 9.0]])
+		card_fire.position = Vector2(145, 45)
+		card_fire.scale = Vector2(1.5, 1.5)
+		btn_lvl1.add_child(card_fire)
+		card_fire.play("burn")
+
+	_label(btn_lvl1, "TAHAP 1", Vector2(0, 122), Vector2(240, 32), 24, Color.WHITE)
+	_label(btn_lvl1, "Rumah Terbakar", Vector2(0, 154), Vector2(240, 28), 18, Color("f5a623"))
+	btn_lvl1.grab_focus()
+
+	# Kartu TAHAP 2 (Terkunci)
+	var lvl2_exists := ResourceLoader.exists("res://scenes/level_2.tscn")
+	var btn_lvl2 := Button.new()
+	btn_lvl2.position = Vector2(505, 175)
+	btn_lvl2.size = Vector2(240, 210)
+	var sb2 := _make_style(Color(0.10, 0.12, 0.16, 0.88), Color("4a5363"), 3)
+	btn_lvl2.add_theme_stylebox_override("normal", sb2)
+	btn_lvl2.add_theme_stylebox_override("disabled", sb2)
+	btn_lvl2.add_theme_stylebox_override("hover", sb2)
+	btn_lvl2.disabled = not lvl2_exists
+	btn_lvl2.pressed.connect(func():
+		if lvl2_exists:
+			get_tree().change_scene_to_file("res://scenes/level_2.tscn")
+	)
+	add_child(btn_lvl2)
+
+	_draw_lock_icon(btn_lvl2, Vector2(120, 68))
+	_label(btn_lvl2, "TAHAP 2", Vector2(0, 122), Vector2(240, 32), 24, Color("7b8494"))
+	_label(btn_lvl2, "(Misi Berikutnya)", Vector2(0, 154), Vector2(240, 28), 17, Color("5c6473"))
+
+	# Tombol KEMBALI
+	var btn_back := Button.new()
+	btn_back.text = "KEMBALI"
+	btn_back.position = Vector2(370, 430)
+	btn_back.size = Vector2(220, 52)
+	btn_back.add_theme_font_size_override("font_size", 22)
+	btn_back.add_theme_color_override("font_color", Color.WHITE)
+	var sb_back_n := _make_style(Color("2b3547"), Color("6c7a94"), 3)
+	var sb_back_h := _make_style(Color("3a475e"), Color("9eb0cf"), 3)
+	btn_back.add_theme_stylebox_override("normal", sb_back_n)
+	btn_back.add_theme_stylebox_override("hover", sb_back_h)
+	btn_back.add_theme_stylebox_override("focus", sb_back_h)
+	btn_back.add_theme_stylebox_override("pressed", sb_back_n)
+	btn_back.pressed.connect(func():
+		get_tree().change_scene_to_file("res://scenes/menu.tscn")
+	)
+	add_child(btn_back)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+		get_tree().change_scene_to_file("res://scenes/menu.tscn")

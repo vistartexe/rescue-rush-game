@@ -37,7 +37,7 @@ func _ready() -> void:
 	b.grab_focus()
 
 func _start() -> void:
-	get_tree().change_scene_to_file("res://scenes/cutscene_intro.tscn")
+	get_tree().change_scene_to_file("res://scenes/level_select.tscn")
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and (event.keycode == KEY_ENTER or event.keycode == KEY_SPACE):

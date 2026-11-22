@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/smoke_zone.gd" id="1_0nyp3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_514uy"]
+size = Vector2(256, 96)
+
+[node name="Smoke_Zone" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_0nyp3")
+size = Vector2(256, 96)
+damage = 5.0
+crouch_damage = 1.2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(128, 48)
+shape = SubResource("RectangleShape2D_514uy")

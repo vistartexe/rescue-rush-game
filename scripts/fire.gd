@@ -1,0 +1,32 @@
+extends Area2D
+# Api: melukai pemain bila disentuh. Padamkan dengan APAR (tahan F).
+
+signal extinguished
+@export var health := 2.5
+var out := false
+
+func _ready() -> void:
+	add_to_group("fire")
+	collision_layer = 8
+	collision_mask = 2
+	$AnimatedSprite2D.play("burn")
+	$AnimatedSprite2D.frame = randi() % 5
+
+func spray(delta: float) -> void:
+	if out:
+		return
+	health -= delta
+	$AnimatedSprite2D.scale = Vector2.ONE * clampf(health / 2.5, 0.3, 1.0)
+	if health <= 0.0:
+		out = true
+		extinguished.emit()
+		var tw := create_tween()
+		tw.tween_property(self, "modulate:a", 0.0, 0.4)
+		tw.tween_callback(queue_free)
+
+func _physics_process(delta: float) -> void:
+	if out:
+		return
+	for b in get_overlapping_bodies():
+		if b.is_in_group("player"):
+			b.hurt(30.0 * delta)

@@ -1,0 +1,65 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/victim.gd" id="1_rml3f"]
+[ext_resource type="Texture2D" path="res://assets/npc.png" id="2_d0gv1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ibr1"]
+atlas = ExtResource("2_d0gv1")
+region = Rect2(160, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_adiqo"]
+atlas = ExtResource("2_d0gv1")
+region = Rect2(200, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a5bld"]
+atlas = ExtResource("2_d0gv1")
+region = Rect2(0, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f5luj"]
+atlas = ExtResource("2_d0gv1")
+region = Rect2(40, 0, 40, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dhmfk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ibr1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_adiqo")
+}],
+"loop": true,
+"name": &"faint",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a5bld")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f5luj")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 2.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_imgdc"]
+size = Vector2(34, 16)
+
+[node name="VictimKakek" type="Area2D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_rml3f")
+victim_name = "Kakek"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_dhmfk")
+animation = &"faint"
+autoplay = "faint"
+centered = false
+offset = Vector2(-20, -39)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_imgdc")

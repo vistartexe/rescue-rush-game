@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/door.gd" id="1_5kkwl"]
+[ext_resource type="Texture2D" path="res://assets/objects.png" id="2_vkgfa"]
+[ext_resource type="Script" path="res://scripts/interact_proxy.gd" id="3_or63r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i5qsr"]
+size = Vector2(10, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0h858"]
+size = Vector2(34, 36)
+
+[node name="Door" type="Node2D"]
+script = ExtResource("1_5kkwl")
+locked = false
+kick_to_open = false
+hits_needed = 3
+start_open = false
+
+[node name="Body" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body"]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_i5qsr")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_vkgfa")
+centered = false
+offset = Vector2(-16, -31)
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="InteractArea" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("3_or63r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea"]
+position = Vector2(0, -18)
+shape = SubResource("RectangleShape2D_0h858")

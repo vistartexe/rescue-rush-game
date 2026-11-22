@@ -1,0 +1,504 @@
+[gd_scene load_steps=40 format=3]
+
+[ext_resource type="Script" path="res://scripts/level.gd" id="1_kbakr"]
+[ext_resource type="PackedScene" path="res://scenes/block.tscn" id="2_whttb"]
+[ext_resource type="Script" path="res://scripts/block.gd" id="3_nr6fa"]
+[ext_resource type="PackedScene" path="res://scenes/smoke_zone.tscn" id="4_ecxvw"]
+[ext_resource type="Script" path="res://scripts/smoke_zone.gd" id="5_2jqsn"]
+[ext_resource type="Texture2D" path="res://assets/objects.png" id="6_twb68"]
+[ext_resource type="Texture2D" path="res://assets/truck.png" id="7_32a5u"]
+[ext_resource type="PackedScene" path="res://scenes/door.tscn" id="8_qimmj"]
+[ext_resource type="Script" path="res://scripts/door.gd" id="9_5q0y0"]
+[ext_resource type="PackedScene" path="res://scenes/debris.tscn" id="10_vw3w6"]
+[ext_resource type="Script" path="res://scripts/debris.gd" id="11_tsr51"]
+[ext_resource type="PackedScene" path="res://scenes/ladder.tscn" id="12_b7juh"]
+[ext_resource type="Script" path="res://scripts/ladder.gd" id="13_mgwfs"]
+[ext_resource type="PackedScene" path="res://scenes/extinguisher.tscn" id="14_qgt56"]
+[ext_resource type="Script" path="res://scripts/pickup.gd" id="15_pr7bd"]
+[ext_resource type="PackedScene" path="res://scenes/axe.tscn" id="16_eqebi"]
+[ext_resource type="PackedScene" path="res://scenes/key.tscn" id="17_whd20"]
+[ext_resource type="PackedScene" path="res://scenes/exit_zone.tscn" id="18_7jgmx"]
+[ext_resource type="Script" path="res://scripts/exit_zone.gd" id="19_35em2"]
+[ext_resource type="PackedScene" path="res://scenes/fire.tscn" id="20_uyh5i"]
+[ext_resource type="Script" path="res://scripts/fire.gd" id="21_uo3fy"]
+[ext_resource type="PackedScene" path="res://scenes/victim_kakek.tscn" id="22_qtqsv"]
+[ext_resource type="Script" path="res://scripts/victim.gd" id="23_x3sqv"]
+[ext_resource type="PackedScene" path="res://scenes/victim_ibu.tscn" id="24_riaan"]
+[ext_resource type="PackedScene" path="res://scenes/victim_anak.tscn" id="25_g08dj"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="26_s06ep"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="27_p6vt5"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="28_rruc1"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="29_ja0r3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xxmta"]
+atlas = ExtResource("6_twb68")
+region = Rect2(128, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ve87"]
+atlas = ExtResource("6_twb68")
+region = Rect2(160, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fggmm"]
+atlas = ExtResource("6_twb68")
+region = Rect2(224, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wwyva"]
+atlas = ExtResource("6_twb68")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dgcbh"]
+atlas = ExtResource("6_twb68")
+region = Rect2(160, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r1t8k"]
+atlas = ExtResource("6_twb68")
+region = Rect2(224, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cojun"]
+atlas = ExtResource("6_twb68")
+region = Rect2(128, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ulm7r"]
+atlas = ExtResource("6_twb68")
+region = Rect2(160, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cyse8"]
+atlas = ExtResource("6_twb68")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_35bf0"]
+atlas = ExtResource("7_32a5u")
+region = Rect2(0, 0, 64, 32)
+
+[node name="Level1" type="Node2D"]
+script = ExtResource("1_kbakr")
+next_scene = "res://scenes/cutscene_end.tscn"
+level_rect = Rect2(-420, 0, 2240, 340)
+rescue_spot = Vector2(-90, 300)
+
+[node name="Latar" type="Node2D" parent="."]
+
+[node name="Langit" type="StaticBody2D" parent="Latar" instance=ExtResource("2_whttb")]
+z_index = -20
+position = Vector2(-420, 0)
+collision_mask = 0
+script = ExtResource("3_nr6fa")
+size = Vector2(2240, 340)
+color = Color(0.0784314, 0.0941176, 0.180392, 1)
+solid = false
+
+[node name="RuangTamu" type="StaticBody2D" parent="Latar" instance=ExtResource("2_whttb")]
+z_index = -10
+position = Vector2(0, 202)
+collision_mask = 0
+script = ExtResource("3_nr6fa")
+size = Vector2(650, 98)
+color = Color(0.709804, 0.603922, 0.470588, 1)
+solid = false
+
+[node name="Dapur" type="StaticBody2D" parent="Latar" instance=ExtResource("2_whttb")]
+z_index = -10
+position = Vector2(650, 202)
+collision_mask = 0
+script = ExtResource("3_nr6fa")
+size = Vector2(650, 98)
+color = Color(0.784314, 0.737255, 0.627451, 1)
+solid = false
+
+[node name="RuangBelakang" type="StaticBody2D" parent="Latar" instance=ExtResource("2_whttb")]
+z_index = -10
+position = Vector2(1300, 202)
+collision_mask = 0
+script = ExtResource("3_nr6fa")
+size = Vector2(484, 98)
+color = Color(0.658824, 0.596078, 0.501961, 1)
+solid = false
+
+[node name="KamarAnak" type="StaticBody2D" parent="Latar" instance=ExtResource("2_whttb")]
+z_index = -10
+position = Vector2(0, 100)
+collision_mask = 0
+script = ExtResource("3_nr6fa")
+size = Vector2(800, 90)
+color = Color(0.65098, 0.541176, 0.596078, 1)
+solid = false
+
+[node name="KamarTidur" type="StaticBody2D" parent="Latar" instance=ExtResource("2_whttb")]
+z_index = -10
+position = Vector2(800, 100)
+collision_mask = 0
+script = ExtResource("3_nr6fa")
+size = Vector2(984, 90)
+color = Color(0.54902, 0.501961, 0.596078, 1)
+solid = false
+
+[node name="Struktur" type="Node2D" parent="."]
+
+[node name="LantaiBawah" type="StaticBody2D" parent="Struktur" instance=ExtResource("2_whttb")]
+position = Vector2(0, 300)
+collision_mask = 0
+script = ExtResource("3_nr6fa")
+size = Vector2(1800, 40)
+color = Color(0.415686, 0.290196, 0.219608, 1)
+solid = true
+
+[node name="Halaman" type="StaticBody2D" parent="Struktur" instance=ExtResource("2_whttb")]
+position = Vector2(-420, 300)
+collision_mask = 0
+script = ExtResource("3_nr6fa")
+size = Vector2(420, 40)
+color = Color(0.227451, 0.415686, 0.227451, 1)
+solid = true
+
+[node name="LantaiAtasKiri" type="StaticBody2D" parent="Struktur" instance=ExtResource("2_whttb")]
+position = Vector2(0, 190)
+collision_mask = 0
+script = ExtResource("3_nr6fa")
+size = Vector2(1136, 12)
+color = Color(0.415686, 0.290196, 0.219608, 1)
+solid = true
+
+[node name="LantaiAtasKanan" type="StaticBody2D" parent="Struktur" instance=ExtResource("2_whttb")]
+position = Vector2(1184, 190)
+collision_mask = 0
+script = ExtResource("3_nr6fa")
+size = Vector2(616, 12)
+color = Color(0.415686, 0.290196, 0.219608, 1)
+solid = true
+
+[node name="Atap" type="StaticBody2D" parent="Struktur" instance=ExtResource("2_whttb")]
+position = Vector2(0, 84)
+collision_mask = 0
+script = ExtResource("3_nr6fa")
+size = Vector2(1800, 16)
+color = Color(0.478431, 0.203922, 0.188235, 1)
+solid = true
+
+[node name="DindingKanan" type="StaticBody2D" parent="Struktur" instance=ExtResource("2_whttb")]
+position = Vector2(1784, 84)
+collision_mask = 0
+script = ExtResource("3_nr6fa")
+size = Vector2(16, 216)
+color = Color(0.290196, 0.2, 0.156863, 1)
+solid = true
+
+[node name="DindingKiriAtas" type="StaticBody2D" parent="Struktur" instance=ExtResource("2_whttb")]
+position = Vector2(0, 84)
+collision_mask = 0
+script = ExtResource("3_nr6fa")
+size = Vector2(16, 118)
+color = Color(0.290196, 0.2, 0.156863, 1)
+solid = true
+
+[node name="BatasKiri" type="StaticBody2D" parent="Struktur" instance=ExtResource("2_whttb")]
+position = Vector2(-440, -100)
+collision_mask = 0
+script = ExtResource("3_nr6fa")
+size = Vector2(20, 500)
+color = Color(0, 0, 0, 0)
+solid = true
+
+[node name="BatasKanan" type="StaticBody2D" parent="Struktur" instance=ExtResource("2_whttb")]
+position = Vector2(1800, -100)
+collision_mask = 0
+script = ExtResource("3_nr6fa")
+size = Vector2(20, 500)
+color = Color(0, 0, 0, 0)
+solid = true
+
+[node name="AmbangPintuDobrak" type="StaticBody2D" parent="Struktur" instance=ExtResource("2_whttb")]
+position = Vector2(646, 202)
+collision_mask = 0
+script = ExtResource("3_nr6fa")
+size = Vector2(8, 64)
+color = Color(0.290196, 0.2, 0.156863, 1)
+solid = true
+
+[node name="AmbangPintuKunci" type="StaticBody2D" parent="Struktur" instance=ExtResource("2_whttb")]
+position = Vector2(796, 100)
+collision_mask = 0
+script = ExtResource("3_nr6fa")
+size = Vector2(8, 58)
+color = Color(0.290196, 0.2, 0.156863, 1)
+solid = true
+
+[node name="AmbangBalok" type="StaticBody2D" parent="Struktur" instance=ExtResource("2_whttb")]
+position = Vector2(1296, 202)
+collision_mask = 0
+script = ExtResource("3_nr6fa")
+size = Vector2(8, 64)
+color = Color(0.290196, 0.2, 0.156863, 1)
+solid = true
+
+[node name="Asap" type="Node2D" parent="."]
+
+[node name="AsapRuangTamu" type="Area2D" parent="Asap" instance=ExtResource("4_ecxvw")]
+position = Vector2(420, 202)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("5_2jqsn")
+size = Vector2(230, 98)
+damage = 5.0
+crouch_damage = 1.2
+
+[node name="AsapDapur" type="Area2D" parent="Asap" instance=ExtResource("4_ecxvw")]
+position = Vector2(650, 202)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("5_2jqsn")
+size = Vector2(650, 98)
+damage = 5.0
+crouch_damage = 1.2
+
+[node name="AsapBelakang" type="Area2D" parent="Asap" instance=ExtResource("4_ecxvw")]
+position = Vector2(1300, 202)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("5_2jqsn")
+size = Vector2(484, 98)
+damage = 5.0
+crouch_damage = 1.2
+
+[node name="AsapKamarAnak" type="Area2D" parent="Asap" instance=ExtResource("4_ecxvw")]
+position = Vector2(0, 100)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("5_2jqsn")
+size = Vector2(800, 90)
+damage = 3.5
+crouch_damage = 1.2
+
+[node name="AsapKamarTidur" type="Area2D" parent="Asap" instance=ExtResource("4_ecxvw")]
+position = Vector2(800, 100)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("5_2jqsn")
+size = Vector2(984, 90)
+damage = 5.0
+crouch_damage = 1.2
+
+[node name="Dekorasi" type="Node2D" parent="."]
+
+[node name="Rak1" type="Sprite2D" parent="Dekorasi"]
+z_index = -5
+position = Vector2(120, 300)
+texture = SubResource("AtlasTexture_xxmta")
+centered = false
+offset = Vector2(-16, -31)
+
+[node name="Meja1" type="Sprite2D" parent="Dekorasi"]
+z_index = -5
+position = Vector2(170, 300)
+texture = SubResource("AtlasTexture_1ve87")
+centered = false
+offset = Vector2(-16, -31)
+
+[node name="Kursi1" type="Sprite2D" parent="Dekorasi"]
+z_index = -5
+position = Vector2(205, 300)
+texture = SubResource("AtlasTexture_fggmm")
+centered = false
+offset = Vector2(-16, -31)
+
+[node name="Gorden1" type="Sprite2D" parent="Dekorasi"]
+z_index = -5
+position = Vector2(560, 300)
+texture = SubResource("AtlasTexture_wwyva")
+centered = false
+offset = Vector2(-16, -31)
+
+[node name="MejaDapur" type="Sprite2D" parent="Dekorasi"]
+z_index = -5
+position = Vector2(860, 300)
+texture = SubResource("AtlasTexture_dgcbh")
+centered = false
+offset = Vector2(-16, -31)
+
+[node name="KursiDapur" type="Sprite2D" parent="Dekorasi"]
+z_index = -5
+position = Vector2(895, 300)
+texture = SubResource("AtlasTexture_r1t8k")
+centered = false
+offset = Vector2(-16, -31)
+
+[node name="RakAtas" type="Sprite2D" parent="Dekorasi"]
+z_index = -5
+position = Vector2(90, 190)
+texture = SubResource("AtlasTexture_cojun")
+centered = false
+offset = Vector2(-16, -31)
+
+[node name="MejaAtas" type="Sprite2D" parent="Dekorasi"]
+z_index = -5
+position = Vector2(560, 190)
+texture = SubResource("AtlasTexture_ulm7r")
+centered = false
+offset = Vector2(-16, -31)
+
+[node name="GordenAtas" type="Sprite2D" parent="Dekorasi"]
+z_index = -5
+position = Vector2(1450, 190)
+texture = SubResource("AtlasTexture_cyse8")
+centered = false
+offset = Vector2(-16, -31)
+
+[node name="TrukDamkar" type="Sprite2D" parent="Dekorasi"]
+z_index = -4
+position = Vector2(-340, 300)
+scale = Vector2(1.3, 1.3)
+texture = SubResource("AtlasTexture_35bf0")
+centered = false
+offset = Vector2(-32, -32)
+
+[node name="Objek" type="Node2D" parent="."]
+
+[node name="PintuDepan" type="Node2D" parent="Objek" instance=ExtResource("8_qimmj")]
+position = Vector2(8, 300)
+script = ExtResource("9_5q0y0")
+locked = false
+kick_to_open = false
+hits_needed = 3
+start_open = true
+
+[node name="PintuDapurMacet" type="Node2D" parent="Objek" instance=ExtResource("8_qimmj")]
+position = Vector2(650, 300)
+script = ExtResource("9_5q0y0")
+locked = false
+kick_to_open = true
+hits_needed = 3
+start_open = false
+
+[node name="PintuKamarAnak" type="Node2D" parent="Objek" instance=ExtResource("8_qimmj")]
+position = Vector2(800, 190)
+script = ExtResource("9_5q0y0")
+locked = true
+kick_to_open = false
+hits_needed = 3
+start_open = false
+
+[node name="BalokJatuh" type="Node2D" parent="Objek" instance=ExtResource("10_vw3w6")]
+position = Vector2(1300, 300)
+script = ExtResource("11_tsr51")
+needs_axe = true
+hits_needed = 3
+
+[node name="Tangga" type="Area2D" parent="Objek" instance=ExtResource("12_b7juh")]
+position = Vector2(1160, 300)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("13_mgwfs")
+height = 120.0
+top_offset = 112.0
+
+[node name="APAR" type="Area2D" parent="Objek" instance=ExtResource("14_qgt56")]
+position = Vector2(240, 300)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("15_pr7bd")
+item = "apar"
+label = "APAR"
+
+[node name="Kapak" type="Area2D" parent="Objek" instance=ExtResource("16_eqebi")]
+position = Vector2(470, 300)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("15_pr7bd")
+item = "kapak"
+label = "Kapak"
+
+[node name="Kunci" type="Area2D" parent="Objek" instance=ExtResource("17_whd20")]
+position = Vector2(900, 300)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("15_pr7bd")
+item = "kunci"
+label = "Kunci"
+
+[node name="ZonaKeluar" type="Area2D" parent="Objek" instance=ExtResource("18_7jgmx")]
+position = Vector2(-20, 200)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("19_35em2")
+size = Vector2(60, 100)
+
+[node name="Api" type="Node2D" parent="."]
+
+[node name="Api400_300" type="Area2D" parent="Api" instance=ExtResource("20_uyh5i")]
+position = Vector2(400, 300)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("21_uo3fy")
+health = 2.5
+
+[node name="Api760_300" type="Area2D" parent="Api" instance=ExtResource("20_uyh5i")]
+position = Vector2(760, 300)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("21_uo3fy")
+health = 2.5
+
+[node name="Api1010_300" type="Area2D" parent="Api" instance=ExtResource("20_uyh5i")]
+position = Vector2(1010, 300)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("21_uo3fy")
+health = 2.5
+
+[node name="Api1420_300" type="Area2D" parent="Api" instance=ExtResource("20_uyh5i")]
+position = Vector2(1420, 300)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("21_uo3fy")
+health = 2.5
+
+[node name="Api560_190" type="Area2D" parent="Api" instance=ExtResource("20_uyh5i")]
+position = Vector2(560, 190)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("21_uo3fy")
+health = 2.5
+
+[node name="Api1000_190" type="Area2D" parent="Api" instance=ExtResource("20_uyh5i")]
+position = Vector2(1000, 190)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("21_uo3fy")
+health = 2.5
+
+[node name="Api1350_190" type="Area2D" parent="Api" instance=ExtResource("20_uyh5i")]
+position = Vector2(1350, 190)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("21_uo3fy")
+health = 2.5
+
+[node name="Korban" type="Node2D" parent="."]
+
+[node name="Kakek" type="Area2D" parent="Korban" instance=ExtResource("22_qtqsv")]
+position = Vector2(1600, 300)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("23_x3sqv")
+victim_name = "Kakek"
+
+[node name="Ibu" type="Area2D" parent="Korban" instance=ExtResource("24_riaan")]
+position = Vector2(1500, 190)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("23_x3sqv")
+victim_name = "Ibu"
+
+[node name="Anak" type="Area2D" parent="Korban" instance=ExtResource("25_g08dj")]
+position = Vector2(260, 190)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("23_x3sqv")
+victim_name = "Anak"
+
+[node name="Player" type="CharacterBody2D" parent="." instance=ExtResource("26_s06ep")]
+position = Vector2(300, 300)
+collision_layer = 2
+script = ExtResource("27_p6vt5")
+
+[node name="HUD" type="CanvasLayer" parent="." instance=ExtResource("28_rruc1")]
+script = ExtResource("29_ja0r3")

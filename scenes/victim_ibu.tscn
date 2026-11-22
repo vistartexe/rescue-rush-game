@@ -1,0 +1,65 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/victim.gd" id="1_pfy5l"]
+[ext_resource type="Texture2D" path="res://assets/npc.png" id="2_owi74"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kqupe"]
+atlas = ExtResource("2_owi74")
+region = Rect2(160, 120, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xb3ga"]
+atlas = ExtResource("2_owi74")
+region = Rect2(200, 120, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_exmjd"]
+atlas = ExtResource("2_owi74")
+region = Rect2(0, 120, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lmnj1"]
+atlas = ExtResource("2_owi74")
+region = Rect2(40, 120, 40, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_q5y38"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kqupe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xb3ga")
+}],
+"loop": true,
+"name": &"faint",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_exmjd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lmnj1")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 2.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0ftyn"]
+size = Vector2(34, 16)
+
+[node name="VictimIbu" type="Area2D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_pfy5l")
+victim_name = "Ibu"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_q5y38")
+animation = &"faint"
+autoplay = "faint"
+centered = false
+offset = Vector2(-20, -39)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_0ftyn")

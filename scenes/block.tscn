@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/block.gd" id="1_e2g2h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pjcr5"]
+size = Vector2(64, 16)
+
+[node name="Block" type="StaticBody2D"]
+collision_mask = 0
+script = ExtResource("1_e2g2h")
+size = Vector2(64, 16)
+color = Color(0.415686, 0.290196, 0.219608, 1)
+solid = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(32, 8)
+shape = SubResource("RectangleShape2D_pjcr5")

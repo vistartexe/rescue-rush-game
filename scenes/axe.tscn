@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/pickup.gd" id="1_oine7"]
+[ext_resource type="Texture2D" path="res://assets/objects.png" id="2_ulw2m"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_usokg"]
+atlas = ExtResource("2_ulw2m")
+region = Rect2(192, 128, 32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rvtye"]
+size = Vector2(22, 26)
+
+[node name="Axe" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_oine7")
+item = "kapak"
+label = "Kapak"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = SubResource("AtlasTexture_usokg")
+centered = false
+offset = Vector2(-16, -31)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -13)
+shape = SubResource("RectangleShape2D_rvtye")

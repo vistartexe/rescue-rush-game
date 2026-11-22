@@ -7,10 +7,35 @@ const GROUND := 470.0
 const HX := 572.0        # posisi kiri rumah (untuk ending)
 const S := 4.0           # skala rumah
 
+const NPC_SHEET := "res://assets/rescue_rush_npc_sheet.png"
+const FIRE_SHEET := "res://assets/flame-fire-64.png"
+const HOUSE_SHEET := "res://assets/rumah hancur.png"
+const TREE_SHEET := "res://assets/animasi pohon/AnimatedTreeFree/AnimatedAutum.png"
+const FF_IDLE_SHEET := "res://assets/Firefighter/FiremanIdle.png"
+const FF_WALK_SHEET := "res://assets/Firefighter/FiremanWalk.png"
+
+const SLICE_BENCH := "part-Slice 455.png"
+const SLICE_TABLE := "part-Slice 230.png"
+const SLICE_PAINTING := "part-Slice 371.png"
+const SLICE_PAINTING_ALT := "part-Slice 373.png"
+const SLICE_DOOR := "part-Slice 306.png"
+const SLICE_SOFA := "part-Slice 49.png"
+const SLICE_PIANO := "part-Slice 282.png"
+const SLICE_BOOKSHELF := "Slice 113.png"
+const SLICE_EXTRA_16 := "Slice 16.png"
+const SLICE_EXTRA_17 := "Slice 17.png"
+const SLICE_EXTRA_46 := "Slice 46.png"
+
 var objtex: Texture2D
 var npctex: Texture2D
 var fftex: Texture2D
+var firetex: Texture2D
+var treetex: Texture2D
 var world: Node2D
+var interior_layer: Node2D
+var exterior_bg: Node2D
+var tetangga: AnimatedSprite2D
+var tetangga_2: AnimatedSprite2D
 var house: Sprite2D
 var fires: Array = []
 var steps: Array = []
@@ -47,13 +72,22 @@ var phone: Sprite2D
 var done := false
 
 func _ready() -> void:
-	objtex = load("res://assets/objects.png")
-	npctex = load("res://assets/npc.png")
-	fftex = load("res://assets/firefighter.png")
+	if ResourceLoader.exists("res://assets/objects.png"):
+		objtex = load("res://assets/objects.png")
+	if ResourceLoader.exists(NPC_SHEET):
+		npctex = load(NPC_SHEET)
+	if ResourceLoader.exists(FF_IDLE_SHEET):
+		fftex = load(FF_IDLE_SHEET)
+	if ResourceLoader.exists(FIRE_SHEET):
+		firetex = load(FIRE_SHEET)
+	if ResourceLoader.exists(TREE_SHEET):
+		treetex = load(TREE_SHEET)
+
 	world = Node2D.new()
 	add_child(world)
 	if mode == "intro":
 		_build_interior_bg()
+		_build_intro_exterior_pov()
 	else:
 		_build_exterior_bg()
 	_build_speech_bubble()
@@ -63,37 +97,308 @@ func _ready() -> void:
 	else:
 		_setup_end()
 
+func _make_ff_frames() -> SpriteFrames:
+	var sf := SpriteFrames.new()
+	if ResourceLoader.exists(FF_IDLE_SHEET):
+		var idle_tex := load(FF_IDLE_SHEET) as Texture2D
+		var fw := idle_tex.get_width() / 4.0
+		var fh := idle_tex.get_height()
+		sf.add_animation("idle")
+		sf.set_animation_loop("idle", true)
+		sf.set_animation_speed("idle", 6.0)
+		for i in range(4):
+			var at := AtlasTexture.new()
+			at.atlas = idle_tex
+			at.region = Rect2(i * fw, 0, fw, fh)
+			sf.add_frame("idle", at)
+
+	if ResourceLoader.exists(FF_WALK_SHEET):
+		var walk_tex := load(FF_WALK_SHEET) as Texture2D
+		var wfw := walk_tex.get_width() / 8.0
+		var wfh := walk_tex.get_height()
+		sf.add_animation("run")
+		sf.set_animation_loop("run", true)
+		sf.set_animation_speed("run", 10.0)
+		for i in range(8):
+			var at := AtlasTexture.new()
+			at.atlas = walk_tex
+			at.region = Rect2(i * wfw, 0, wfw, wfh)
+			sf.add_frame("run", at)
+	return sf
+
+func _make_fire_frames() -> SpriteFrames:
+	var sf := SpriteFrames.new()
+	if firetex == null:
+		return sf
+	var count := maxi(1, int(firetex.get_width() / 64))
+	sf.add_animation("burn")
+	sf.set_animation_loop("burn", true)
+	sf.set_animation_speed("burn", 10.0)
+	for i in range(count):
+		var at := AtlasTexture.new()
+		at.atlas = firetex
+		at.region = Rect2(i * 64, 0, 64, 64)
+		sf.add_frame("burn", at)
+	return sf
+
+func _make_tree_frames() -> SpriteFrames:
+	var sf := SpriteFrames.new()
+	if treetex == null or treetex.get_height() <= 0:
+		return sf
+	var fh := float(treetex.get_height())
+	var fw := fh
+	var count := maxi(1, int(floor(float(treetex.get_width()) / fw)))
+	sf.add_animation("sway")
+	sf.set_animation_loop("sway", true)
+	sf.set_animation_speed("sway", 6.0)
+	for i in range(count):
+		var at := AtlasTexture.new()
+		at.atlas = treetex
+		at.region = Rect2(i * fw, 0.0, fw, fh)
+		sf.add_frame("sway", at)
+	return sf
+
+func _spawn_tree(parent: Node, pos: Vector2, sc: float, z_idx: int = 0, flip: bool = false, start_frame: int = 0) -> AnimatedSprite2D:
+	if treetex == null:
+		return null
+	var tr := AnimatedSprite2D.new()
+	tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	tr.sprite_frames = _make_tree_frames()
+	tr.centered = false
+	var fh := float(treetex.get_height())
+	tr.offset = Vector2(-fh * 0.5, -fh)
+	tr.scale = Vector2(sc, sc)
+	tr.position = pos
+	tr.flip_h = flip
+	tr.z_index = z_idx
+	parent.add_child(tr)
+	if tr.sprite_frames.has_animation("sway"):
+		tr.play("sway")
+		var fcount := tr.sprite_frames.get_frame_count("sway")
+		if fcount > 0:
+			tr.frame = start_frame % fcount
+	return tr
+
+func _spawn_trees_around_house(parent: Node) -> void:
+	# Deretan pohon di sisi kiri & kanan rumah (sekitar HX = 572, lebar rumah = 384)
+	_spawn_tree(parent, Vector2(65, GROUND - 4), 2.4, 0, false, 0)
+	_spawn_tree(parent, Vector2(145, GROUND - 2), 2.9, 1, true, 2)
+	_spawn_tree(parent, Vector2(235, GROUND - 5), 2.2, 0, false, 4)
+	_spawn_tree(parent, Vector2(455, GROUND - 4), 2.5, 0, true, 1)
+	_spawn_tree(parent, Vector2(525, GROUND - 2), 2.8, 1, false, 3)
+
+	# Sisi kanan rumah
+	_spawn_tree(parent, Vector2(935, GROUND - 4), 2.6, 0, false, 2)
+	_spawn_tree(parent, Vector2(1005, GROUND - 2), 3.0, 1, true, 5)
+	_spawn_tree(parent, Vector2(1075, GROUND - 5), 2.3, 0, false, 1)
+
+func _find_asset_path(filename: String) -> String:
+	var direct := "res://assets/" + filename
+	if ResourceLoader.exists(direct):
+		return direct
+	var stack: Array[String] = ["res://assets"]
+	while not stack.is_empty():
+		var current_dir: String = stack.pop_back()
+		var dir := DirAccess.open(current_dir)
+		if dir == null:
+			continue
+		dir.list_dir_begin()
+		var entry := dir.get_next()
+		while entry != "":
+			if not entry.begins_with(".") and not entry.ends_with(".import"):
+				var full := current_dir.path_join(entry)
+				if dir.current_is_dir():
+					stack.append(full)
+				elif entry.to_lower() == filename.to_lower():
+					return full
+			entry = dir.get_next()
+	return ""
+
+func _place_slice(filename: String, pos: Vector2, target_h: float, z_idx: int = 1, bottom_anchor: bool = true, flip_h: bool = false, parent: Node = null) -> Sprite2D:
+	var path := _find_asset_path(filename)
+	if path == "" or not ResourceLoader.exists(path):
+		return null
+	var tex := load(path) as Texture2D
+	if tex == null or tex.get_height() <= 0:
+		return null
+
+	var sc: float = target_h / float(tex.get_height())
+	var sp := Sprite2D.new()
+	sp.texture = tex
+	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sp.centered = false
+	sp.flip_h = flip_h
+	if bottom_anchor:
+		sp.offset = Vector2(-tex.get_width() * 0.5, -tex.get_height())
+	else:
+		sp.offset = Vector2(-tex.get_width() * 0.5, -tex.get_height() * 0.5)
+	sp.scale = Vector2(sc, sc)
+	sp.position = pos
+	sp.z_index = z_idx
+	if parent != null:
+		parent.add_child(sp)
+	else:
+		world.add_child(sp)
+	return sp
+
+func _build_curtains(win_pos: Vector2, win_size: Vector2, parent: Node) -> void:
+	var c := Node2D.new()
+	c.z_index = 2
+	parent.add_child(c)
+
+	var rod_y := win_pos.y - 10.0
+	var rod_x := win_pos.x - 10.0
+	var rod_w := win_size.x + 20.0
+
+	# Batang gorden kayu gelap + ujung finial
+	_rect_on(c, Vector2(rod_x, rod_y), Vector2(rod_w, 6.0), Color("3d261c"))
+	_rect_on(c, Vector2(rod_x - 4.0, rod_y - 2.0), Vector2(6.0, 10.0), Color("c48a47"))
+	_rect_on(c, Vector2(rod_x + rod_w - 2.0, rod_y - 2.0), Vector2(6.0, 10.0), Color("c48a47"))
+
+	var drape_h := win_size.y + 18.0
+	var panel_w := 44.0
+	var fold_w := 8.0
+	var cols := [Color("6b221e"), Color("8f322c"), Color("a83c35"), Color("8f322c"), Color("591b18"), Color("782823")]
+
+	# Panel gorden kiri
+	var left_x := win_pos.x - 4.0
+	for i in range(int(panel_w / fold_w)):
+		var fx := left_x + i * fold_w
+		var fh := drape_h - (8.0 if i % 2 == 1 else 0.0)
+		_rect_on(c, Vector2(fx, rod_y + 5.0), Vector2(fold_w, fh), cols[i % cols.size()])
+		_rect_on(c, Vector2(fx + 1.0, rod_y + 5.0), Vector2(2.0, fh), Color("c4544c"))
+
+	# Tali pengikat (tieback) kiri
+	_rect_on(c, Vector2(left_x - 2.0, win_pos.y + 88.0), Vector2(panel_w + 4.0, 6.0), Color("c48a47"))
+
+	# Panel gorden kanan
+	var right_x := win_pos.x + win_size.x - panel_w + 4.0
+	for i in range(int(panel_w / fold_w)):
+		var fx := right_x + i * fold_w
+		var fh := drape_h - (8.0 if i % 2 == 1 else 0.0)
+		_rect_on(c, Vector2(fx, rod_y + 5.0), Vector2(fold_w, fh), cols[(i + 2) % cols.size()])
+		_rect_on(c, Vector2(fx + 1.0, rod_y + 5.0), Vector2(2.0, fh), Color("c4544c"))
+
+	# Tali pengikat (tieback) kanan
+	_rect_on(c, Vector2(right_x - 2.0, win_pos.y + 88.0), Vector2(panel_w + 4.0, 6.0), Color("c48a47"))
+
+func _rect_on(parent: Node, pos: Vector2, size: Vector2, col: Color) -> void:
+	var r := ColorRect.new()
+	r.position = pos
+	r.size = size
+	r.color = col
+	parent.add_child(r)
+
 func _build_interior_bg() -> void:
+	interior_layer = Node2D.new()
+	world.add_child(interior_layer)
+
 	# Dinding ruang tamu & panel kayu bawah
-	_rect(Vector2(0, 0), Vector2(960, GROUND), Color("b59a78"))
-	_rect(Vector2(0, 315), Vector2(960, GROUND - 315), Color("9c805e"))
-	_rect(Vector2(0, 310), Vector2(960, 7), Color("6a4a38"))
+	_rect(Vector2(0, 0), Vector2(960, GROUND), Color("b59a78"), interior_layer)
+	_rect(Vector2(0, 315), Vector2(960, GROUND - 315), Color("9c805e"), interior_layer)
+	_rect(Vector2(0, 310), Vector2(960, 7), Color("6a4a38"), interior_layer)
 
 	# Plafon & bingkai dinding kiri-kanan ruangan
-	_rect(Vector2(0, 0), Vector2(960, 44), Color("4a3328"))
-	_rect(Vector2(0, 0), Vector2(26, 540), Color("4a3328"))
-	_rect(Vector2(934, 0), Vector2(26, 540), Color("4a3328"))
+	_rect(Vector2(0, 0), Vector2(960, 44), Color("4a3328"), interior_layer)
+	_rect(Vector2(0, 0), Vector2(26, 540), Color("4a3328"), interior_layer)
+	_rect(Vector2(934, 0), Vector2(26, 540), Color("4a3328"), interior_layer)
 
 	# Lantai kayu dalam rumah
-	_rect(Vector2(0, GROUND - 6), Vector2(960, 80), Color("6a4a38"))
-	_rect(Vector2(0, GROUND - 6), Vector2(960, 6), Color("876047"))
+	_rect(Vector2(0, GROUND - 6), Vector2(960, 80), Color("6a4a38"), interior_layer)
+	_rect(Vector2(0, GROUND - 6), Vector2(960, 6), Color("876047"), interior_layer)
 
-	# Jendela ruang tamu (langit malam di luar)
-	_rect(Vector2(632, 122), Vector2(168, 148), Color("4a3328"))
-	_rect(Vector2(640, 130), Vector2(152, 132), Color("14182e"))
-	_rect(Vector2(665, 152), Vector2(4, 4), Color(1, 1, 0.85, 0.75))
-	_rect(Vector2(755, 175), Vector2(4, 4), Color(1, 1, 0.85, 0.6))
-	_rect(Vector2(713, 130), Vector2(6, 132), Color("4a3328"))
-	_rect(Vector2(640, 193), Vector2(152, 6), Color("4a3328"))
+	# Jendela ruang tamu (langit malam di luar) + gorden
+	var win_pos := Vector2(632, 122)
+	var win_size := Vector2(168, 148)
+	_rect(win_pos, win_size, Color("4a3328"), interior_layer)
+	_rect(Vector2(640, 130), Vector2(152, 132), Color("14182e"), interior_layer)
+	_rect(Vector2(665, 152), Vector2(4, 4), Color(1, 1, 0.85, 0.75), interior_layer)
+	_rect(Vector2(755, 175), Vector2(4, 4), Color(1, 1, 0.85, 0.6), interior_layer)
+	_rect(Vector2(713, 130), Vector2(6, 132), Color("4a3328"), interior_layer)
+	_rect(Vector2(640, 193), Vector2(152, 6), Color("4a3328"), interior_layer)
+	_build_curtains(win_pos, win_size, interior_layer)
 
-	# Dekorasi perabot dalam rumah (ditata agar ruang gerak karakter lega)
-	_rect(Vector2(54, GROUND - 138), Vector2(106, 132), Color("4a3328"))
-	_obj_sprite(0, 0, Vector2(107, GROUND - 6), 4.0) # pintu depan
-	_obj_sprite(4, 2, Vector2(195, GROUND - 6), 4.0) # rak buku
-	_obj_sprite(0, 3, Vector2(615, 282), 4.2)        # gorden kiri
-	_obj_sprite(0, 3, Vector2(815, 282), 4.2)        # gorden kanan
-	_obj_sprite(5, 2, Vector2(715, GROUND - 6), 4.0) # meja
-	_obj_sprite(7, 3, Vector2(865, GROUND - 6), 4.0) # kursi baca Ayah
+	# Pintu dari part-Slice 306.png menempel sampai lantai di sisi kiri
+	_place_slice(SLICE_DOOR, Vector2(96, GROUND - 155), 134.0, 1, true, false, interior_layer)
+
+	# Rak buku dari Slice 113.png di dekat pintu
+	_place_slice(SLICE_BOOKSHELF, Vector2(200, GROUND - 140), 112.0, 1, true, false, interior_layer)
+
+	# Lukisan dari part-Slice 371.png & 373.png diperbesar sedikit di dinding
+	_place_slice(SLICE_PAINTING, Vector2(360, 155), 76.0, 1, false, false, interior_layer)
+	_place_slice(SLICE_PAINTING_ALT, Vector2(480, 155), 76.0, 1, false, false, interior_layer)
+
+	# Sofa (part-Slice 49.png), piano (part-Slice 282.png), & meja (part-Slice 230.png)
+	_place_slice(SLICE_SOFA, Vector2(480, GROUND - 100), 68.0, 1, true, false, interior_layer)
+	_place_slice(SLICE_PIANO, Vector2(750, GROUND - 120), 82.0, 1, true, false, interior_layer)
+	_place_slice(SLICE_TABLE, Vector2(480, GROUND - 30), 66.0, 1, true, false, interior_layer)
+
+	# Properti tambahan (2 kursi untuk Slice 46.png)
+	_place_slice(SLICE_EXTRA_46, Vector2(580, GROUND - 100), 68.0, 1, true, false, interior_layer)
+	_place_slice(SLICE_EXTRA_46, Vector2(380, GROUND - 100), 68.0, 1, true, false, interior_layer)
+
+func _build_intro_exterior_pov() -> void:
+	exterior_bg = Node2D.new()
+	exterior_bg.visible = false
+	world.add_child(exterior_bg)
+
+	# Langit malam & halaman depan rumah tetangga
+	_rect(Vector2(0, 0), Vector2(960, 540), Color("14182e"), exterior_bg)
+	_rect(Vector2(60, 40), Vector2(4, 4), Color(1, 1, 0.85, 0.75), exterior_bg)
+	_rect(Vector2(180, 75), Vector2(4, 4), Color(1, 1, 0.85, 0.6), exterior_bg)
+	_rect(Vector2(340, 50), Vector2(4, 4), Color(1, 1, 0.85, 0.8), exterior_bg)
+	_rect(Vector2(0, GROUND - 6), Vector2(960, 120), Color("2a4a2a"), exterior_bg)
+	_rect(Vector2(0, GROUND - 6), Vector2(960, 6), Color("3a6a3a"), exterior_bg)
+
+	_spawn_trees_around_house(exterior_bg)
+
+	if ResourceLoader.exists(HOUSE_SHEET):
+		var ext_house := Sprite2D.new()
+		ext_house.texture = load(HOUSE_SHEET)
+		ext_house.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		ext_house.region_enabled = true
+		ext_house.centered = false
+		ext_house.scale = Vector2(S, S)
+		ext_house.position = Vector2(HX, GROUND - 96.0 * S)
+		ext_house.z_index = 2
+		var cw := ext_house.texture.get_width() / 6.0
+		var ch := ext_house.texture.get_height() / 3.0
+		ext_house.region_rect = Rect2(1 * cw, 0.0, cw, ch)
+		exterior_bg.add_child(ext_house)
+
+		for p in [Vector2(20, 56), Vector2(42, 52), Vector2(40, 82), Vector2(18, 88)]:
+			var f := AnimatedSprite2D.new()
+			f.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			f.sprite_frames = _make_fire_frames()
+			f.centered = false
+			f.offset = Vector2(-32, -56)
+			f.scale = Vector2(3.4 * 0.55, 3.4 * 0.55)
+			f.position = ext_house.position + p * S
+			f.z_index = 4
+			exterior_bg.add_child(f)
+			if f.sprite_frames.has_animation("burn"):
+				f.play("burn")
+
+	# Dua karakter tetangga awalnya tidak ada; muncul berjalan masuk saat POV luar aktif
+	tetangga = _anim(NPC_SHEET, 40, [
+		["idle", 2, 0, 2, 2.0],
+		["panic", 2, 2, 2, 6.0],
+		["walk", 2, 6, 4, 8.0]
+	], Vector2(-40, GROUND - 6), 3.2, Vector2(-20, -39))
+	tetangga.visible = false
+	tetangga.flip_h = false
+	tetangga.z_index = 3
+	exterior_bg.add_child(tetangga)
+
+	tetangga_2 = _anim(NPC_SHEET, 40, [
+		["idle", 4, 0, 2, 2.0],
+		["panic", 4, 2, 2, 6.0],
+		["walk", 4, 6, 4, 8.0]
+	], Vector2(-95, GROUND - 6), 3.2, Vector2(-20, -39))
+	tetangga_2.visible = false
+	tetangga_2.flip_h = false
+	tetangga_2.z_index = 3
+	exterior_bg.add_child(tetangga_2)
 
 func _build_newspaper(pos: Vector2) -> Node2D:
 	var paper := Node2D.new()
@@ -101,7 +406,6 @@ func _build_newspaper(pos: Vector2) -> Node2D:
 	paper.z_index = 5
 	world.add_child(paper)
 
-	# Kertas koran lipat (warna putih kertas koran dengan garis lipatan)
 	var border := ColorRect.new()
 	border.position = Vector2(-2, -2)
 	border.size = Vector2(44, 34)
@@ -119,7 +423,6 @@ func _build_newspaper(pos: Vector2) -> Node2D:
 	crease.color = Color("94a3b8")
 	paper.add_child(crease)
 
-	# Baris headline & kolom berita mini
 	for r in [
 		Rect2(4, 4, 12, 4), Rect2(4, 11, 12, 2), Rect2(4, 16, 12, 2), Rect2(4, 21, 10, 2),
 		Rect2(24, 4, 12, 2), Rect2(24, 9, 12, 2), Rect2(24, 14, 12, 6), Rect2(24, 23, 12, 2)
@@ -146,14 +449,20 @@ func _build_exterior_bg() -> void:
 	_rect(Vector2(0, 0), Vector2(960, 540), Color("14182e"))
 	_rect(Vector2(0, GROUND - 6), Vector2(960, 120), Color("2a4a2a"))
 	_rect(Vector2(0, GROUND - 6), Vector2(960, 6), Color("3a6a3a"))
-	house = Sprite2D.new()
-	house.texture = load("res://assets/house_kuning.png")
-	house.region_enabled = true
-	house.centered = false
-	house.scale = Vector2(S, S)
-	house.position = Vector2(HX, GROUND - 96.0 * S)
-	world.add_child(house)
-	_stage(0)
+
+	_spawn_trees_around_house(world)
+
+	if ResourceLoader.exists(HOUSE_SHEET):
+		house = Sprite2D.new()
+		house.texture = load(HOUSE_SHEET)
+		house.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		house.region_enabled = true
+		house.centered = false
+		house.scale = Vector2(S, S)
+		house.position = Vector2(HX, GROUND - 96.0 * S)
+		house.z_index = 2
+		world.add_child(house)
+		_stage(0)
 
 func _build_speech_bubble() -> void:
 	speech_bubble = Panel.new()
@@ -177,49 +486,45 @@ func _build_speech_bubble() -> void:
 	speech_bubble_lbl.add_theme_color_override("font_color", Color("ffd166"))
 	speech_bubble.add_child(speech_bubble_lbl)
 
-func _obj_sprite(col: int, row: int, pos: Vector2, sc: float = 4.0) -> Sprite2D:
-	var s := Sprite2D.new()
-	s.texture = objtex
-	s.region_enabled = true
-	s.region_rect = Rect2(col * 32, row * 32, 32, 32)
-	s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	s.centered = false
-	s.offset = Vector2(-16, -31)
-	s.scale = Vector2(sc, sc)
-	s.position = pos
-	world.add_child(s)
-	return s
-
-func _rect(pos: Vector2, size: Vector2, col: Color) -> void:
+func _rect(pos: Vector2, size: Vector2, col: Color, parent: Node = null) -> void:
 	var r := ColorRect.new()
 	r.position = pos
 	r.size = size
 	r.color = col
-	world.add_child(r)
+	if parent != null:
+		parent.add_child(r)
+	else:
+		world.add_child(r)
 
 func _stage(i: int) -> void:
-	if house != null:
-		house.region_rect = Rect2(i * 64, 0, 64, 96)
+	if house != null and house.texture != null:
+		var cw := house.texture.get_width() / 6.0
+		var ch := house.texture.get_height() / 3.0
+		house.region_rect = Rect2(i * cw, 0.0, cw, ch)
 
 func _anim(path: String, cw: int, defs: Array, pos: Vector2, sc: float, off: Vector2) -> AnimatedSprite2D:
 	var a := AnimatedSprite2D.new()
-	a.sprite_frames = Util.make_frames(path, cw, cw if cw != 40 else 40, defs)
+	a.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	a.z_index = 2
+	if ResourceLoader.exists(path):
+		a.sprite_frames = Util.make_frames(path, cw, cw, defs)
 	a.centered = false
 	a.offset = off
 	a.scale = Vector2(sc, sc)
 	a.position = pos
 	world.add_child(a)
-	a.play(defs[0][0])
+	if a.sprite_frames != null and a.sprite_frames.has_animation(defs[0][0]):
+		a.play(defs[0][0])
 	return a
 
-func _spawn_family_member(row: int, pos: Vector2, sc: float = 4.0, can_faint: bool = true) -> AnimatedSprite2D:
+func _spawn_family_member(row: int, pos: Vector2, sc: float = 3.0, can_faint: bool = true) -> AnimatedSprite2D:
 	var defs := [
 		["idle", row, 0, 2, 2.0],
 		["panic", row, 2, 2, 6.0],
 		["faint", row, 4, 2, 2.0],
 		["walk", row, 6, 4, 8.0]
 	]
-	var member := _anim("res://assets/npc.png", 40, defs, pos, sc, Vector2(-20, -39))
+	var member := _anim(NPC_SHEET, 40, defs, pos, sc, Vector2(-20, -39))
 	family_panic.append(member)
 	if can_faint:
 		family_faint.append(member)
@@ -236,29 +541,35 @@ func _move_actor(actor: AnimatedSprite2D, target_pos: Vector2, duration: float, 
 	var dx := target_pos.x - actor.position.x
 	if abs(dx) > 1.0:
 		actor.flip_h = dx < 0.0
-	if actor.sprite_frames.has_animation(walk_anim):
+	if actor.sprite_frames != null and actor.sprite_frames.has_animation(walk_anim):
 		actor.play(walk_anim)
 
 	var tw := actor.create_tween()
 	_actor_tweens[actor] = tw
 	tw.tween_property(actor, "position", target_pos, duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tw.tween_callback(func() -> void:
-		if actor.sprite_frames.has_animation(end_anim):
+		if actor.sprite_frames != null and actor.sprite_frames.has_animation(end_anim):
 			actor.play(end_anim)
 		if face_after != 0:
 			actor.flip_h = face_after < 0
 	)
 
 func _npc_portrait(row: int, col: int = 0) -> AtlasTexture:
+	if npctex == null:
+		return null
 	var at := AtlasTexture.new()
 	at.atlas = npctex
 	at.region = Rect2(col * 40, row * 40, 40, 40)
 	return at
 
 func _ff_portrait() -> AtlasTexture:
+	if fftex == null:
+		return null
 	var at := AtlasTexture.new()
 	at.atlas = fftex
-	at.region = Rect2(0, 0, 32, 32)
+	var fw := fftex.get_width() / 4.0
+	var fh := fftex.get_height()
+	at.region = Rect2(0, 0, fw, fh)
 	return at
 
 func _add_fire(lx: float, ly: float, sc: float) -> void:
@@ -267,14 +578,19 @@ func _add_fire(lx: float, ly: float, sc: float) -> void:
 
 func _add_fire_at(pos: Vector2, sc: float) -> void:
 	var a := AnimatedSprite2D.new()
-	a.sprite_frames = Util.make_frames("res://assets/fire.png", 32, 32, [["burn", 0, 0, 5, 8.0]])
+	a.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	a.sprite_frames = _make_fire_frames()
 	a.centered = false
-	a.offset = Vector2(-16, -31)
-	a.scale = Vector2(sc, sc)
+	a.offset = Vector2(-32, -56)
+	a.scale = Vector2(sc * 0.55, sc * 0.55)
 	a.position = pos
+	a.z_index = 4
 	world.add_child(a)
-	a.play("burn")
-	a.frame = randi() % 5
+	if a.sprite_frames.has_animation("burn"):
+		a.play("burn")
+		var fcount := a.sprite_frames.get_frame_count("burn")
+		if fcount > 0:
+			a.frame = randi() % fcount
 	fires.append(a)
 
 func _clear_fires(keep := 0) -> void:
@@ -285,6 +601,8 @@ func _clear_fires(keep := 0) -> void:
 		tw.tween_callback(f.queue_free)
 
 func _smoke(pos: Vector2) -> void:
+	if objtex == null:
+		return
 	var s := Sprite2D.new()
 	s.texture = objtex
 	s.region_enabled = true
@@ -381,109 +699,140 @@ func _talk(speaker: String, text: String, col: Color, portrait: Texture2D, targe
 	else:
 		speech_bubble.visible = false
 
+func _set_intro_exterior_pov(enabled: bool) -> void:
+	if interior_layer != null:
+		interior_layer.visible = not enabled
+	if exterior_bg != null:
+		exterior_bg.visible = enabled
+	for actor in [kakak, ibu, kid, kakek, ayah]:
+		if actor != null:
+			actor.visible = not enabled
+	if koran != null:
+		koran.visible = not enabled
+	for f in fires:
+		if f != null:
+			f.visible = not enabled
+	if tetangga != null:
+		tetangga.visible = enabled
+	if tetangga_2 != null:
+		tetangga_2.visible = enabled
+
 func _at(time: float, fn: Callable) -> void:
 	steps.append({"t": time, "fn": fn})
 
 func _setup_intro() -> void:
-	# Jarak antar karakter dibuat lega & masing-masing punya aktivitas berbeda
-	kakak = _spawn_family_member(1, Vector2(245, GROUND - 6), 4.0, false)
-	kakak.flip_h = true # melihat buku di rak
+	kakak = _spawn_family_member(1, Vector2(245, GROUND - 6), 3.0, false)
+	kakak.flip_h = true
 
-	ibu = _spawn_family_member(3, Vector2(395, GROUND - 6), 4.0, true)
+	ibu = _spawn_family_member(3, Vector2(395, GROUND - 6), 3.0, true)
 
-	kid = _anim("res://assets/npc.png", 40, [
+	kid = _anim(NPC_SHEET, 40, [
 		["play", 6, 10, 4, 6.0],
 		["panic", 6, 2, 2, 6.0],
 		["walk", 6, 6, 4, 9.0]
-	], Vector2(515, GROUND - 6), 4.0, Vector2(-20, -39))
+	], Vector2(515, GROUND - 6), 3.0, Vector2(-20, -39))
 
-	kakek = _spawn_family_member(0, Vector2(745, GROUND - 6), 4.0, true)
+	kakek = _spawn_family_member(0, Vector2(500, GROUND - 100), 3.0, true)
 	kakek.flip_h = true
 
-	# Ayah bersantai di kursi kanan sambil membaca koran
-	ayah = _spawn_family_member(5, Vector2(860, GROUND - 6), 4.0, true)
+	ayah = _spawn_family_member(5, Vector2(860, GROUND - 6), 3.0, true)
 	ayah.flip_h = true
-	koran = _build_newspaper(Vector2(802, GROUND - 102))
+	koran = _build_newspaper(Vector2(812, GROUND - 78))
 
-	siren = Sprite2D.new()
-	siren.texture = load("res://assets/scene_ui.png")
-	siren.region_enabled = true
-	siren.region_rect = Rect2(0, 0, 32, 32)
-	siren.scale = Vector2(3.2, 3.2)
-	siren.position = Vector2(95, 110)
-	siren.visible = false
-	world.add_child(siren)
+	if ResourceLoader.exists("res://assets/scene_ui.png"):
+		siren = Sprite2D.new()
+		siren.texture = load("res://assets/scene_ui.png")
+		siren.region_enabled = true
+		siren.region_rect = Rect2(0, 0, 32, 32)
+		siren.scale = Vector2(3.2, 3.2)
+		siren.position = Vector2(95, 110)
+		siren.visible = false
+		world.add_child(siren)
 
-	phone = Sprite2D.new()
-	phone.texture = load("res://assets/scene_ui.png")
-	phone.region_enabled = true
-	phone.region_rect = Rect2(0, 32, 32, 32)
-	phone.scale = Vector2(3.2, 3.2)
-	phone.position = Vector2(215, 110)
-	phone.visible = false
-	world.add_child(phone)
+		phone = Sprite2D.new()
+		phone.texture = load("res://assets/scene_ui.png")
+		phone.region_enabled = true
+		phone.region_rect = Rect2(0, 32, 32, 32)
+		phone.scale = Vector2(3.2, 3.2)
+		phone.position = Vector2(215, 110)
+		phone.visible = false
+		world.add_child(phone)
 
-	# 1. Adik jalan mendekati gorden; Ayah santai membaca koran di kursi kanan
 	_at(0.2, func() -> void:
 		_move_actor(kid, Vector2(590, GROUND - 6), 2.5, "play", "play", 1)
 		_talk("Adik", "\"Wah, korek api ini menyala terang sekali! Coba kudekatkan ke sini...\"", Color("ffd166"), _npc_portrait(6, 10), kid))
 
-	# 2. Kakak berbalik & berjalan menghampiri Adik untuk menegurnya
 	_at(3.2, func() -> void:
 		_move_actor(kakak, Vector2(465, GROUND - 6), 1.8, "walk", "idle", 1)
 		_talk("Kakak", "\"Hei Adik! Jangan main korek api di dekat gorden, nanti bahaya!\"", Color("ff8fa3"), _npc_portrait(1, 0), kakak, true))
 
-	# 3. Gorden terbakar! Ayah kaget menjatuhkan korannya; Adik melompat mundur
 	_at(5.8, func() -> void:
-		_add_fire_at(Vector2(615, 255), 3.4)
+		# Api awal menyambar gorden kanan jendela
+		_add_fire_at(Vector2(796, 235), 3.2)
 		_drop_newspaper()
 		shake = 0.3
 		_move_actor(kid, Vector2(510, GROUND - 6), 0.7, "walk", "panic", 1)
 		_talk("Adik", "\"Aaaah!! Apinya menyambar gorden! Tolooong!!\"", Color("ffd166"), _npc_portrait(6, 2), kid, true))
 
-	# 4. Keluarga panik & bergerak menjauhi jendela yang terbakar
 	_at(8.5, func() -> void:
 		for m in family_panic:
-			m.play("panic")
+			if m != null and m.sprite_frames != null and m.sprite_frames.has_animation("panic"):
+				m.play("panic")
 		_move_actor(kakek, Vector2(675, GROUND - 6), 1.4, "walk", "panic", -1)
 		_move_actor(ibu, Vector2(355, GROUND - 6), 1.0, "walk", "panic", 1)
 		_move_actor(kakak, Vector2(435, GROUND - 6), 0.9, "walk", "panic", 1)
-		_add_fire_at(Vector2(630, GROUND - 6), 3.6)
-		_add_fire_at(Vector2(735, GROUND - 42), 3.2)
+		# Api menyambar sofa & piano (tidak mengenai Ibu/Kakek)
+		_add_fire_at(Vector2(480, GROUND - 125), 3.3)
+		_add_fire_at(Vector2(750, GROUND - 155), 3.4)
 		_smoke(Vector2(620, 210))
 		_talk("Ibu", "\"Ya ampun, apinya cepat sekali membesar! Semuanya menjauh dari jendela!\"", Color("d8b4fe"), _npc_portrait(3, 2), ibu, true))
 
-	# 5. Ayah berlari dari kursi kanan menuju pintu depan untuk membukanya
 	_at(11.5, func() -> void:
-		_move_actor(ayah, Vector2(155, GROUND - 6), 1.8, "walk", "panic", 1)
+		# Ayah berlari sambil agak naik ke atas ke arah depan pintu lalu menghadap ke pintu
+		_move_actor(ayah, Vector2(118, GROUND - 100), 1.4, "walk", "panic", -1)
 		_talk("Ayah", "\"Pintu depan macet dan asapnya mulai tebal! Kakek, lewat sini!\"", Color("7dd3fc"), _npc_portrait(5, 2), ayah, true))
 
-	# 6. Orang tua pingsan karena menghirup asap tebal
 	_at(14.5, func() -> void:
 		for m in family_faint:
-			m.play("faint")
-		_add_fire_at(Vector2(825, GROUND - 6), 4.2)
-		_add_fire_at(Vector2(380, GROUND - 6), 3.5)
+			if m != null and m.sprite_frames != null and m.sprite_frames.has_animation("faint"):
+				m.play("faint")
+		# Api merambat ke rak buku, lukisan, & kursi di belakang (jauh dari Ibu & Kakek)
+		_add_fire_at(Vector2(200, GROUND - 195), 3.2)
+		_add_fire_at(Vector2(480, 175), 3.0)
+		_add_fire_at(Vector2(580, GROUND - 125), 3.1)
 		_smoke(Vector2(740, 180))
 		_smoke(Vector2(460, 175))
 		shake = 0.4
 		_talk("Kakek", "\"Uhuk... uhuk... asapnya sesak sekali... kepala Kakek pusing...\"", Color("86efac"), _npc_portrait(0, 4), kakek))
 
-	# 7. Kakak & Adik berlari panik menghampiri Ayah dan Ibu yang pingsan
 	_at(17.8, func() -> void:
 		_move_actor(kakak, Vector2(265, GROUND - 6), 1.3, "walk", "panic", -1)
 		_move_actor(kid, Vector2(465, GROUND - 6), 1.2, "walk", "panic", -1)
 		_talk("Kakak", "\"Ayah! Ibu! Kakek! Bangun!! Tolong, ada kebakaran!!\"", Color("ff8fa3"), _npc_portrait(1, 2), kakak, true))
 
 	_at(20.8, func() -> void:
-		phone.visible = true
-		_talk("Tetangga (Telepon 113)", "\"Halo 113! Ada kebakaran hebat di rumah tetangga saya, ada keluarga terjebak di dalam!\"", Color("cbd5e1"), _npc_portrait(2, 2), null, true))
+		# Pindah POV ke luar rumah; 2 tetangga masuk berjalan lalu kaget melihat kebakaran
+		_set_intro_exterior_pov(true)
+		tetangga.position = Vector2(-40, GROUND - 6)
+		tetangga_2.position = Vector2(-95, GROUND - 6)
+		_move_actor(tetangga, Vector2(365, GROUND - 6), 1.3, "walk", "panic", 1)
+		_move_actor(tetangga_2, Vector2(295, GROUND - 6), 1.3, "walk", "panic", 1)
+		_talk("Tetangga 1", "\"Astaga! Lihat rumah sebelah, apinya sudah membesar dan asapnya mengepul!\"", Color("cbd5e1"), _npc_portrait(2, 2), tetangga, true))
 
-	_at(24.0, func() -> void:
-		siren.visible = true
+	_at(22.6, func() -> void:
+		_talk("Tetangga 2", "\"Iya, sepertinya ada keluarganya di dalam! Cepat hubungi pemadam kebakaran!\"", Color("fde68a"), _npc_portrait(4, 2), tetangga_2, true))
+
+	_at(24.4, func() -> void:
+		if phone != null:
+			phone.visible = true
+		_talk("Tetangga 1 (Telepon 113)", "\"Halo 113! Ada kebakaran hebat di rumah tetangga saya, ada keluarga terjebak di dalam!\"", Color("cbd5e1"), _npc_portrait(2, 2), tetangga, true))
+
+	_at(26.4, func() -> void:
+		if siren != null:
+			siren.visible = true
 		_talk("Petugas Pemadam", "\"Laporan diterima! Unit Pemadam meluncur ke lokasi sekarang!\"", Color("f5a623"), _ff_portrait(), null, true))
 
-	_at(27.0, func() -> void: _go_level())
+	_at(29.2, func() -> void: _go_level())
 
 func _go_level() -> void:
 	if done:
@@ -492,21 +841,32 @@ func _go_level() -> void:
 	get_tree().change_scene_to_file("res://scenes/level_1.tscn")
 
 func _setup_end() -> void:
-	var truck := Sprite2D.new()
-	truck.texture = load("res://assets/truck.png")
-	truck.region_enabled = true
-	truck.region_rect = Rect2(0, 0, 64, 32)
-	truck.centered = false
-	truck.scale = Vector2(3, 3)
-	truck.position = Vector2(24, GROUND - 96.0)
-	world.add_child(truck)
+	if ResourceLoader.exists("res://assets/truck.png"):
+		var truck := Sprite2D.new()
+		truck.texture = load("res://assets/truck.png")
+		truck.region_enabled = true
+		truck.region_rect = Rect2(0, 0, 64, 32)
+		truck.centered = false
+		truck.scale = Vector2(3, 3)
+		truck.position = Vector2(24, GROUND - 96.0)
+		world.add_child(truck)
 
-	kid = _anim("res://assets/npc.png", 40, [["idle", 6, 0, 2, 2.0]], Vector2(245, GROUND), 3.0, Vector2(-20, -39))
-	ibu = _anim("res://assets/npc.png", 40, [["idle", 3, 0, 2, 2.0]], Vector2(293, GROUND), 3.0, Vector2(-20, -39))
-	ayah = _anim("res://assets/npc.png", 40, [["idle", 5, 0, 2, 2.0]], Vector2(341, GROUND), 3.0, Vector2(-20, -39))
-	kakek = _anim("res://assets/npc.png", 40, [["idle", 0, 0, 2, 2.0]], Vector2(389, GROUND), 3.0, Vector2(-20, -39))
-	kakak = _anim("res://assets/npc.png", 40, [["idle", 1, 0, 2, 2.0]], Vector2(437, GROUND), 3.0, Vector2(-20, -39))
-	firefighter = _anim("res://assets/firefighter.png", 32, [["idle", 0, 0, 8, 6.0], ["run", 1, 2, 6, 10.0]], Vector2(545, GROUND), 3.0, Vector2(-16, -31))
+	kid = _anim(NPC_SHEET, 40, [["idle", 6, 0, 2, 2.0]], Vector2(245, GROUND), 3.0, Vector2(-20, -39))
+	ibu = _anim(NPC_SHEET, 40, [["idle", 3, 0, 2, 2.0]], Vector2(293, GROUND), 3.0, Vector2(-20, -39))
+	ayah = _anim(NPC_SHEET, 40, [["idle", 5, 0, 2, 2.0]], Vector2(341, GROUND), 3.0, Vector2(-20, -39))
+	kakek = _anim(NPC_SHEET, 40, [["idle", 0, 0, 2, 2.0]], Vector2(389, GROUND), 3.0, Vector2(-20, -39))
+	kakak = _anim(NPC_SHEET, 40, [["idle", 1, 0, 2, 2.0]], Vector2(437, GROUND), 3.0, Vector2(-20, -39))
+
+	firefighter = AnimatedSprite2D.new()
+	firefighter.sprite_frames = _make_ff_frames()
+	firefighter.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	firefighter.centered = false
+	firefighter.offset = Vector2(-16, -31)
+	firefighter.scale = Vector2(3.0, 3.0)
+	firefighter.position = Vector2(545, GROUND)
+	world.add_child(firefighter)
+	if firefighter.sprite_frames.has_animation("idle"):
+		firefighter.play("idle")
 
 	_stage(1)
 	for p in [Vector2(20, 56), Vector2(42, 52), Vector2(40, 82), Vector2(18, 88), Vector2(30, 30), Vector2(46, 32)]:
@@ -560,7 +920,7 @@ func _process(delta: float) -> void:
 		label.text = full_text.substr(0, int(visible_chars))
 
 	if active_speaker_node != null and speech_bubble.visible:
-		var head_offset := -172.0 if mode == "intro" else -132.0
+		var head_offset := -132.0
 		var bob := sin(t * 8.0) * 3.0
 		speech_bubble.position = active_speaker_node.position + Vector2(-21, head_offset + bob)
 

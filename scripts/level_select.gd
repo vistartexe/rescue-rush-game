@@ -4,6 +4,9 @@ const Util = preload("res://scripts/util.gd")
 
 var _time := 0.0
 var _grid_offset := 0.0
+var _fire_rect: TextureRect
+var _fire_atlas: AtlasTexture
+var _fire_frames := 1
 
 func _make_style(bg_col: Color, border_col: Color, border_w: int = 3, shadow_col: Color = Color(0, 0, 0, 0), shadow_size: int = 0) -> StyleBoxFlat:
 	var sb := StyleBoxFlat.new()
@@ -62,6 +65,9 @@ func _draw_lock_icon(parent: Control, center: Vector2) -> void:
 func _process(delta: float) -> void:
 	_time += delta
 	_grid_offset = fmod(_grid_offset + 18.0 * delta, 48.0)
+	if _fire_atlas != null and _fire_frames > 0:
+		var idx := int(_time * 12.0) % _fire_frames
+		_fire_atlas.region = Rect2(idx * 64, 0, 64, 64)
 	queue_redraw()
 
 func _draw() -> void:
@@ -115,11 +121,25 @@ func _ready() -> void:
 	_label(self, "PILIH MISI", Vector2(0, 48), Vector2(960, 65), 50, Color("f5a623"))
 	_label(self, "Pilih operasi penyelamatan yang ingin dijalankan", Vector2(0, 112), Vector2(960, 32), 19, Color("c8d0dc"))
 
-	if ResourceLoader.exists("res://assets/firefighter.png"):
-		var rescuer_frames := Util.make_frames("res://assets/firefighter.png", 32, 32, [["idle", 0, 0, 8, 6.0]])
+	var idle_path := "res://assets/Firefighter/FiremanIdle.png"
+	if ResourceLoader.exists(idle_path):
+		var idle_tex := load(idle_path) as Texture2D
+		var fw := idle_tex.get_width() / 4.0
+		var fh := idle_tex.get_height()
+		var sf := SpriteFrames.new()
+		sf.add_animation("idle")
+		sf.set_animation_loop("idle", true)
+		sf.set_animation_speed("idle", 6.0)
+		for i in range(4):
+			var at := AtlasTexture.new()
+			at.atlas = idle_tex
+			at.region = Rect2(i * fw, 0, fw, fh)
+			sf.add_frame("idle", at)
+
 		var icon_left := AnimatedSprite2D.new()
-		icon_left.sprite_frames = rescuer_frames
-		icon_left.position = Vector2(305, 78)
+		icon_left.sprite_frames = sf
+		icon_left.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		icon_left.position = Vector2(305, 82)
 		icon_left.scale = Vector2(2.0, 2.0)
 		add_child(icon_left)
 		icon_left.play("idle")
@@ -139,14 +159,14 @@ func _ready() -> void:
 	)
 	add_child(btn_lvl1)
 
-	# Potong rumah kuning ke-3 yang sedang terbakar (indeks 2)
-	if ResourceLoader.exists("res://assets/house_kuning.png"):
-		var full_tex := load("res://assets/house_kuning.png") as Texture2D
+	# Potong rumah kuning ke-3 yang mulai terbakar (kolom 2, baris 0) dari rumah hancur.png
+	if ResourceLoader.exists("res://assets/rumah hancur.png"):
+		var full_tex := load("res://assets/rumah hancur.png") as Texture2D
 		var atlas := AtlasTexture.new()
 		atlas.atlas = full_tex
 		var cell_w := full_tex.get_width() / 6.0
-		var cell_h := full_tex.get_height()
-		atlas.region = Rect2(cell_w * 2, 0, cell_w, cell_h) # Ganti ke cell_w * 1 jika ingin gambar ke-2
+		var cell_h := full_tex.get_height() / 3.0
+		atlas.region = Rect2(cell_w * 2, 0, cell_w, cell_h)
 
 		var house_tex := TextureRect.new()
 		house_tex.texture = atlas
@@ -158,14 +178,24 @@ func _ready() -> void:
 		house_tex.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		btn_lvl1.add_child(house_tex)
 
-	# Animasi api menyala di atas atap rumah
-	if ResourceLoader.exists("res://assets/fire.png"):
-		var card_fire := AnimatedSprite2D.new()
-		card_fire.sprite_frames = Util.make_frames("res://assets/fire.png", 32, 32, [["burn", 0, 0, 4, 9.0]])
-		card_fire.position = Vector2(128, 42)
-		card_fire.scale = Vector2(1.6, 1.6)
-		btn_lvl1.add_child(card_fire)
-		card_fire.play("burn")
+	# Animasi api menyala di atas atap rumah memakai flame-fire-64.png (frame 64x64)
+	if ResourceLoader.exists("res://assets/flame-fire-64.png"):
+		var fire_tex := load("res://assets/flame-fire-64.png") as Texture2D
+		_fire_frames = maxi(1, int(fire_tex.get_width() / 64))
+		_fire_atlas = AtlasTexture.new()
+		_fire_atlas.atlas = fire_tex
+		_fire_atlas.region = Rect2(0, 0, 64, 64)
+
+		_fire_rect = TextureRect.new()
+		_fire_rect.texture = _fire_atlas
+		_fire_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		_fire_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_fire_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		_fire_rect.position = Vector2(303, 182)
+		_fire_rect.size = Vector2(64, 64)
+		_fire_rect.z_index = 5
+		_fire_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(_fire_rect)
 
 	_label(btn_lvl1, "TAHAP 1", Vector2(0, 122), Vector2(240, 32), 24, Color.WHITE)
 	_label(btn_lvl1, "Rumah Terbakar", Vector2(0, 154), Vector2(240, 28), 18, Color("f5a623"))

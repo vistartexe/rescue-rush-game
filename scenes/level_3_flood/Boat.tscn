@@ -1,3 +1,54 @@
 [gd_scene format=3 uid="uid://b76cypyjq0krp"]
 
-[node name="Boat" type="Node2D" unique_id=1448683041]
+[ext_resource type="Script" uid="uid://cgihfd1vl6a3e" path="res://scenes/level_3_flood/boat.gd" id="1_lul5x"]
+[ext_resource type="Texture2D" uid="uid://b13omgk3a0b3g" path="res://assets/RESCUE_RUSH_assets/08_vehicles_equipment/sprites/boat_with_sar_00.png" id="2_w4oal"]
+[ext_resource type="Texture2D" uid="uid://dyjv3nu5lcl75" path="res://assets/RESCUE_RUSH_assets/08_vehicles_equipment/sprites/boat_with_sar_01.png" id="3_c517f"]
+[ext_resource type="Texture2D" uid="uid://wjvwidoepfu2" path="res://assets/RESCUE_RUSH_assets/08_vehicles_equipment/sprites/boat_with_sar_02.png" id="4_ux8hd"]
+[ext_resource type="Texture2D" uid="uid://duxim6e0mvm8n" path="res://assets/RESCUE_RUSH_assets/08_vehicles_equipment/sprites/boat_with_sar_03.png" id="5_qg1xr"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uhgv0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_w4oal")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_c517f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ux8hd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_qg1xr")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_508kr"]
+size = Vector2(74, 31.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d2p8w"]
+size = Vector2(120, 60)
+
+[node name="boat" type="CharacterBody2D" unique_id=1534880966]
+script = ExtResource("1_lul5x")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=254813362]
+sprite_frames = SubResource("SpriteFrames_uhgv0")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.95844877
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1640988551]
+position = Vector2(1, 10.375)
+shape = SubResource("RectangleShape2D_508kr")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1496362129]
+position_smoothing_enabled = true
+
+[node name="rescuearea" type="Area2D" parent="." unique_id=143163583]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="rescuearea" unique_id=297301114]
+shape = SubResource("RectangleShape2D_d2p8w")

@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://cai0upqor04yw"]
+
+[ext_resource type="PackedScene" uid="uid://b76cypyjq0krp" path="res://scenes/level_3_flood/boat.tscn" id="1_41mpo"]
+[ext_resource type="Script" uid="uid://pbeu6emftk3h" path="res://scenes/level_3_flood/level_3_flood.gd" id="1_ivpdq"]
+[ext_resource type="PackedScene" uid="uid://bhk6cn35cmv8a" path="res://scenes/level_3_flood/FloodVictim.tscn" id="3_puqnh"]
+[ext_resource type="PackedScene" uid="uid://b76jxlj1lo3oi" path="res://scenes/level_3_flood/Posko.tscn" id="4_puqnh"]
+
+[node name="Level3Flood_tscn" type="Node2D" unique_id=2096654452]
+script = ExtResource("1_ivpdq")
+
+[node name="Air" type="ColorRect" parent="." unique_id=1394708973]
+offset_left = -600.0
+offset_right = 3000.0
+offset_bottom = 300.0
+color = Color(0.007843138, 0.53333336, 0.81960785, 1)
+
+[node name="Boat" parent="." unique_id=1448683041 instance=ExtResource("1_41mpo")]
+position = Vector2(0, -20)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1438095794]
+
+[node name="StatusLabel" type="Label" parent="HUD" unique_id=1213708731]
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 56.0
+offset_bottom = 35.0
+theme_override_font_sizes/font_size = 18
+
+[node name="MessageLabel" type="Label" parent="HUD" unique_id=1250932160]
+offset_left = 16.0
+offset_top = 490.0
+offset_right = 56.0
+offset_bottom = 516.0
+theme_override_font_sizes/font_size = 18
+
+[node name="korban" type="Node2D" parent="." unique_id=1120846423]
+
+[node name="FloodVictim" parent="korban" unique_id=725620586 instance=ExtResource("3_puqnh")]
+position = Vector2(300, -12)
+
+[node name="FloodVictim2" parent="korban" unique_id=949422213 instance=ExtResource("3_puqnh")]
+position = Vector2(700, -12)
+
+[node name="FloodVictim3" parent="korban" unique_id=398775924 instance=ExtResource("3_puqnh")]
+position = Vector2(1100, -12)
+
+[node name="Posko" parent="." unique_id=743025698 instance=ExtResource("4_puqnh")]
+position = Vector2(-200, -14)

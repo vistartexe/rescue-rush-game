@@ -1,27 +1,23 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3 uid="uid://c7egc0kwvsexn"]
 
-[ext_resource type="Script" path="res://scripts/pickup.gd" id="1_wbugh"]
-[ext_resource type="Texture2D" path="res://assets/objects.png" id="2_qg1ap"]
+[ext_resource type="Script" uid="uid://bbmlo75dp07iq" path="res://scripts/pickup.gd" id="1_wbugh"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_v7vga"]
-atlas = ExtResource("2_qg1ap")
-region = Rect2(128, 128, 32, 32)
+[sub_resource type="AtlasTexture" id="AtlasTexture_71bxr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8ew1l"]
-size = Vector2(22, 26)
+size = Vector2(17, 19)
 
-[node name="Extinguisher" type="Area2D"]
+[node name="Extinguisher" type="Area2D" unique_id=428421023]
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("1_wbugh")
 item = "apar"
 label = "APAR"
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-texture = SubResource("AtlasTexture_v7vga")
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1021360277]
+texture = SubResource("AtlasTexture_71bxr")
 centered = false
 offset = Vector2(-16, -31)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -13)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1183070648]
 shape = SubResource("RectangleShape2D_8ew1l")

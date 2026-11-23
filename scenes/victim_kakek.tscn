@@ -45,9 +45,9 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_imgdc"]
-size = Vector2(34, 16)
+size = Vector2(34, 17)
 
-[node name="VictimKakek" type="Area2D" unique_id=1528834362]
+[node name="Ayah" type="Area2D" unique_id=1528834362]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("1_rml3f")
@@ -61,5 +61,5 @@ centered = false
 offset = Vector2(-20, -39)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=745128207]
-position = Vector2(0, -8)
+position = Vector2(0, -8.5)
 shape = SubResource("RectangleShape2D_imgdc")

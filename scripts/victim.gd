@@ -12,6 +12,7 @@ func _ready() -> void:
 	add_to_group("victim")
 	collision_layer = 4
 	collision_mask = 0
+
 	spr.play("faint")
 
 func prompt() -> String:

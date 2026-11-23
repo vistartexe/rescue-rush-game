@@ -4,29 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://cw6tw12dlqtf4" path="res://assets/Firefighter/FiremanIdle.png" id="2_qhqgy"]
 [ext_resource type="Texture2D" uid="uid://1cjwyjt7ly0y" path="res://assets/Firefighter/FiremanWalk.png" id="3_dqkch"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_1yf4b"]
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fjc6g"]
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_mqo55"]
-region = Rect2(64, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_q4e3u"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_smehm"]
+atlas = ExtResource("2_qhqgy")
 region = Rect2(96, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5u5ob"]
-region = Rect2(128, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_tvjrp"]
-region = Rect2(160, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4pwb7"]
-region = Rect2(192, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_gvnah"]
-region = Rect2(224, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qlg0r"]
 atlas = ExtResource("2_qhqgy")
@@ -39,28 +19,6 @@ region = Rect2(32, 0, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_fjrip"]
 atlas = ExtResource("2_qhqgy")
 region = Rect2(64, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_smehm"]
-atlas = ExtResource("2_qhqgy")
-region = Rect2(96, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_q7xtj"]
-region = Rect2(64, 32, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_n4ei8"]
-region = Rect2(96, 32, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jh4gt"]
-region = Rect2(128, 32, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_dc306"]
-region = Rect2(160, 32, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7j5sa"]
-region = Rect2(192, 32, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_x45k1"]
-region = Rect2(224, 32, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ur7pv"]
 atlas = ExtResource("3_dqkch")
@@ -78,12 +36,6 @@ region = Rect2(192, 0, 32, 32)
 atlas = ExtResource("3_dqkch")
 region = Rect2(224, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_fewcx"]
-region = Rect2(256, 32, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bfy5h"]
-region = Rect2(288, 32, 32, 32)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_jej6c"]
 atlas = ExtResource("3_dqkch")
 region = Rect2(128, 0, 32, 32)
@@ -92,28 +44,7 @@ region = Rect2(128, 0, 32, 32)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_1yf4b")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fjc6g")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_mqo55")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_q4e3u")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5u5ob")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_tvjrp")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_4pwb7")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_gvnah")
+"texture": SubResource("AtlasTexture_smehm")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qlg0r")
@@ -123,33 +54,12 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_fjrip")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_smehm")
 }],
 "loop": 1,
 "name": &"idle",
 "speed": 6.0
 }, {
 "frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_q7xtj")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_n4ei8")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_jh4gt")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_dc306")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_7j5sa")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_x45k1")
-}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ur7pv")
 }, {
@@ -167,12 +77,6 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fewcx")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_bfy5h")
-}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_jej6c")
 }],
@@ -196,7 +100,8 @@ script = ExtResource("1_gn85u")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1724955919]
 sprite_frames = SubResource("SpriteFrames_a3fac")
-animation = &"spray"
+animation = &"idle"
+frame_progress = 0.33812237
 centered = false
 offset = Vector2(-16, -31)
 

@@ -1,8 +1,7 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene format=3 uid="uid://b04vwyu2bps6b"]
 
-[ext_resource type="Script" path="res://scripts/debris.gd" id="1_f5p3d"]
-[ext_resource type="Texture2D" path="res://assets/objects.png" id="2_t2ck2"]
-[ext_resource type="Script" path="res://scripts/interact_proxy.gd" id="3_x7l0b"]
+[ext_resource type="Script" uid="uid://dy02tip8u5iqc" path="res://scripts/debris.gd" id="1_f5p3d"]
+[ext_resource type="Script" uid="uid://cdnekx48bo14s" path="res://scripts/interact_proxy.gd" id="3_x7l0b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rjnbg"]
 size = Vector2(14, 32)
@@ -10,29 +9,26 @@ size = Vector2(14, 32)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_45b16"]
 size = Vector2(36, 36)
 
-[node name="Debris" type="Node2D"]
+[node name="Debris" type="Node2D" unique_id=93739813]
 script = ExtResource("1_f5p3d")
-needs_axe = true
-hits_needed = 3
 
-[node name="Body" type="StaticBody2D" parent="."]
+[node name="Body" type="StaticBody2D" parent="." unique_id=1890226269]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Body"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body" unique_id=1078430562]
 position = Vector2(0, -16)
 shape = SubResource("RectangleShape2D_rjnbg")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource("2_t2ck2")
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=230695005]
 centered = false
 offset = Vector2(-16, -31)
 region_enabled = true
 region_rect = Rect2(0, 64, 32, 32)
 
-[node name="InteractArea" type="Area2D" parent="."]
+[node name="InteractArea" type="Area2D" parent="." unique_id=1711301351]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("3_x7l0b")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea" unique_id=1821754038]
 position = Vector2(0, -18)
 shape = SubResource("RectangleShape2D_45b16")

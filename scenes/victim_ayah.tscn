@@ -1,3 +1,72 @@
 [gd_scene format=3 uid="uid://b37ncgf5r1e11"]
 
+[ext_resource type="Texture2D" uid="uid://bxiig0cul2it8" path="res://assets/rescue_rush_npc_sheet.png" id="1_urd81"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_urd81"]
+atlas = ExtResource("1_urd81")
+region = Rect2(160, 200, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ftor"]
+atlas = ExtResource("1_urd81")
+region = Rect2(200, 200, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_25umq"]
+atlas = ExtResource("1_urd81")
+region = Rect2(240, 200, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vb28e"]
+atlas = ExtResource("1_urd81")
+region = Rect2(280, 200, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ytxp3"]
+atlas = ExtResource("1_urd81")
+region = Rect2(320, 200, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o7g4j"]
+atlas = ExtResource("1_urd81")
+region = Rect2(360, 200, 40, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nmd57"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_urd81")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ftor")
+}],
+"loop": 1,
+"name": &"faint",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_25umq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vb28e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ytxp3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o7g4j")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nmd57"]
+size = Vector2(31.25, 32.75)
+
 [node name="Ayah" type="Area2D" unique_id=1825058450]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=514809025]
+sprite_frames = SubResource("SpriteFrames_nmd57")
+animation = &"faint"
+autoplay = "faint"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=564702677]
+position = Vector2(1, 7)
+shape = SubResource("RectangleShape2D_nmd57")

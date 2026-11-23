@@ -2,30 +2,33 @@
 
 [ext_resource type="Script" uid="uid://dhfmq15ctwycf" path="res://scripts/level.gd" id="1_kbakr"]
 [ext_resource type="PackedScene" uid="uid://do1hmcadfmqwh" path="res://scenes/block.tscn" id="2_whttb"]
+[ext_resource type="Texture2D" uid="uid://cx15xrk8psfmr" path="res://assets/background/randomСolor/texture_atlas.png" id="3_2cbcq"]
 [ext_resource type="PackedScene" uid="uid://cbr0b54ist471" path="res://scenes/door.tscn" id="8_qimmj"]
-[ext_resource type="PackedScene" path="res://scenes/debris.tscn" id="10_vw3w6"]
+[ext_resource type="PackedScene" uid="uid://b04vwyu2bps6b" path="res://scenes/debris.tscn" id="10_vw3w6"]
 [ext_resource type="PackedScene" path="res://scenes/ladder.tscn" id="12_b7juh"]
 [ext_resource type="Script" uid="uid://cfqud8e0ca7fq" path="res://scripts/victim.gd" id="13_7nomh"]
 [ext_resource type="PackedScene" uid="uid://c7egc0kwvsexn" path="res://scenes/extinguisher.tscn" id="14_qgt56"]
 [ext_resource type="PackedScene" uid="uid://b37ncgf5r1e11" path="res://scenes/victim_ayah.tscn" id="15_1s4pk"]
 [ext_resource type="PackedScene" uid="uid://bmahkkaeai12w" path="res://scenes/axe.tscn" id="16_eqebi"]
-[ext_resource type="PackedScene" path="res://scenes/key.tscn" id="17_whd20"]
+[ext_resource type="PackedScene" uid="uid://6u47ofrdyi2e" path="res://scenes/victim_kakak.tscn" id="16_x2xxo"]
+[ext_resource type="PackedScene" uid="uid://y1lsdrmttvy8" path="res://scenes/key.tscn" id="17_whd20"]
 [ext_resource type="PackedScene" path="res://scenes/exit_zone.tscn" id="18_7jgmx"]
 [ext_resource type="PackedScene" uid="uid://cl2pks26iehjd" path="res://scenes/fire.tscn" id="20_uyh5i"]
 [ext_resource type="PackedScene" uid="uid://dxxt1ylyuhjpo" path="res://scenes/victim_kakek.tscn" id="22_qtqsv"]
-[ext_resource type="PackedScene" path="res://scenes/victim_ibu.tscn" id="24_riaan"]
-[ext_resource type="PackedScene" path="res://scenes/victim_anak.tscn" id="25_g08dj"]
+[ext_resource type="PackedScene" uid="uid://bgsyvxn8yxoyg" path="res://scenes/victim_ibu.tscn" id="24_riaan"]
+[ext_resource type="PackedScene" uid="uid://bowbhfjdqo8qn" path="res://scenes/victim_anak.tscn" id="25_g08dj"]
 [ext_resource type="PackedScene" uid="uid://ietllk3h80mo" path="res://scenes/player.tscn" id="26_s06ep"]
 [ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="28_rruc1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5bdln"]
+atlas = ExtResource("3_2cbcq")
+region = Rect2(256.318, 384.05673, 31.16272, 32.23831)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xxmta"]
 region = Rect2(128, 64, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1ve87"]
 region = Rect2(160, 64, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fggmm"]
-region = Rect2(224, 96, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wwyva"]
 region = Rect2(0, 96, 32, 32)
@@ -55,21 +58,145 @@ script = ExtResource("1_kbakr")
 
 [node name="Langit" parent="Latar" unique_id=1845701686 instance=ExtResource("2_whttb")]
 z_index = -20
-position = Vector2(-420, 0)
+position = Vector2(-521, 23)
 size = Vector2(2240, 340)
 color = Color(0.0784314, 0.0941176, 0.180392, 1)
 solid = false
 
 [node name="RuangTamu" parent="Latar" unique_id=236194405 instance=ExtResource("2_whttb")]
 z_index = -10
-position = Vector2(0, 202)
-size = Vector2(650, 98)
-color = Color(0.39130047, 0.6858145, 0.6447686, 1)
-solid = false
+position = Vector2(-2, 204)
+
+[node name="Sprite2D2" type="Sprite2D" parent="Latar/RuangTamu" unique_id=1379768227]
+position = Vector2(621.125, 22.25)
+scale = Vector2(1.7500006, 1.546875)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D2" unique_id=488241732]
+position = Vector2(-30.903717, 0.20779419)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D2" unique_id=1771927884]
+position = Vector2(-61.71118, 0.20779419)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D2" unique_id=1549113837]
+position = Vector2(-92.51865, 0.20779419)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D6" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D2" unique_id=205795474]
+position = Vector2(-122.92853, 0.48484448)
+scale = Vector2(0.9956003, 1.0230821)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Latar/RuangTamu" unique_id=977110769]
+position = Vector2(624, 71)
+scale = Vector2(1.5887094, 1.546875)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D3" unique_id=107614689]
+position = Vector2(-33.36042, 3.2323198)
+scale = Vector2(1.1801414, 1.1976798)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D3" unique_id=1191212585]
+position = Vector2(-69.2386, 3.2323198)
+scale = Vector2(1.1801414, 1.1976798)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D3" unique_id=2097748164]
+position = Vector2(-103.857925, 4.708767e-06)
+scale = Vector2(1.0672293, 1.0129818)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D3/Sprite2D5" unique_id=1461795347]
+position = Vector2(-30.079283, 1.2763579)
+scale = Vector2(0.9515551, 1.0176456)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D3/Sprite2D5" unique_id=1556559128]
+position = Vector2(-60.748398, -0.6381779)
+scale = Vector2(1.0466826, 1.0176454)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Latar/RuangTamu" unique_id=783503010]
+position = Vector2(357, 21)
+scale = Vector2(1.5887094, 1.546875)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D4" unique_id=746662212]
+position = Vector2(-29.249859, -0.5309386)
+scale = Vector2(0.914944, 0.9624761)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D4" unique_id=319726248]
+position = Vector2(-57.279213, 1.1250377e-06)
+scale = Vector2(0.89402026, 0.93578374)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Latar/RuangTamu" unique_id=254933515]
+position = Vector2(302.8125, 69.625)
+scale = Vector2(1.6653211, 1.7109374)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D5" unique_id=897178443]
+position = Vector2(-29.395514, -0.2575106)
+scale = Vector2(0.924341, 0.9795653)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D5" unique_id=816326850]
+position = Vector2(-57.383503, 0.22148868)
+scale = Vector2(0.90074867, 0.94962674)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D5" unique_id=1155700659]
+position = Vector2(-51.903355, -26.2164)
+scale = Vector2(1.1476331, 1.0677488)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D5/Sprite2D5" unique_id=1264954045]
+position = Vector2(-29.395514, -0.2575106)
+scale = Vector2(0.924341, 0.9795653)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D5/Sprite2D5" unique_id=502801569]
+position = Vector2(-57.383503, 0.22148868)
+scale = Vector2(0.90074867, 0.94962674)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D5/Sprite2D5" unique_id=1767796231]
+position = Vector2(-33.26297, 24.643192)
+scale = Vector2(1.0651065, 1.0198524)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D5/Sprite2D5/Sprite2D5" unique_id=1596598610]
+position = Vector2(-29.395514, -0.2575106)
+scale = Vector2(0.924341, 0.9795653)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D5/Sprite2D5/Sprite2D5" unique_id=778063920]
+position = Vector2(-59.027805, 0.22148868)
+scale = Vector2(1.0068327, 0.94962674)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D5/Sprite2D5/Sprite2D5" unique_id=1580467703]
+position = Vector2(2.1172664, -23.039608)
+scale = Vector2(1.0651065, 1.0198524)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D5/Sprite2D5/Sprite2D5/Sprite2D5" unique_id=225948688]
+position = Vector2(-29.395514, -0.2575106)
+scale = Vector2(0.924341, 0.9795653)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D5/Sprite2D5/Sprite2D5/Sprite2D5" unique_id=393165877]
+position = Vector2(-55.637558, 0.22148868)
+scale = Vector2(0.78810704, 0.94962674)
+texture = SubResource("AtlasTexture_5bdln")
 
 [node name="Dapur" parent="Latar" unique_id=373521075 instance=ExtResource("2_whttb")]
 z_index = -10
-position = Vector2(650, 202)
+position = Vector2(652, 204)
 size = Vector2(650, 98)
 color = Color(0.784314, 0.737255, 0.627451, 1)
 solid = false
@@ -96,6 +223,11 @@ color = Color(0.54902, 0.501961, 0.596078, 1)
 solid = false
 
 [node name="Struktur" type="Node2D" parent="." unique_id=278339390]
+
+[node name="DindingKiriAtas2" parent="Struktur" unique_id=585778264 instance=ExtResource("2_whttb")]
+position = Vector2(-1, 153)
+size = Vector2(16, 118)
+color = Color(0.290196, 0.2, 0.156863, 1)
 
 [node name="LantaiBawah" parent="Struktur" unique_id=2146975307 instance=ExtResource("2_whttb")]
 position = Vector2(0, 300)
@@ -173,7 +305,6 @@ offset = Vector2(-16, -31)
 [node name="Kursi1" type="Sprite2D" parent="Dekorasi" unique_id=1382649604]
 z_index = -5
 position = Vector2(205, 300)
-texture = SubResource("AtlasTexture_fggmm")
 centered = false
 offset = Vector2(-16, -31)
 
@@ -227,6 +358,8 @@ texture = SubResource("AtlasTexture_35bf0")
 centered = false
 offset = Vector2(-32, -32)
 
+[node name="Meja2" type="Sprite2D" parent="Dekorasi" unique_id=1214046298]
+
 [node name="Objek" type="Node2D" parent="." unique_id=2031575299]
 
 [node name="PintuDepan" parent="Objek" unique_id=663206876 instance=ExtResource("8_qimmj")]
@@ -254,10 +387,11 @@ position = Vector2(240, 300)
 position = Vector2(471, 293)
 
 [node name="Kunci" parent="Objek" unique_id=1607570742 instance=ExtResource("17_whd20")]
-position = Vector2(900, 300)
+position = Vector2(902, 284)
 
 [node name="ZonaKeluar" parent="Objek" unique_id=1978951765 instance=ExtResource("18_7jgmx")]
-position = Vector2(-20, 200)
+visible = false
+position = Vector2(-1, 202)
 size = Vector2(60, 100)
 
 [node name="Api" type="Node2D" parent="." unique_id=1741242242]
@@ -272,30 +406,31 @@ position = Vector2(539, 180)
 position = Vector2(534, 178)
 
 [node name="Api560_192" parent="Api" unique_id=1901207663 instance=ExtResource("20_uyh5i")]
-position = Vector2(380, 210)
+position = Vector2(385, 211)
 rotation = -3.1415927
 
 [node name="Api560_194" parent="Api" unique_id=1218728573 instance=ExtResource("20_uyh5i")]
-position = Vector2(417, 283.00003)
-rotation = -2.8797934
+visible = false
+position = Vector2(432, 290)
 
 [node name="Korban" type="Node2D" parent="." unique_id=1910065367]
 
 [node name="Kakek" parent="Korban" unique_id=52761845 instance=ExtResource("22_qtqsv")]
 position = Vector2(1600, 300)
 
-[node name="Ibu" type="Area2D" parent="Korban" unique_id=1480605555 instance=ExtResource("24_riaan")]
+[node name="Ibu" parent="Korban" unique_id=1480605555 instance=ExtResource("24_riaan")]
 position = Vector2(1500, 190)
-collision_layer = 4
-collision_mask = 0
-script = ExtResource("13_7nomh")
-victim_name = "Ibu"
 
 [node name="Anak" parent="Korban" unique_id=913562759 instance=ExtResource("25_g08dj")]
 position = Vector2(260, 190)
 
 [node name="Ayah" parent="Korban" unique_id=1825058450 instance=ExtResource("15_1s4pk")]
+position = Vector2(332, 287)
 script = ExtResource("13_7nomh")
+victim_name = "Ayah"
+
+[node name="Kakak" parent="Korban" unique_id=1540817544 instance=ExtResource("16_x2xxo")]
+position = Vector2(792, 289)
 
 [node name="Player" parent="." unique_id=38189961 instance=ExtResource("26_s06ep")]
 position = Vector2(98, 304)

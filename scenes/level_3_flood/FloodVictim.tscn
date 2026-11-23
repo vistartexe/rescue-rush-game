@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://bhk6cn35cmv8a"]
+
+[ext_resource type="Script" uid="uid://bhf1hsa7ywnvh" path="res://scenes/level_3_flood/flood_victim.gd" id="1_e81v4"]
+[ext_resource type="Texture2D" uid="uid://b3lb7obgf5cwk" path="res://assets/RESCUE_RUSH_assets/03_characters_victims/sprites/floating_00.png" id="2_aubvr"]
+[ext_resource type="Texture2D" uid="uid://ee7luooq0n46" path="res://assets/RESCUE_RUSH_assets/03_characters_victims/sprites/floating_01.png" id="3_77ndl"]
+[ext_resource type="Texture2D" uid="uid://bv43ove3gaxk4" path="res://assets/RESCUE_RUSH_assets/03_characters_victims/sprites/floating_02.png" id="4_8mxjh"]
+[ext_resource type="Texture2D" uid="uid://b5fd020pikctt" path="res://assets/RESCUE_RUSH_assets/03_characters_victims/sprites/floating_03.png" id="5_3j55h"]
+[ext_resource type="Texture2D" uid="uid://dtgqammtet2a2" path="res://assets/RESCUE_RUSH_assets/03_characters_victims/sprites/waving_for_help_00.png" id="6_w66d7"]
+[ext_resource type="Texture2D" uid="uid://dq0ua61b0bc3e" path="res://assets/RESCUE_RUSH_assets/03_characters_victims/sprites/waving_for_help_01.png" id="7_3qylr"]
+[ext_resource type="Texture2D" uid="uid://d1s843d5x2glo" path="res://assets/RESCUE_RUSH_assets/03_characters_victims/sprites/waving_for_help_02.png" id="8_8hbs5"]
+[ext_resource type="Texture2D" uid="uid://d4f25jsws6llu" path="res://assets/RESCUE_RUSH_assets/03_characters_victims/sprites/waving_for_help_03.png" id="9_p618g"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mua1o"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_aubvr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_77ndl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_8mxjh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_3j55h")
+}],
+"loop": 1,
+"name": &"floating",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_w66d7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_3qylr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_8hbs5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_p618g")
+}],
+"loop": 1,
+"name": &"waving",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_21fbi"]
+size = Vector2(40, 24)
+
+[node name="FloodVictim" type="Area2D" unique_id=725620586]
+script = ExtResource("1_e81v4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=591268701]
+sprite_frames = SubResource("SpriteFrames_mua1o")
+animation = &"waving"
+frame_progress = 0.5377707
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1986555098]
+shape = SubResource("RectangleShape2D_21fbi")

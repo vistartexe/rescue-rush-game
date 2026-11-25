@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c7egc0kwvsexn"]
 
 [ext_resource type="Script" uid="uid://bbmlo75dp07iq" path="res://scripts/pickup.gd" id="1_wbugh"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_apar.png" id="2_apar"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_71bxr"]
 
@@ -15,7 +16,7 @@ item = "apar"
 label = "APAR"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1021360277]
-texture = SubResource("AtlasTexture_71bxr")
+texture = ExtResource("2_apar")
 centered = false
 offset = Vector2(-16, -31)
 

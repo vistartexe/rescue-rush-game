@@ -665,8 +665,8 @@ func _build_ui() -> void:
 	panel.add_child(label)
 
 	var hint := Label.new()
-	hint.text = "Enter / Spasi: lewati"
-	hint.position = Vector2(785, 10)
+	hint.text = "E: lanjut dialog    Enter: lewati"
+	hint.position = Vector2(660, 10)
 	hint.add_theme_font_size_override("font_size", 14)
 	hint.modulate = Color(1, 1, 1, 0.75)
 	ui.add_child(hint)
@@ -905,9 +905,46 @@ func _setup_end() -> void:
 	_at(16.0, func() -> void: _edu())
 
 func _edu() -> void:
+	if overlay.visible:
+		return
 	done = true
 	overlay.visible = true
-	l_edu.text = "MISI SELESAI!\n\nIngat saat terjadi kebakaran:\n- Tetap tenang, merunduk, dan hindari asap\n- Keluar lewat jalan teraman, jangan kembali ke dalam\n- Segera telepon pemadam kebakaran: 113\n- Jangan bermain korek api dan lilin\n\n[R] Main lagi     [Esc] Menu"
+	_show_result_stars()
+	l_edu.text = "MISI SELESAI!\n\nIngat saat terjadi kebakaran:\n- Tetap tenang, merunduk, dan hindari asap\n- Keluar lewat jalan teraman, jangan kembali ke dalam\n- Segera telepon pemadam kebakaran: 113\n- Jangan bermain korek api dan lilin\n\n[Enter / E] Misi Berikutnya     [R] Main lagi     [Esc] Menu"
+
+func _show_result_stars() -> void:
+	var cfg := ConfigFile.new()
+	if cfg.load("user://rescue_rush.cfg") != OK:
+		return
+	var n: int = int(cfg.get_value("level1", "last_stars", 0))
+	var tm: float = float(cfg.get_value("level1", "last_time", 0.0))
+	if n <= 0:
+		return
+	var full_p := "res://assets/level2/star_full.png"
+	var empty_p := "res://assets/level2/star_empty.png"
+	if ResourceLoader.exists(full_p) and ResourceLoader.exists(empty_p):
+		for i in range(3):
+			var st := TextureRect.new()
+			st.texture = load(full_p if i < n else empty_p) as Texture2D
+			st.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			st.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			st.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			st.size = Vector2(64, 64)
+			st.position = Vector2(480 - 100 + i * 70, 30)
+			st.pivot_offset = Vector2(32, 32)
+			st.scale = Vector2.ZERO
+			overlay.add_child(st)
+			var tw := st.create_tween()
+			tw.tween_interval(0.3 * i + 0.2)
+			tw.tween_property(st, "scale", Vector2(1.2, 1.2), 0.15)
+			tw.tween_property(st, "scale", Vector2.ONE, 0.1)
+	var tl := Label.new()
+	tl.text = "Waktu: %d:%02d" % [int(tm / 60.0), int(tm) % 60]
+	tl.position = Vector2(0, 98)
+	tl.size = Vector2(960, 30)
+	tl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	tl.add_theme_font_size_override("font_size", 22)
+	overlay.add_child(tl)
 
 func _process(delta: float) -> void:
 	t += delta
@@ -935,13 +972,32 @@ func _process(delta: float) -> void:
 	if phone != null and phone.visible:
 		phone.region_rect = Rect2((int(t * 4.0) % 3) * 32, 32, 32, 32)
 
+func _advance() -> void:
+	# Tombol E: selesaikan teks yang sedang diketik, atau langsung ke dialog berikutnya.
+	if done:
+		return
+	if visible_chars < full_text.length():
+		visible_chars = float(full_text.length())
+		label.text = full_text
+		return
+	if step_i < steps.size():
+		t = maxf(t, float(steps[step_i]["t"]))
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not (event is InputEventKey) or not event.pressed or event.echo:
+		return
+	if event.keycode == KEY_E:
+		if mode == "end" and overlay.visible:
+			get_tree().change_scene_to_file("res://scenes/level_select.tscn")
+		else:
+			_advance()
 		return
 	if mode == "intro" and (event.keycode == KEY_ENTER or event.keycode == KEY_SPACE):
 		_go_level()
 	elif mode == "end" and not overlay.visible and (event.keycode == KEY_ENTER or event.keycode == KEY_SPACE):
 		_edu()
+	elif mode == "end" and overlay.visible and (event.keycode == KEY_ENTER or event.keycode == KEY_SPACE):
+		get_tree().change_scene_to_file("res://scenes/level_select.tscn")
 	elif mode == "end" and overlay.visible and event.keycode == KEY_R:
 		get_tree().change_scene_to_file("res://scenes/cutscene_intro.tscn")
 	elif event.keycode == KEY_ESCAPE:

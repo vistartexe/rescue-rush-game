@@ -433,6 +433,6 @@ victim_name = "Ayah"
 position = Vector2(792, 289)
 
 [node name="Player" parent="." unique_id=38189961 instance=ExtResource("26_s06ep")]
-position = Vector2(98, 304)
+position = Vector2(99, 300)
 
 [node name="HUD" parent="." unique_id=263704862 instance=ExtResource("28_rruc1")]

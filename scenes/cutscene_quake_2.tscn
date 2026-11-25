@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/cutscene_quake.gd" id="1"]
+
+[node name="CutsceneQuake2" type="Node2D"]
+script = ExtResource("1")
+mode = "sar"
+next_scene = "res://scenes/level_2.tscn"

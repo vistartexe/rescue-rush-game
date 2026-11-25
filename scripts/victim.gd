@@ -5,11 +5,13 @@ extends Area2D
 var carried := false
 var delivered := false
 var player: Node = null
+var home := Vector2.ZERO
 
 @onready var spr: AnimatedSprite2D = $AnimatedSprite2D
 
 func _ready() -> void:
 	add_to_group("victim")
+	home = global_position
 	collision_layer = 4
 	collision_mask = 0
 	spr.play("faint")
@@ -29,6 +31,14 @@ func set_carried(p: Node) -> void:
 	player = p
 	collision_layer = 0
 	z_index = 2
+
+func release() -> void:
+	# Dipanggil saat pemain kehilangan nyawa: korban dikembalikan ke tempat semula.
+	carried = false
+	player = null
+	collision_layer = 4
+	z_index = 0
+	global_position = home
 
 func deliver(pos: Vector2) -> void:
 	carried = false

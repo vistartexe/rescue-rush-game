@@ -7,14 +7,19 @@ signal died
 signal message(text: String, secs: float)
 signal hint_changed(text: String)
 signal inventory_changed(items: Array)
+signal life_lost(lives_left: int, reason: String)
 
 const SPEED := 100.0
 const JUMP := -280.0
 const GRAVITY := 900.0
 const CLIMB := 70.0
 
-var health := 100.0
-var dead := false
+const MAX_LIVES := 3
+
+var lives := MAX_LIVES
+var spawn_point := Vector2.ZERO
+var invuln := 0.0
+var dead := false   # true = game over (nyawa habis)
 var crouching := false
 var climbing := false
 var ladder: Node = null
@@ -35,6 +40,7 @@ var ladder_lock := 0.0
 
 func _ready() -> void:
 	add_to_group("player")
+	spawn_point = global_position
 	anim.play("idle")
 
 func set_limits(r: Rect2) -> void:
@@ -44,17 +50,37 @@ func set_limits(r: Rect2) -> void:
 	cam.limit_bottom = int(r.end.y)
 
 # ------------------------------------------------------------ status
-func hurt(amount: float) -> void:
+func hurt(_amount: float = 1.0) -> void:
+	# Semua bahaya (api, batu jatuh, dll) langsung mematikan: kurangi 1 nyawa.
+	kill("Kamu terluka!")
+
+func kill(reason := "Kamu terluka!", force := false) -> void:
 	if dead:
 		return
-	health -= amount
-	if amount > 0.3:
-		flash = 0.25
-	if health <= 0.0:
-		health = 0.0
+	if invuln > 0.0 and not force:
+		return
+	lives -= 1
+	flash = 0.4
+	water.emitting = false
+	var v := drop_victim()
+	if v != null and v.has_method("release"):
+		v.release()
+	if lives <= 0:
+		lives = 0
 		dead = true
-		water.emitting = false
+		life_lost.emit(lives, reason)
 		died.emit()
+		return
+	life_lost.emit(lives, reason)
+	respawn()
+
+func respawn() -> void:
+	global_position = spawn_point
+	velocity = Vector2.ZERO
+	climbing = false
+	ladder_lock = 0.5
+	invuln = 1.6
+	cam.reset_smoothing()
 
 func add_item(item: String, label := "") -> void:
 	items.append(item)
@@ -75,7 +101,7 @@ func pick_victim(v: Node) -> void:
 		return
 	carrying = v
 	v.set_carried(self)
-	message.emit("%s digendong. Bawa keluar lewat pintu depan (kiri)!" % v.victim_name, 3.5)
+	message.emit("%s digendong. Bawa keluar ke area aman / pintu keluar di sebelah kiri!" % v.victim_name, 3.5)
 
 func drop_victim() -> Node:
 	var v := carrying
@@ -100,6 +126,8 @@ func _physics_process(delta: float) -> void:
 	if dead:
 		return
 	flash = max(0.0, flash - delta)
+	invuln = max(0.0, invuln - delta)
+	anim.modulate.a = 0.4 if (invuln > 0.0 and int(invuln * 10.0) % 2 == 0) else 1.0
 	ladder_lock = max(0.0, ladder_lock - delta)
 	var left := Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT)
 	var right := Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT)

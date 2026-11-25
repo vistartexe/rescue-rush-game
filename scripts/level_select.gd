@@ -19,6 +19,27 @@ func _make_style(bg_col: Color, border_col: Color, border_w: int = 3, shadow_col
 		sb.shadow_size = shadow_size
 	return sb
 
+func _add_star_row(card: Control, section: String) -> void:
+	# Tiga ikon bintang terbaik untuk satu tahap (diisi setelah misi selesai).
+	var best := 0
+	var cfg := ConfigFile.new()
+	if cfg.load("user://rescue_rush.cfg") == OK:
+		best = int(cfg.get_value(section, "stars", 0))
+	var full_p := "res://assets/level2/star_full.png"
+	var empty_p := "res://assets/level2/star_empty.png"
+	if not (ResourceLoader.exists(full_p) and ResourceLoader.exists(empty_p)):
+		return
+	for i in range(3):
+		var st := TextureRect.new()
+		st.texture = load(full_p if i < best else empty_p) as Texture2D
+		st.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		st.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		st.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		st.position = Vector2(66 + i * 36, 176)
+		st.size = Vector2(32, 32)
+		st.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		card.add_child(st)
+
 func _label(parent: Node, text: String, pos: Vector2, sz: Vector2, font_sz: int, col: Color = Color.WHITE) -> Label:
 	var l := Label.new()
 	l.text = text
@@ -199,27 +220,40 @@ func _ready() -> void:
 
 	_label(btn_lvl1, "TAHAP 1", Vector2(0, 122), Vector2(240, 32), 24, Color.WHITE)
 	_label(btn_lvl1, "Rumah Terbakar", Vector2(0, 154), Vector2(240, 28), 18, Color("f5a623"))
+	_add_star_row(btn_lvl1, "level1")
 	btn_lvl1.grab_focus()
 
-	# Kartu TAHAP 2 (Terkunci)
-	var lvl2_exists := ResourceLoader.exists("res://scenes/level_2.tscn")
+	# Kartu TAHAP 2 (Gempa Bumi di Sekolah)
 	var btn_lvl2 := Button.new()
 	btn_lvl2.position = Vector2(505, 175)
 	btn_lvl2.size = Vector2(240, 210)
-	var sb2 := _make_style(Color(0.10, 0.12, 0.16, 0.88), Color("4a5363"), 3)
-	btn_lvl2.add_theme_stylebox_override("normal", sb2)
-	btn_lvl2.add_theme_stylebox_override("disabled", sb2)
-	btn_lvl2.add_theme_stylebox_override("hover", sb2)
-	btn_lvl2.disabled = not lvl2_exists
+	var sb2_normal := _make_style(Color(0.11, 0.14, 0.20, 0.92), Color("f5a623"), 4, Color(0.96, 0.65, 0.14, 0.3), 14)
+	var sb2_hover := _make_style(Color(0.15, 0.19, 0.26, 0.96), Color("ffd166"), 4, Color(1.0, 0.82, 0.4, 0.55), 18)
+	btn_lvl2.add_theme_stylebox_override("normal", sb2_normal)
+	btn_lvl2.add_theme_stylebox_override("hover", sb2_hover)
+	btn_lvl2.add_theme_stylebox_override("focus", sb2_hover)
+	btn_lvl2.add_theme_stylebox_override("pressed", sb2_normal)
 	btn_lvl2.pressed.connect(func():
-		if lvl2_exists:
-			get_tree().change_scene_to_file("res://scenes/level_2.tscn")
+		get_tree().change_scene_to_file("res://scenes/cutscene_quake_1.tscn")
 	)
 	add_child(btn_lvl2)
 
-	_draw_lock_icon(btn_lvl2, Vector2(120, 68))
-	_label(btn_lvl2, "TAHAP 2", Vector2(0, 122), Vector2(240, 32), 24, Color("7b8494"))
-	_label(btn_lvl2, "(Misi Berikutnya)", Vector2(0, 154), Vector2(240, 28), 17, Color("5c6473"))
+	var school_path := "res://assets/level2/school_wall_ruined.png"
+	if ResourceLoader.exists(school_path):
+		var school_tex := TextureRect.new()
+		school_tex.texture = load(school_path) as Texture2D
+		school_tex.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		school_tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		school_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		school_tex.position = Vector2(72, 6)
+		school_tex.size = Vector2(96, 96)
+		school_tex.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		btn_lvl2.add_child(school_tex)
+
+	_label(btn_lvl2, "TAHAP 2", Vector2(0, 106), Vector2(240, 30), 24, Color.WHITE)
+	_label(btn_lvl2, "Gempa Bumi di Sekolah", Vector2(0, 136), Vector2(240, 26), 16, Color("f5a623"))
+
+	_add_star_row(btn_lvl2, "level2")
 
 	# Tombol KEMBALI
 	var btn_back := Button.new()

@@ -1,6 +1,6 @@
 extends Node2D
 ## Pengatur Level 3 (Bendungan Jebol dan Banjir).
-## Tahap 7: timer, sistem 3 bintang, dan panel hasil.
+## Timer, sistem 3 bintang, dan panel hasil.
 
 @export var time_limit: float = 240.0    # batas waktu misi (detik). Habis = misi berakhir
 @export var star_time: float = 150.0     # semua selamat sebelum detik ini = bintang "Cepat"
@@ -30,6 +30,7 @@ var _message_time: float = 0.0
 
 func _ready() -> void:
 	total_victims = get_tree().get_nodes_in_group("flood_victim").size()
+	_layout_result_panel()
 	result_panel.visible = false
 	boat.passengers_changed.connect(_on_boat_changed)
 	boat.health_changed.connect(_on_boat_changed)
@@ -38,6 +39,36 @@ func _ready() -> void:
 	_refresh_status()
 	_update_timer_label()
 	_show_message("A/D gerak, W/S pindah jalur, E tolong korban. Waktu terbatas!", 7.0)
+
+
+# Mengatur posisi, ukuran, font, dan warna isi panel hasil.
+func _layout_result_panel() -> void:
+	var background = get_node_or_null("HUD/ResultPanel/Background")
+	if background != null:
+		background.position = Vector2(480.0, 270.0)
+		background.scale = Vector2(4.0, 4.0)
+
+	for i in range(stars.size()):
+		stars[i].position = Vector2(416.0 + 64.0 * i, 236.0)
+		stars[i].scale = Vector2(2.5, 2.5)
+
+	var dark_brown := Color(0.17, 0.1, 0.05)
+
+	title_label.position = Vector2(292.0, 150.0)
+	title_label.size = Vector2(376.0, 40.0)
+	title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	title_label.add_theme_font_size_override("font_size", 20)
+	title_label.add_theme_color_override("font_color", Color.WHITE)
+	title_label.add_theme_color_override("font_outline_color", dark_brown)
+	title_label.add_theme_constant_override("outline_size", 4)
+
+	detail_label.position = Vector2(292.0, 268.0)
+	detail_label.size = Vector2(376.0, 112.0)
+	detail_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	detail_label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	detail_label.add_theme_font_size_override("font_size", 14)
+	detail_label.add_theme_color_override("font_color", dark_brown)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -85,7 +116,7 @@ func _end_mission(destroyed: bool) -> void:
 		return
 	finished = true
 
-		# Bekukan perahu, korban, dan rintangan (kalau node-nya ada).
+	# Bekukan perahu, korban, dan rintangan (kalau node-nya ada).
 	for node_name in ["Boat", "Korban", "Rintangan"]:
 		var node := get_node_or_null(node_name)
 		if node != null:
@@ -112,7 +143,7 @@ func _end_mission(destroyed: bool) -> void:
 	else:
 		title_label.text = "MISI GAGAL"
 
-	detail_label.text = "1. Misi selesai: %s\n2. Semua selamat (%d/%d): %s\n3. Cepat (maks %d dtk): %s\nWaktumu: %d dtk\n\nTekan R untuk main lagi" % [
+	detail_label.text = "1. Misi selesai: %s\n2. Semua selamat (%d/%d): %s\n3. Cepat (maks %d dtk): %s\nWaktumu: %d dtk\nTekan R untuk main lagi" % [
 		_yes_no(star_done),
 		saved_victims, total_victims, _yes_no(star_all),
 		int(star_time), _yes_no(star_fast),

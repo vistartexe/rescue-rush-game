@@ -1,13 +1,24 @@
 extends CharacterBody2D
 ## Perahu karet pemain (Level 3).
-## Bergerak kiri-kanan di air dan menolong korban dengan tombol E.
+## A/D atau panah kiri/kanan = bergerak, W/S atau panah atas/bawah = pindah jalur,
+## E = menolong korban.
 
 signal passengers_changed(count: int, capacity: int)
 signal message(text: String)
+signal health_changed(current: int, maximum: int)
+signal destroyed
 
-@export var capacity: int = 3             # jumlah korban maksimal di perahu
-@export var rescue_range_x: float = 90.0  # jangkauan menolong ke kiri/kanan
-@export var rescue_range_y: float = 60.0  # jangkauan menolong ke atas/bawah
+# Posisi Y tiap jalur: 0 = jalur atas (jauh), 1 = jalur bawah (dekat).
+# Angka ini HARUS sama dengan LANE_Y di obstacle.gd.
+const LANE_Y = [-20.0, 14.0]
+
+@export var capacity: int = 1             # perahu hanya bisa angkut 1 korban
+@export var max_health: int = 3           # nyawa perahu
+@export var hit_half_width: float = 28.0  # setengah lebar area tabrakan perahu
+@export var invulnerable_time: float = 1.5  # kebal sebentar setelah tertabrak
+@export var lane_speed: float = 120.0     # kecepatan pindah jalur
+@export var rescue_range_x: float = 90.0
+@export var rescue_range_y: float = 60.0
 @export var max_speed: float = 140.0
 @export var acceleration: float = 260.0
 @export var water_drag: float = 180.0
@@ -18,20 +29,45 @@ signal message(text: String)
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
-var passengers: Array[String] = []        # nama korban yang sedang di perahu
+var lane: int = 0
+var health: int = 3
+var passengers: Array[String] = []
+var _invulnerable: float = 0.0
+var _dead: bool = false
 var _time: float = 0.0
 
 
 func _ready() -> void:
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
+	add_to_group("boat")
+	health = max_health
+	global_position.y = LANE_Y[lane]
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E:
-		_try_rescue()
+	if _dead:
+		return
+	var key := event as InputEventKey
+	if key == null or not key.pressed or key.echo:
+		return
+	match key.keycode:
+		KEY_E:
+			_try_rescue()
+		KEY_W, KEY_UP:
+			_set_lane(0)
+		KEY_S, KEY_DOWN:
+			_set_lane(1)
+
+
+func _set_lane(new_lane: int) -> void:
+	lane = new_lane
+	z_index = new_lane   # jalur bawah digambar di depan jalur atas
 
 
 func _physics_process(delta: float) -> void:
+	if _dead:
+		return
+
 	var dir: float = 0.0
 	if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT):
 		dir -= 1.0
@@ -48,9 +84,19 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 	global_position.x = clampf(global_position.x, min_x, max_x)
+	# Bergeser pelan menuju jalur yang dipilih.
+	global_position.y = move_toward(global_position.y, LANE_Y[lane], lane_speed * delta)
 
 	_time += delta
 	sprite.position.y = sin(_time * bob_speed) * bob_height
+
+	# Berkedip selama kebal setelah tertabrak.
+	if _invulnerable > 0.0:
+		_invulnerable -= delta
+		if _invulnerable > 0.0:
+			sprite.modulate.a = 0.35 if int(_invulnerable * 10.0) % 2 == 0 else 1.0
+		else:
+			sprite.modulate = Color.WHITE
 
 
 func _try_rescue() -> void:
@@ -88,3 +134,18 @@ func unload_passengers() -> int:
 	passengers.clear()
 	passengers_changed.emit(0, capacity)
 	return count
+
+
+# Dipanggil rintangan saat menabrak perahu.
+func take_damage(amount: int) -> void:
+	if _dead or _invulnerable > 0.0:
+		return
+	health = maxi(health - amount, 0)
+	_invulnerable = invulnerable_time
+	health_changed.emit(health, max_health)
+	message.emit("Perahu menabrak rintangan!")
+	if health <= 0:
+		_dead = true
+		velocity = Vector2.ZERO
+		sprite.modulate = Color(1.0, 0.4, 0.4)
+		destroyed.emit()

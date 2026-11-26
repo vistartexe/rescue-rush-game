@@ -4,6 +4,13 @@
 [ext_resource type="Script" uid="uid://pbeu6emftk3h" path="res://scenes/level_3_flood/level_3_flood.gd" id="1_ivpdq"]
 [ext_resource type="PackedScene" uid="uid://bhk6cn35cmv8a" path="res://scenes/level_3_flood/FloodVictim.tscn" id="3_puqnh"]
 [ext_resource type="PackedScene" uid="uid://b76jxlj1lo3oi" path="res://scenes/level_3_flood/Posko.tscn" id="4_puqnh"]
+[ext_resource type="PackedScene" uid="uid://jneilq2afybs" path="res://scenes/level_3_flood/Obstacle.tscn" id="5_4v2b5"]
+[ext_resource type="Texture2D" uid="uid://bjtf2numfeaxx" path="res://assets/RESCUE_RUSH_assets/09_obstacles/sprites/obstacles_01.png" id="6_36nck"]
+[ext_resource type="Texture2D" uid="uid://dl4og73u2e2si" path="res://assets/RESCUE_RUSH_assets/09_obstacles/sprites/obstacles_02.png" id="7_khyii"]
+[ext_resource type="Texture2D" uid="uid://5rwn2ue0svy6" path="res://assets/RESCUE_RUSH_assets/09_obstacles/sprites/obstacles_07.png" id="8_kdoko"]
+[ext_resource type="Texture2D" uid="uid://cbbdvg4tg3b5l" path="res://assets/RESCUE_RUSH_assets/09_obstacles/sprites/obstacles_00.png" id="9_qvevp"]
+[ext_resource type="Texture2D" uid="uid://dr8ponm78gg3c" path="res://assets/RESCUE_RUSH_assets/09_obstacles/sprites/obstacles_08.png" id="10_l2mkp"]
+[ext_resource type="Texture2D" uid="uid://doc3s3e8pgxir" path="res://assets/RESCUE_RUSH_assets/09_obstacles/sprites/obstacles_05.png" id="11_3oie6"]
 
 [node name="Level3Flood_tscn" type="Node2D" unique_id=2096654452]
 script = ExtResource("1_ivpdq")
@@ -14,8 +21,62 @@ offset_right = 3000.0
 offset_bottom = 300.0
 color = Color(0.007843138, 0.53333336, 0.81960785, 1)
 
+[node name="Posko" parent="." unique_id=743025698 instance=ExtResource("4_puqnh")]
+position = Vector2(-200, -14)
+
 [node name="Boat" parent="." unique_id=1448683041 instance=ExtResource("1_41mpo")]
 position = Vector2(0, -20)
+
+[node name="korban" type="Node2D" parent="." unique_id=1120846423]
+
+[node name="FloodVictim" parent="korban" unique_id=725620586 instance=ExtResource("3_puqnh")]
+position = Vector2(300, -12)
+
+[node name="FloodVictim2" parent="korban" unique_id=949422213 instance=ExtResource("3_puqnh")]
+position = Vector2(700, -12)
+
+[node name="FloodVictim3" parent="korban" unique_id=398775924 instance=ExtResource("3_puqnh")]
+position = Vector2(1100, -12)
+
+[node name="FloodVictim4" parent="korban" unique_id=789225104 instance=ExtResource("3_puqnh")]
+position = Vector2(1000, -12)
+
+[node name="FloodVictim5" parent="korban" unique_id=520644067 instance=ExtResource("3_puqnh")]
+position = Vector2(1500, -12)
+
+[node name="Rintangan" type="Node2D" parent="." unique_id=1883928471]
+
+[node name="Obstacle" parent="Rintangan" unique_id=2073836255 instance=ExtResource("5_4v2b5")]
+position = Vector2(450, 0)
+texture = ExtResource("6_36nck")
+hit_half_width = 26.0
+
+[node name="Obstacle2" parent="Rintangan" unique_id=1103069609 instance=ExtResource("5_4v2b5")]
+position = Vector2(750, 0)
+texture = ExtResource("7_khyii")
+lane = 1
+hit_half_width = 28.0
+
+[node name="Obstacle3" parent="Rintangan" unique_id=404287252 instance=ExtResource("5_4v2b5")]
+position = Vector2(1050, 0)
+texture = ExtResource("8_kdoko")
+hit_half_width = 17.0
+
+[node name="Obstacle4" parent="Rintangan" unique_id=1458371687 instance=ExtResource("5_4v2b5")]
+position = Vector2(1350, 0)
+texture = ExtResource("9_qvevp")
+lane = 1
+hit_half_width = 18.0
+
+[node name="Obstacle5" parent="Rintangan" unique_id=271677309 instance=ExtResource("5_4v2b5")]
+position = Vector2(1650, 0)
+texture = ExtResource("10_l2mkp")
+hit_half_width = 22.0
+
+[node name="Obstacle6" parent="Rintangan" unique_id=292646295 instance=ExtResource("5_4v2b5")]
+position = Vector2(1950, 0)
+texture = ExtResource("11_3oie6")
+hit_half_width = 10.0
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1438095794]
 
@@ -32,17 +93,3 @@ offset_top = 490.0
 offset_right = 56.0
 offset_bottom = 516.0
 theme_override_font_sizes/font_size = 18
-
-[node name="korban" type="Node2D" parent="." unique_id=1120846423]
-
-[node name="FloodVictim" parent="korban" unique_id=725620586 instance=ExtResource("3_puqnh")]
-position = Vector2(300, -12)
-
-[node name="FloodVictim2" parent="korban" unique_id=949422213 instance=ExtResource("3_puqnh")]
-position = Vector2(700, -12)
-
-[node name="FloodVictim3" parent="korban" unique_id=398775924 instance=ExtResource("3_puqnh")]
-position = Vector2(1100, -12)
-
-[node name="Posko" parent="." unique_id=743025698 instance=ExtResource("4_puqnh")]
-position = Vector2(-200, -14)

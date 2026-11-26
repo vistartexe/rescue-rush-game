@@ -2,7 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://b76cypyjq0krp" path="res://scenes/level_3_flood/boat.tscn" id="1_41mpo"]
 [ext_resource type="Script" uid="uid://pbeu6emftk3h" path="res://scenes/level_3_flood/level_3_flood.gd" id="1_ivpdq"]
+[ext_resource type="Texture2D" uid="uid://irk2muvqm3td" path="res://assets/RESCUE_RUSH_assets/11_ui_hud/sprites/star_rating_00.png" id="2_kdoko"]
 [ext_resource type="PackedScene" uid="uid://bhk6cn35cmv8a" path="res://scenes/level_3_flood/FloodVictim.tscn" id="3_puqnh"]
+[ext_resource type="Texture2D" uid="uid://day6kqipih4rl" path="res://assets/RESCUE_RUSH_assets/11_ui_hud/sprites/star_rating_01.png" id="3_qvevp"]
 [ext_resource type="PackedScene" uid="uid://b76jxlj1lo3oi" path="res://scenes/level_3_flood/Posko.tscn" id="4_puqnh"]
 [ext_resource type="PackedScene" uid="uid://jneilq2afybs" path="res://scenes/level_3_flood/Obstacle.tscn" id="5_4v2b5"]
 [ext_resource type="Texture2D" uid="uid://bjtf2numfeaxx" path="res://assets/RESCUE_RUSH_assets/09_obstacles/sprites/obstacles_01.png" id="6_36nck"]
@@ -11,9 +13,12 @@
 [ext_resource type="Texture2D" uid="uid://cbbdvg4tg3b5l" path="res://assets/RESCUE_RUSH_assets/09_obstacles/sprites/obstacles_00.png" id="9_qvevp"]
 [ext_resource type="Texture2D" uid="uid://dr8ponm78gg3c" path="res://assets/RESCUE_RUSH_assets/09_obstacles/sprites/obstacles_08.png" id="10_l2mkp"]
 [ext_resource type="Texture2D" uid="uid://doc3s3e8pgxir" path="res://assets/RESCUE_RUSH_assets/09_obstacles/sprites/obstacles_05.png" id="11_3oie6"]
+[ext_resource type="Texture2D" uid="uid://qamhtql6bgcf" path="res://assets/RESCUE_RUSH_assets/11_ui_hud/sprites/objective_panel_00.png" id="12_36nck"]
 
 [node name="Level3Flood_tscn" type="Node2D" unique_id=2096654452]
 script = ExtResource("1_ivpdq")
+star_on_texture = ExtResource("2_kdoko")
+star_off_texture = ExtResource("3_qvevp")
 
 [node name="Air" type="ColorRect" parent="." unique_id=1394708973]
 offset_left = -600.0
@@ -30,19 +35,32 @@ position = Vector2(0, -20)
 [node name="korban" type="Node2D" parent="." unique_id=1120846423]
 
 [node name="FloodVictim" parent="korban" unique_id=725620586 instance=ExtResource("3_puqnh")]
-position = Vector2(300, -12)
+position = Vector2(250, -12)
+victim_name = "Pak Budi"
 
 [node name="FloodVictim2" parent="korban" unique_id=949422213 instance=ExtResource("3_puqnh")]
-position = Vector2(700, -12)
+position = Vector2(520, -12)
+victim_name = "Bu Sari"
+animation_name = "waving"
 
 [node name="FloodVictim3" parent="korban" unique_id=398775924 instance=ExtResource("3_puqnh")]
-position = Vector2(1100, -12)
+position = Vector2(800, -18)
+victim_name = "Rina"
+animation_name = "roof_standing"
+drift_speed = 0.0
+bob_height = 0.0
+required_lane = 1
 
 [node name="FloodVictim4" parent="korban" unique_id=789225104 instance=ExtResource("3_puqnh")]
-position = Vector2(1000, -12)
+position = Vector2(1100, -12)
+victim_name = "Kakek Joko"
 
 [node name="FloodVictim5" parent="korban" unique_id=520644067 instance=ExtResource("3_puqnh")]
-position = Vector2(1500, -12)
+position = Vector2(1400, -18)
+victim_name = "Adi"
+animation_name = "roof_sitting"
+drift_speed = 0.0
+bob_height = 0.0
 
 [node name="Rintangan" type="Node2D" parent="." unique_id=1883928471]
 
@@ -93,3 +111,51 @@ offset_top = 490.0
 offset_right = 56.0
 offset_bottom = 516.0
 theme_override_font_sizes/font_size = 18
+
+[node name="TimerLabel" type="Label" parent="HUD" unique_id=741991331]
+offset_left = 760.0
+offset_top = 12.0
+offset_right = 800.0
+offset_bottom = 35.0
+theme_override_font_sizes/font_size = 18
+text = "Waktu: 4:00"
+
+[node name="ResultPanel" type="Node2D" parent="HUD" unique_id=1563120953]
+visible = false
+
+[node name="Background" type="Sprite2D" parent="HUD/ResultPanel" unique_id=1980576627]
+position = Vector2(480, 270)
+scale = Vector2(4, 4)
+texture = ExtResource("12_36nck")
+
+[node name="Star1" type="Sprite2D" parent="HUD/ResultPanel" unique_id=272564955]
+position = Vector2(416, 236)
+scale = Vector2(2.5, 2.5)
+
+[node name="Star2" type="Sprite2D" parent="HUD/ResultPanel" unique_id=576570205]
+position = Vector2(480, 236)
+scale = Vector2(2.5, 2.5)
+
+[node name="Star3" type="Sprite2D" parent="HUD/ResultPanel" unique_id=604463097]
+position = Vector2(544, 236)
+scale = Vector2(2.5, 2.5)
+
+[node name="TitleLabel" type="Label" parent="HUD/ResultPanel" unique_id=1669465247]
+offset_left = 292.0
+offset_top = 268.0
+offset_right = 668.0
+offset_bottom = 308.0
+theme_override_colors/font_outline_color = Color(0.16862746, 0.11372549, 0.07058824, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 22
+text = "MISI SELESAI"
+horizontal_alignment = 1
+
+[node name="DetailLabel" type="Label" parent="HUD/ResultPanel" unique_id=1979427585]
+offset_left = 376.0
+offset_top = 120.0
+offset_right = 752.0
+offset_bottom = 160.0
+theme_override_colors/font_color = Color(0.16862746, 0.11372549, 0.07058824, 1)
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1

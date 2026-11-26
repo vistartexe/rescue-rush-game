@@ -1,13 +1,16 @@
 extends Area2D
-## Korban banjir yang hanyut di air (Level 3).
+## Korban banjir (Level 3). Bisa hanyut di air atau terjebak di atap rumah.
 
 signal rescued(victim: Node)
 
 @export var victim_name: String = "Warga"
-@export var animation_name: String = "floating"   # "floating" atau "waving"
-@export var drift_speed: float = 6.0              # laju hanyut ke kanan (arus)
-@export var bob_height: float = 2.0
+## Pilihan animasi: floating, waving, roof_standing, atau roof_sitting
+@export var animation_name: String = "floating"
+@export var drift_speed: float = 6.0              # laju hanyut ke kanan (0 = diam)
+@export var bob_height: float = 2.0               # gerak naik-turun (0 = diam)
 @export var bob_speed: float = 2.0
+## Dari jalur mana korban bisa dijangkau: Bebas / Jalur Atas / Jalur Bawah
+@export_enum("Bebas", "Jalur Atas", "Jalur Bawah") var required_lane: int = 0
 
 var is_rescued: bool = false
 var _time: float = 0.0
@@ -37,6 +40,11 @@ func _process(delta: float) -> void:
 
 func can_be_rescued() -> bool:
 	return not is_rescued
+
+
+# boat_lane: 0 = jalur atas, 1 = jalur bawah (sama dengan lane di boat.gd).
+func lane_ok(boat_lane: int) -> bool:
+	return required_lane == 0 or required_lane - 1 == boat_lane
 
 
 func rescue() -> void:

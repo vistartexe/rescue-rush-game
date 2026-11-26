@@ -5,10 +5,18 @@
 [ext_resource type="Texture2D" uid="uid://ee7luooq0n46" path="res://assets/RESCUE_RUSH_assets/03_characters_victims/sprites/floating_01.png" id="3_77ndl"]
 [ext_resource type="Texture2D" uid="uid://bv43ove3gaxk4" path="res://assets/RESCUE_RUSH_assets/03_characters_victims/sprites/floating_02.png" id="4_8mxjh"]
 [ext_resource type="Texture2D" uid="uid://b5fd020pikctt" path="res://assets/RESCUE_RUSH_assets/03_characters_victims/sprites/floating_03.png" id="5_3j55h"]
+[ext_resource type="Texture2D" uid="uid://d352lqd3xb3ys" path="res://assets/RESCUE_RUSH_assets/03_characters_victims/sprites/rooftop_sitting_00.png" id="6_p618g"]
 [ext_resource type="Texture2D" uid="uid://dtgqammtet2a2" path="res://assets/RESCUE_RUSH_assets/03_characters_victims/sprites/waving_for_help_00.png" id="6_w66d7"]
+[ext_resource type="Texture2D" uid="uid://b7kguunxwoifk" path="res://assets/RESCUE_RUSH_assets/03_characters_victims/sprites/rooftop_sitting_01.png" id="7_1hwdp"]
 [ext_resource type="Texture2D" uid="uid://dq0ua61b0bc3e" path="res://assets/RESCUE_RUSH_assets/03_characters_victims/sprites/waving_for_help_01.png" id="7_3qylr"]
+[ext_resource type="Texture2D" uid="uid://bjprbynfbcbi4" path="res://assets/RESCUE_RUSH_assets/03_characters_victims/sprites/rooftop_sitting_02.png" id="8_4mkcp"]
 [ext_resource type="Texture2D" uid="uid://d1s843d5x2glo" path="res://assets/RESCUE_RUSH_assets/03_characters_victims/sprites/waving_for_help_02.png" id="8_8hbs5"]
+[ext_resource type="Texture2D" uid="uid://3yk0mhjsl4vd" path="res://assets/RESCUE_RUSH_assets/03_characters_victims/sprites/rooftop_sitting_03.png" id="9_h06to"]
 [ext_resource type="Texture2D" uid="uid://d4f25jsws6llu" path="res://assets/RESCUE_RUSH_assets/03_characters_victims/sprites/waving_for_help_03.png" id="9_p618g"]
+[ext_resource type="Texture2D" uid="uid://bt45agyfkfewn" path="res://assets/RESCUE_RUSH_assets/03_characters_victims/sprites/rooftop_standing_00.png" id="10_ghis2"]
+[ext_resource type="Texture2D" uid="uid://dlb0pe5pice1y" path="res://assets/RESCUE_RUSH_assets/03_characters_victims/sprites/rooftop_standing_01.png" id="11_g0k6p"]
+[ext_resource type="Texture2D" uid="uid://c5cwgqbdu10yq" path="res://assets/RESCUE_RUSH_assets/03_characters_victims/sprites/rooftop_standing_02.png" id="12_kuxvx"]
+[ext_resource type="Texture2D" uid="uid://bok4gib74tn0s" path="res://assets/RESCUE_RUSH_assets/03_characters_victims/sprites/rooftop_standing_03.png" id="13_1slb2"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_mua1o"]
 animations = [{
@@ -27,6 +35,40 @@ animations = [{
 }],
 "loop": 1,
 "name": &"floating",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_p618g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_1hwdp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_4mkcp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_h06to")
+}],
+"loop": 1,
+"name": &"roof_sitting",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_ghis2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_g0k6p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_kuxvx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_1slb2")
+}],
+"loop": 1,
+"name": &"roof_standing",
 "speed": 6.0
 }, {
 "frames": [{
@@ -55,8 +97,8 @@ script = ExtResource("1_e81v4")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=591268701]
 sprite_frames = SubResource("SpriteFrames_mua1o")
-animation = &"waving"
-frame_progress = 0.5377707
+animation = &"roof_standing"
+frame_progress = 0.9372237
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1986555098]
 shape = SubResource("RectangleShape2D_21fbi")

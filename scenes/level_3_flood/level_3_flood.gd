@@ -6,6 +6,7 @@ extends Node2D
 @export var star_time: float = 150.0     # semua selamat sebelum detik ini = bintang "Cepat"
 @export var star_on_texture: Texture2D   # gambar bintang menyala (star_rating_00)
 @export var star_off_texture: Texture2D  # gambar bintang mati (star_rating_01)
+@export_file("*.tscn") var edukasi_scene: String = "res://scenes/level_3_flood/edukasi_level_3.tscn"
 
 @onready var boat = $Boat
 @onready var posko = $Posko
@@ -73,8 +74,13 @@ func _layout_result_panel() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
-	if key != null and key.pressed and not key.echo and key.keycode == KEY_R:
+	if key == null or not key.pressed or key.echo:
+		return
+	if key.keycode == KEY_R:
 		get_tree().reload_current_scene()
+	elif finished and (key.keycode == KEY_ENTER or key.keycode == KEY_KP_ENTER):
+		if ResourceLoader.exists(edukasi_scene):
+			get_tree().change_scene_to_file(edukasi_scene)
 
 
 func _process(delta: float) -> void:

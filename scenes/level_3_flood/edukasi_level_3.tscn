@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bb0ii0yfsomir"]
+
+[ext_resource type="Script" uid="uid://dtnciqoodrwq8" path="res://scripts/level_3/cutscene_level_3.gd" id="1_3205x"]
+
+[node name="edukasi_level_3" type="Node2D" unique_id=721596959]
+script = ExtResource("1_3205x")
+mode = "edukasi"

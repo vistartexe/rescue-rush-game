@@ -1,21 +1,15 @@
 [gd_scene format=3 uid="uid://cai0upqor04yw"]
 
+[ext_resource type="Script" uid="uid://pbeu6emftk3h" path="res://scenes/level_3_flood/level_3_flood.gd" id="1_0kaxi"]
 [ext_resource type="PackedScene" uid="uid://b76cypyjq0krp" path="res://scenes/level_3_flood/boat.tscn" id="1_41mpo"]
-[ext_resource type="Script" uid="uid://nr0westh28k7" path="res://scripts/level_3/latar.gd" id="1_ewdju"]
-[ext_resource type="Texture2D" uid="uid://k6fyivvdaurk" path="res://assets/RESCUE_RUSH_assets/07_vfx/sprites/dark_storm_clouds_00.png" id="2_am0a3"]
-[ext_resource type="Texture2D" uid="uid://5scvm3vl5x5v" path="res://assets/RESCUE_RUSH_assets/06_env_dam/sprites/dam_conditions_02.png" id="3_0kaxi"]
+[ext_resource type="Texture2D" uid="uid://irk2muvqm3td" path="res://assets/RESCUE_RUSH_assets/11_ui_hud/sprites/star_rating_00.png" id="2_t7g7i"]
+[ext_resource type="Texture2D" uid="uid://day6kqipih4rl" path="res://assets/RESCUE_RUSH_assets/11_ui_hud/sprites/star_rating_01.png" id="3_7b70c"]
 [ext_resource type="PackedScene" uid="uid://bhk6cn35cmv8a" path="res://scenes/level_3_flood/FloodVictim.tscn" id="3_puqnh"]
 [ext_resource type="PackedScene" uid="uid://b76jxlj1lo3oi" path="res://scenes/level_3_flood/Posko.tscn" id="4_puqnh"]
-[ext_resource type="Texture2D" uid="uid://glw4p614ons8" path="res://assets/RESCUE_RUSH_assets/07_vfx/sprites/water_waves_loop_00.png" id="4_t7g7i"]
 [ext_resource type="PackedScene" uid="uid://jneilq2afybs" path="res://scenes/level_3_flood/Obstacle.tscn" id="5_4v2b5"]
-[ext_resource type="Texture2D" uid="uid://ch5hwoogcu76s" path="res://assets/RESCUE_RUSH_assets/05_env_village_flood/sprites/rooftop_only_house_00.png" id="5_7b70c"]
 [ext_resource type="Texture2D" uid="uid://bjtf2numfeaxx" path="res://assets/RESCUE_RUSH_assets/09_obstacles/sprites/obstacles_01.png" id="6_36nck"]
-[ext_resource type="Texture2D" uid="uid://oyi4aye1kvog" path="res://assets/RESCUE_RUSH_assets/05_env_village_flood/sprites/rooftop_only_house_02.png" id="6_iwdkj"]
 [ext_resource type="Texture2D" uid="uid://dl4og73u2e2si" path="res://assets/RESCUE_RUSH_assets/09_obstacles/sprites/obstacles_02.png" id="7_khyii"]
-[ext_resource type="Texture2D" uid="uid://di4wxnvwbmxg6" path="res://assets/RESCUE_RUSH_assets/05_env_village_flood/sprites/submerged_house_00.png" id="7_qjik7"]
 [ext_resource type="Texture2D" uid="uid://5rwn2ue0svy6" path="res://assets/RESCUE_RUSH_assets/09_obstacles/sprites/obstacles_07.png" id="8_kdoko"]
-[ext_resource type="Texture2D" uid="uid://dc3l42m0lvdq6" path="res://assets/RESCUE_RUSH_assets/05_env_village_flood/sprites/submerged_house_02.png" id="8_xnk72"]
-[ext_resource type="Texture2D" uid="uid://ch4ffhur5usgf" path="res://assets/RESCUE_RUSH_assets/05_env_village_flood/sprites/damaged_house_00.png" id="9_anqgw"]
 [ext_resource type="Texture2D" uid="uid://cbbdvg4tg3b5l" path="res://assets/RESCUE_RUSH_assets/09_obstacles/sprites/obstacles_00.png" id="9_qvevp"]
 [ext_resource type="Texture2D" uid="uid://dr8ponm78gg3c" path="res://assets/RESCUE_RUSH_assets/09_obstacles/sprites/obstacles_08.png" id="10_l2mkp"]
 [ext_resource type="Texture2D" uid="uid://doc3s3e8pgxir" path="res://assets/RESCUE_RUSH_assets/09_obstacles/sprites/obstacles_05.png" id="11_3oie6"]
@@ -28,12 +22,27 @@
 [ext_resource type="Texture2D" uid="uid://64rpejry7vvh" path="res://assets/RESCUE_RUSH_assets/07_vfx/sprites/lightning_strike_02.png" id="25_3xg2x"]
 [ext_resource type="Texture2D" uid="uid://cnh8xcjvpbemv" path="res://assets/RESCUE_RUSH_assets/07_vfx/sprites/lightning_strike_03.png" id="26_sgm17"]
 
+[sub_resource type="GDScript" id="GDScript_am0a3"]
+script/source = "extends Node2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
 [node name="Level3Flood_tscn" type="Node2D" unique_id=2096654452]
-script = ExtResource("1_ewdju")
-cloud_texture = ExtResource("2_am0a3")
-dam_texture = ExtResource("3_0kaxi")
-wave_texture = ExtResource("4_t7g7i")
-house_textures = Array[Texture2D]([ExtResource("5_7b70c"), ExtResource("6_iwdkj"), ExtResource("7_qjik7"), ExtResource("8_xnk72"), ExtResource("9_anqgw")])
+script = ExtResource("1_0kaxi")
+star_on_texture = ExtResource("2_t7g7i")
+star_off_texture = ExtResource("3_7b70c")
+
+[node name="Latar" type="Node2D" parent="." unique_id=1633839458]
+script = SubResource("GDScript_am0a3")
 
 [node name="Air" type="ColorRect" parent="." unique_id=1394708973]
 offset_left = -1400.0

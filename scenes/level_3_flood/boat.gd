@@ -102,21 +102,31 @@ func _physics_process(delta: float) -> void:
 func _try_rescue() -> void:
 	var victims := get_tree().get_nodes_in_group("flood_victim")
 
-	# Cari korban terdekat yang masih bisa ditolong dan ada dalam jangkauan.
+	# Cari korban terdekat yang masih bisa ditolong, ada dalam jangkauan,
+	# dan bisa dijangkau dari jalur perahu saat ini.
 	var nearest = null
 	var best_dx: float = 1.0e9
+	var wrong_lane: bool = false
 	for v in victims:
 		var victim = v   # tanpa tipe, supaya tidak perlu class_name
 		if not victim.can_be_rescued():
 			continue
 		var dx: float = absf(victim.global_position.x - global_position.x)
 		var dy: float = absf(victim.global_position.y - global_position.y)
-		if dx <= rescue_range_x and dy <= rescue_range_y and dx < best_dx:
+		if dx > rescue_range_x or dy > rescue_range_y:
+			continue
+		if not victim.lane_ok(lane):
+			wrong_lane = true
+			continue
+		if dx < best_dx:
 			nearest = victim
 			best_dx = dx
 
 	if nearest == null:
-		message.emit("Tidak ada korban dalam jangkauan.")
+		if wrong_lane:
+			message.emit("Korban di atap hanya bisa dijangkau dari jalur atas (tekan W)!")
+		else:
+			message.emit("Tidak ada korban dalam jangkauan.")
 		return
 	if passengers.size() >= capacity:
 		message.emit("Perahu penuh! Antar korban ke posko dulu.")

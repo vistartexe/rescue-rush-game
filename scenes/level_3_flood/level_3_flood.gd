@@ -7,6 +7,8 @@ extends Node2D
 @export var star_on_texture: Texture2D   # gambar bintang menyala (star_rating_00)
 @export var star_off_texture: Texture2D  # gambar bintang mati (star_rating_01)
 @export_file("*.tscn") var edukasi_scene: String = "res://scenes/level_3_flood/edukasi_level_3.tscn"
+@export var play_intro_first: bool = true   # matikan kalau mau langsung tes gameplay
+@export_file("*.tscn") var intro_scene: String = "res://scenes/level_3_flood/cutscene_level_3.tscn"
 
 @onready var boat = $Boat
 @onready var posko = $Posko
@@ -30,6 +32,12 @@ var _message_time: float = 0.0
 
 
 func _ready() -> void:
+	# Kalau intro belum ditonton, putar cutscene dulu.
+	if play_intro_first and not Engine.has_meta("level3_intro_done") and ResourceLoader.exists(intro_scene):
+		set_process(false)
+		get_tree().change_scene_to_file.call_deferred(intro_scene)
+		return
+
 	total_victims = get_tree().get_nodes_in_group("flood_victim").size()
 	_layout_result_panel()
 	result_panel.visible = false

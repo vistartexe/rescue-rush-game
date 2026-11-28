@@ -4,7 +4,7 @@ extends Node
 
 signal thunder_flashed   # dipancarkan saat petir menyambar, dipakai efek visual cuaca
 
-const DIR := "res://assets/RESCUE_RUSH_boat_fx/audio/"
+const DIR := "res://assets/RESCUE_RUSH_assets/audio/"
 
 var _rain: AudioStreamPlayer
 var _engine_idle: AudioStreamPlayer

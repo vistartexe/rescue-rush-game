@@ -8,6 +8,7 @@ extends CanvasLayer
 @export var rain_speed_a: float = 520.0                 # kecepatan hujan lapisan depan
 @export var rain_speed_b: float = 360.0                 # kecepatan hujan lapisan belakang
 @export var rain_alpha: float = 0.55                    # kepekatan hujan (0 sampai 1)
+@export_range(1, 3) var rain_level: int = 3             # 1 = ringan, 2 = sedang, 3 = deras
 
 var _rain_a: Sprite2D
 var _rain_b: Sprite2D
@@ -37,6 +38,7 @@ func _ready() -> void:
 
 	# Petir menyambar setiap kali Audio memutar guntur.
 	Audio.thunder_flashed.connect(_strike)
+	Audio.start_storm(rain_level)
 
 
 func _process(delta: float) -> void:

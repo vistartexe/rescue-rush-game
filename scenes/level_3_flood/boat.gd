@@ -12,11 +12,11 @@ signal destroyed
 # Angka ini HARUS sama dengan LANE_Y di obstacle.gd.
 const LANE_Y = [-20.0, 14.0]
 
-@export var capacity: int = 1             # perahu hanya bisa angkut 1 korban
-@export var max_health: int = 3           # nyawa perahu
-@export var hit_half_width: float = 28.0  # setengah lebar area tabrakan perahu
+@export var capacity: int = 1               # perahu hanya bisa angkut 1 korban
+@export var max_health: int = 3             # nyawa perahu
+@export var hit_half_width: float = 28.0    # setengah lebar area tabrakan perahu
 @export var invulnerable_time: float = 1.5  # kebal sebentar setelah tertabrak
-@export var lane_speed: float = 120.0     # kecepatan pindah jalur
+@export var lane_speed: float = 120.0       # kecepatan pindah jalur
 @export var rescue_range_x: float = 90.0
 @export var rescue_range_y: float = 60.0
 @export var max_speed: float = 140.0
@@ -42,6 +42,7 @@ func _ready() -> void:
 	add_to_group("boat")
 	health = max_health
 	global_position.y = LANE_Y[lane]
+	Audio.engine_start()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -158,7 +159,7 @@ func take_damage(amount: int) -> void:
 	message.emit("Perahu menabrak rintangan!")
 	Audio.collide(health <= 1)
 	Audio.splash(health <= 1)
-	
+
 	if health <= 0:
 		_dead = true
 		velocity = Vector2.ZERO

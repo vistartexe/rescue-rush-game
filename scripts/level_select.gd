@@ -167,7 +167,7 @@ func _ready() -> void:
 
 	# Kartu TAHAP 1 (Aktif)
 	var btn_lvl1 := Button.new()
-	btn_lvl1.position = Vector2(215, 175)
+	btn_lvl1.position = Vector2(90, 175)
 	btn_lvl1.size = Vector2(240, 210)
 	var sb1_normal := _make_style(Color(0.11, 0.14, 0.20, 0.92), Color("f5a623"), 4, Color(0.96, 0.65, 0.14, 0.3), 14)
 	var sb1_hover := _make_style(Color(0.15, 0.19, 0.26, 0.96), Color("ffd166"), 4, Color(1.0, 0.82, 0.4, 0.55), 18)
@@ -212,7 +212,7 @@ func _ready() -> void:
 		_fire_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		_fire_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		_fire_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		_fire_rect.position = Vector2(303, 182)
+		_fire_rect.position = Vector2(178, 182)  # mengikuti posisi kartu Tahap 1
 		_fire_rect.size = Vector2(64, 64)
 		_fire_rect.z_index = 5
 		_fire_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -225,7 +225,7 @@ func _ready() -> void:
 
 	# Kartu TAHAP 2 (Gempa Bumi di Sekolah)
 	var btn_lvl2 := Button.new()
-	btn_lvl2.position = Vector2(505, 175)
+	btn_lvl2.position = Vector2(360, 175)
 	btn_lvl2.size = Vector2(240, 210)
 	var sb2_normal := _make_style(Color(0.11, 0.14, 0.20, 0.92), Color("f5a623"), 4, Color(0.96, 0.65, 0.14, 0.3), 14)
 	var sb2_hover := _make_style(Color(0.15, 0.19, 0.26, 0.96), Color("ffd166"), 4, Color(1.0, 0.82, 0.4, 0.55), 18)
@@ -254,6 +254,40 @@ func _ready() -> void:
 	_label(btn_lvl2, "Gempa Bumi di Sekolah", Vector2(0, 136), Vector2(240, 26), 16, Color("f5a623"))
 
 	_add_star_row(btn_lvl2, "level2")
+
+	# Kartu TAHAP 3 (Bendungan Jebol dan Banjir)
+	var btn_lvl3 := Button.new()
+	btn_lvl3.position = Vector2(630, 175)
+	btn_lvl3.size = Vector2(240, 210)
+	btn_lvl3.add_theme_stylebox_override("normal", sb2_normal)
+	btn_lvl3.add_theme_stylebox_override("hover", sb2_hover)
+	btn_lvl3.add_theme_stylebox_override("focus", sb2_hover)
+	btn_lvl3.add_theme_stylebox_override("pressed", sb2_normal)
+	btn_lvl3.pressed.connect(func():
+		# Buang sisa status dari permainan sebelumnya supaya alur selalu mulai
+		# dari cutscene intro (intro -> misi -> edukasi -> laporan -> menu).
+		for meta_name in ["level3_result", "level3_intro_done"]:
+			if Engine.has_meta(meta_name):
+				Engine.remove_meta(meta_name)
+		get_tree().change_scene_to_file("res://scenes/level_3_flood/cutscene_level_3.tscn")
+	)
+	add_child(btn_lvl3)
+
+	var flood_path := "res://assets/RESCUE_RUSH_assets/05_env_village_flood/sprites/rooftop_only_house_00.png"
+	if ResourceLoader.exists(flood_path):
+		var flood_tex := TextureRect.new()
+		flood_tex.texture = load(flood_path) as Texture2D
+		flood_tex.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		flood_tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		flood_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		flood_tex.position = Vector2(72, 6)
+		flood_tex.size = Vector2(96, 96)
+		flood_tex.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		btn_lvl3.add_child(flood_tex)
+
+	_label(btn_lvl3, "TAHAP 3", Vector2(0, 106), Vector2(240, 30), 24, Color.WHITE)
+	_label(btn_lvl3, "Banjir Bendungan Jebol", Vector2(0, 136), Vector2(240, 26), 16, Color("f5a623"))
+	_add_star_row(btn_lvl3, "level3")
 
 	# Tombol KEMBALI
 	var btn_back := Button.new()

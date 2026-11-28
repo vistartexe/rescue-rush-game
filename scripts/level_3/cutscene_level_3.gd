@@ -184,12 +184,10 @@ func _next_step() -> void:
 func _finish() -> void:
 	_busy = true
 	var path: String = next_scene_after_intro if mode == "intro" else next_scene_after_edukasi
-	# Tanda untuk level: intro sudah ditonton. Dihapus lagi setelah edukasi
-	# supaya main berikutnya mulai dengan cutscene.
 	if mode == "intro":
 		Engine.set_meta("level3_intro_done", true)
 	elif Engine.has_meta("level3_intro_done"):
-		Engine.remove_meta("level3_intro_done")
+		Engine.remove_meta("level3_intro_done")   # main berikutnya mulai dengan cutscene lagi
 	var fade_out := create_tween()
 	fade_out.tween_property(_fade, "color:a", 1.0, 0.5)
 	await fade_out.finished
@@ -200,8 +198,7 @@ func _finish() -> void:
 		_title_label.text = "Selesai"
 		_text_label.text = "Scene tujuan belum ditemukan: " + path
 		_text_label.visible_ratio = 1.0
-
-
+		
 func _unhandled_input(event: InputEvent) -> void:
 	if _busy:
 		return

@@ -82,6 +82,7 @@ func _physics_process(delta: float) -> void:
 
 	velocity.y = 0.0
 	move_and_slide()
+	Audio.set_engine_speed(absf(velocity.x) / max_speed)
 
 	global_position.x = clampf(global_position.x, min_x, max_x)
 	# Bergeser pelan menuju jalur yang dipilih.
@@ -133,6 +134,7 @@ func _try_rescue() -> void:
 		return
 
 	nearest.rescue()
+	Audio.rescue_success()
 	passengers.append(nearest.victim_name)
 	passengers_changed.emit(passengers.size(), capacity)
 	message.emit("%s dinaikkan ke perahu!" % nearest.victim_name)
@@ -154,6 +156,9 @@ func take_damage(amount: int) -> void:
 	_invulnerable = invulnerable_time
 	health_changed.emit(health, max_health)
 	message.emit("Perahu menabrak rintangan!")
+	Audio.collide(health <= 1)
+	Audio.splash(health <= 1)
+	
 	if health <= 0:
 		_dead = true
 		velocity = Vector2.ZERO

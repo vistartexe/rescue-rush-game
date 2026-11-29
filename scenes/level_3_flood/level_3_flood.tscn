@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://cai0upqor04yw"]
 
+[ext_resource type="Script" uid="uid://pbeu6emftk3h" path="res://scenes/level_3_flood/level_3_flood.gd" id="1_0kaxi"]
 [ext_resource type="PackedScene" uid="uid://b76cypyjq0krp" path="res://scenes/level_3_flood/boat.tscn" id="1_41mpo"]
-[ext_resource type="Script" uid="uid://pbeu6emftk3h" path="res://scenes/level_3_flood/level_3_flood.gd" id="1_ivpdq"]
-[ext_resource type="Texture2D" uid="uid://irk2muvqm3td" path="res://assets/RESCUE_RUSH_assets/11_ui_hud/sprites/star_rating_00.png" id="2_kdoko"]
+[ext_resource type="Texture2D" uid="uid://irk2muvqm3td" path="res://assets/RESCUE_RUSH_assets/11_ui_hud/sprites/star_rating_00.png" id="2_t7g7i"]
+[ext_resource type="Texture2D" uid="uid://day6kqipih4rl" path="res://assets/RESCUE_RUSH_assets/11_ui_hud/sprites/star_rating_01.png" id="3_7b70c"]
 [ext_resource type="PackedScene" uid="uid://bhk6cn35cmv8a" path="res://scenes/level_3_flood/FloodVictim.tscn" id="3_puqnh"]
-[ext_resource type="Texture2D" uid="uid://day6kqipih4rl" path="res://assets/RESCUE_RUSH_assets/11_ui_hud/sprites/star_rating_01.png" id="3_qvevp"]
 [ext_resource type="PackedScene" uid="uid://b76jxlj1lo3oi" path="res://scenes/level_3_flood/Posko.tscn" id="4_puqnh"]
 [ext_resource type="PackedScene" uid="uid://jneilq2afybs" path="res://scenes/level_3_flood/Obstacle.tscn" id="5_4v2b5"]
 [ext_resource type="Texture2D" uid="uid://bjtf2numfeaxx" path="res://assets/RESCUE_RUSH_assets/09_obstacles/sprites/obstacles_01.png" id="6_36nck"]
@@ -14,14 +14,40 @@
 [ext_resource type="Texture2D" uid="uid://dr8ponm78gg3c" path="res://assets/RESCUE_RUSH_assets/09_obstacles/sprites/obstacles_08.png" id="10_l2mkp"]
 [ext_resource type="Texture2D" uid="uid://doc3s3e8pgxir" path="res://assets/RESCUE_RUSH_assets/09_obstacles/sprites/obstacles_05.png" id="11_3oie6"]
 [ext_resource type="Texture2D" uid="uid://qamhtql6bgcf" path="res://assets/RESCUE_RUSH_assets/11_ui_hud/sprites/objective_panel_00.png" id="12_36nck"]
+[ext_resource type="Script" uid="uid://b45sv2056vd8p" path="res://scripts/level_3/cuaca.gd" id="20_xnk72"]
+[ext_resource type="Texture2D" uid="uid://bcmbhlxibmddr" path="res://assets/RESCUE_RUSH_assets/07_vfx/sprites/rain_heavy_loop_00.png" id="21_anqgw"]
+[ext_resource type="Texture2D" uid="uid://28q6aw1absy6" path="res://assets/RESCUE_RUSH_assets/07_vfx/sprites/rain_heavy_loop_02.png" id="22_0y6fe"]
+[ext_resource type="Script" uid="uid://bxn52psn2ylml" path="res://scripts/level_3/hud_level_3.gd" id="22_t7g7i"]
+[ext_resource type="Script" uid="uid://bfqjvhlo8rje" path="res://scripts/level_3/pause_menu.gd" id="23_7b70c"]
+[ext_resource type="Texture2D" uid="uid://b8sl55qi7vhsa" path="res://assets/RESCUE_RUSH_assets/07_vfx/sprites/lightning_strike_00.png" id="23_l6qa4"]
+[ext_resource type="Texture2D" uid="uid://d4ng6cy2mp0sb" path="res://assets/RESCUE_RUSH_assets/07_vfx/sprites/lightning_strike_01.png" id="24_k8yan"]
+[ext_resource type="Texture2D" uid="uid://64rpejry7vvh" path="res://assets/RESCUE_RUSH_assets/07_vfx/sprites/lightning_strike_02.png" id="25_3xg2x"]
+[ext_resource type="Texture2D" uid="uid://cnh8xcjvpbemv" path="res://assets/RESCUE_RUSH_assets/07_vfx/sprites/lightning_strike_03.png" id="26_sgm17"]
+
+[sub_resource type="GDScript" id="GDScript_am0a3"]
+script/source = "extends Node2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
 
 [node name="Level3Flood_tscn" type="Node2D" unique_id=2096654452]
-script = ExtResource("1_ivpdq")
-star_on_texture = ExtResource("2_kdoko")
-star_off_texture = ExtResource("3_qvevp")
+script = ExtResource("1_0kaxi")
+star_on_texture = ExtResource("2_t7g7i")
+star_off_texture = ExtResource("3_7b70c")
+
+[node name="Latar" type="Node2D" parent="." unique_id=1633839458]
+script = SubResource("GDScript_am0a3")
 
 [node name="Air" type="ColorRect" parent="." unique_id=1394708973]
-offset_left = -600.0
+offset_left = -1400.0
 offset_right = 3000.0
 offset_bottom = 300.0
 color = Color(0.007843138, 0.53333336, 0.81960785, 1)
@@ -42,6 +68,7 @@ victim_name = "Pak Budi"
 position = Vector2(520, -12)
 victim_name = "Bu Sari"
 animation_name = "waving"
+cry_kind = "woman"
 
 [node name="FloodVictim3" parent="korban" unique_id=398775924 instance=ExtResource("3_puqnh")]
 position = Vector2(800, -18)
@@ -50,6 +77,7 @@ animation_name = "roof_standing"
 drift_speed = 0.0
 bob_height = 0.0
 required_lane = 1
+cry_kind = "woman"
 
 [node name="FloodVictim4" parent="korban" unique_id=789225104 instance=ExtResource("3_puqnh")]
 position = Vector2(1100, -12)
@@ -61,6 +89,7 @@ victim_name = "Adi"
 animation_name = "roof_sitting"
 drift_speed = 0.0
 bob_height = 0.0
+cry_kind = "kid"
 
 [node name="Rintangan" type="Node2D" parent="." unique_id=1883928471]
 
@@ -95,6 +124,12 @@ hit_half_width = 22.0
 position = Vector2(1950, 0)
 texture = ExtResource("11_3oie6")
 hit_half_width = 10.0
+
+[node name="Cuaca" type="CanvasLayer" parent="." unique_id=1492547628]
+script = ExtResource("20_xnk72")
+rain_texture_a = ExtResource("21_anqgw")
+rain_texture_b = ExtResource("22_0y6fe")
+lightning_textures = Array[Texture2D]([ExtResource("23_l6qa4"), ExtResource("24_k8yan"), ExtResource("25_3xg2x"), ExtResource("26_sgm17")])
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1438095794]
 
@@ -159,3 +194,9 @@ offset_bottom = 160.0
 theme_override_colors/font_color = Color(0.16862746, 0.11372549, 0.07058824, 1)
 theme_override_font_sizes/font_size = 22
 horizontal_alignment = 1
+
+[node name="HudVisual" type="Node2D" parent="HUD" unique_id=892241644]
+script = ExtResource("22_t7g7i")
+
+[node name="PauseMenu" type="CanvasLayer" parent="HUD" unique_id=1939167709]
+script = ExtResource("23_7b70c")

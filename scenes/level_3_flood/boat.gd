@@ -12,11 +12,11 @@ signal destroyed
 # Angka ini HARUS sama dengan LANE_Y di obstacle.gd.
 const LANE_Y = [-20.0, 14.0]
 
-@export var capacity: int = 1             # perahu hanya bisa angkut 1 korban
-@export var max_health: int = 3           # nyawa perahu
-@export var hit_half_width: float = 28.0  # setengah lebar area tabrakan perahu
+@export var capacity: int = 1               # perahu hanya bisa angkut 1 korban
+@export var max_health: int = 3             # nyawa perahu
+@export var hit_half_width: float = 28.0    # setengah lebar area tabrakan perahu
 @export var invulnerable_time: float = 1.5  # kebal sebentar setelah tertabrak
-@export var lane_speed: float = 120.0     # kecepatan pindah jalur
+@export var lane_speed: float = 120.0       # kecepatan pindah jalur
 @export var rescue_range_x: float = 90.0
 @export var rescue_range_y: float = 60.0
 @export var max_speed: float = 140.0
@@ -42,6 +42,7 @@ func _ready() -> void:
 	add_to_group("boat")
 	health = max_health
 	global_position.y = LANE_Y[lane]
+	Audio.engine_start()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -82,6 +83,7 @@ func _physics_process(delta: float) -> void:
 
 	velocity.y = 0.0
 	move_and_slide()
+	Audio.set_engine_speed(absf(velocity.x) / max_speed)
 
 	global_position.x = clampf(global_position.x, min_x, max_x)
 	# Bergeser pelan menuju jalur yang dipilih.
@@ -102,27 +104,38 @@ func _physics_process(delta: float) -> void:
 func _try_rescue() -> void:
 	var victims := get_tree().get_nodes_in_group("flood_victim")
 
-	# Cari korban terdekat yang masih bisa ditolong dan ada dalam jangkauan.
+	# Cari korban terdekat yang masih bisa ditolong, ada dalam jangkauan,
+	# dan bisa dijangkau dari jalur perahu saat ini.
 	var nearest = null
 	var best_dx: float = 1.0e9
+	var wrong_lane: bool = false
 	for v in victims:
 		var victim = v   # tanpa tipe, supaya tidak perlu class_name
 		if not victim.can_be_rescued():
 			continue
 		var dx: float = absf(victim.global_position.x - global_position.x)
 		var dy: float = absf(victim.global_position.y - global_position.y)
-		if dx <= rescue_range_x and dy <= rescue_range_y and dx < best_dx:
+		if dx > rescue_range_x or dy > rescue_range_y:
+			continue
+		if not victim.lane_ok(lane):
+			wrong_lane = true
+			continue
+		if dx < best_dx:
 			nearest = victim
 			best_dx = dx
 
 	if nearest == null:
-		message.emit("Tidak ada korban dalam jangkauan.")
+		if wrong_lane:
+			message.emit("Korban di atap hanya bisa dijangkau dari jalur atas (tekan W)!")
+		else:
+			message.emit("Tidak ada korban dalam jangkauan.")
 		return
 	if passengers.size() >= capacity:
 		message.emit("Perahu penuh! Antar korban ke posko dulu.")
 		return
 
 	nearest.rescue()
+	Audio.rescue_success()
 	passengers.append(nearest.victim_name)
 	passengers_changed.emit(passengers.size(), capacity)
 	message.emit("%s dinaikkan ke perahu!" % nearest.victim_name)
@@ -144,6 +157,9 @@ func take_damage(amount: int) -> void:
 	_invulnerable = invulnerable_time
 	health_changed.emit(health, max_health)
 	message.emit("Perahu menabrak rintangan!")
+	Audio.collide(health <= 1)
+	Audio.splash(health <= 1)
+
 	if health <= 0:
 		_dead = true
 		velocity = Vector2.ZERO

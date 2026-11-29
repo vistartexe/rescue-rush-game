@@ -1,5 +1,9 @@
 extends CanvasLayer
-# HUD: nyawa (ikon karakter + angka), alat yang dibawa (ikon), bintang & waktu.
+# HUD Level 1 berbasis aset pixel art (bar nyawa, bar penyelamatan korban,
+# timer, penghitung gendong korban, ikon alat/APAR, & bintang).
+
+const HUD_PATH := "res://assets/RESCUE_RUSH_assets/11_ui_hud/sprites/"
+const SC := 2.0   # skala pixel art 2x
 
 const ICON_PATHS := {
 	"kunci": "res://assets/free_rotating_key_frakassets/key_32x32_24f.png",
@@ -11,7 +15,8 @@ const ICON_PATHS := {
 }
 const STAR_FULL := "res://assets/level2/star_full.png"
 const STAR_EMPTY := "res://assets/level2/star_empty.png"
-const LIFE_ICON_DEFAULT := "res://assets/Firefighter/FiremanIdle.png"
+
+const TEXT_DARK := Color(0.17, 0.1, 0.05)
 
 @onready var status: Label = $Status
 @onready var hint: Label = $Hint
@@ -21,23 +26,25 @@ const LIFE_ICON_DEFAULT := "res://assets/Firefighter/FiremanIdle.png"
 @onready var end_text: Label = $EndOverlay/EndText
 var msg_t := 0.0
 
-var life_icon: TextureRect
-var lives_label: Label
+var _health_fill: Sprite2D
+var _progress_fill: Sprite2D
+var _progress_label: Label
+var _time_label: Label
+var _carry_label: Label
+var _fill_green: Texture2D
+var _fill_orange: Texture2D
+var _fill_red: Texture2D
+
 var items_row: HBoxContainer
-var time_label: Label
 var star_rects: Array[TextureRect] = []
 var _star_full: Texture2D = null
 var _star_empty: Texture2D = null
+var _num_regex := RegEx.new()
 
 func _ready() -> void:
 	add_to_group("hud")
+	_num_regex.compile("(\\d+)\\s*/\\s*(\\d+)")
 	_build()
-
-func _outline(l: Label, size: int, col: Color = Color.WHITE) -> void:
-	l.add_theme_font_size_override("font_size", size)
-	l.add_theme_color_override("font_color", col)
-	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 1))
-	l.add_theme_constant_override("outline_size", 6)
 
 func _build() -> void:
 	if ResourceLoader.exists(STAR_FULL):
@@ -45,51 +52,52 @@ func _build() -> void:
 	if ResourceLoader.exists(STAR_EMPTY):
 		_star_empty = load(STAR_EMPTY)
 
-	# nyawa: ikon karakter + "x 3"
-	life_icon = TextureRect.new()
-	life_icon.position = Vector2(12, 6)
-	life_icon.size = Vector2(44, 44)
-	life_icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	life_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	life_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	life_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(life_icon)
-	if ResourceLoader.exists(LIFE_ICON_DEFAULT):
-		var at := AtlasTexture.new()
-		at.atlas = load(LIFE_ICON_DEFAULT)
-		at.region = Rect2(0, 0, 32, 32)
-		life_icon.texture = at
-	lives_label = Label.new()
-	lives_label.position = Vector2(60, 12)
-	lives_label.size = Vector2(70, 34)
-	lives_label.text = "x 3"
-	_outline(lives_label, 26, Color("ffd166"))
-	add_child(lives_label)
+	_fill_green = _load_hud("health_bar_03.png")
+	_fill_orange = _load_hud("health_bar_02.png")
+	_fill_red = _load_hud("health_bar_01.png")
 
-	# jumlah korban
-	status.position = Vector2(138, 14)
-	status.size = Vector2(520, 28)
-	status.add_theme_font_size_override("font_size", 20)
+	# Sembunyikan label Status teks lama karena sudah diganti bar progres
+	status.visible = false
 
-	# alat yang dibawa (ikon)
+	# Kiri atas: bar nyawa pemadam (ikon hati + bar)
+	_make_sprite("health_bar_04.png", 12.0, 8.0)
+	_make_sprite("health_bar_00.png", 50.0, 12.0)
+	_health_fill = _make_sprite("health_bar_03.png", 58.0, 20.0)
+	_health_fill.region_enabled = true
+	_health_fill.region_rect = Rect2(0.0, 0.0, 72.0, 6.0)
+
+	# Kiri atas: bar kemajuan penyelamatan korban (ikon warga/korban + bar biru)
+	var victim_icon := _make_sprite("victim_counter_01.png", 14.0, 50.0)
+	victim_icon.scale = Vector2(2.2, 2.2)
+	_make_sprite("rescue_progress_00.png", 50.0, 52.0)
+	_progress_fill = _make_sprite("rescue_progress_01.png", 58.0, 60.0)
+	_progress_fill.region_enabled = true
+	_progress_fill.region_rect = Rect2(0.0, 0.0, 0.0, 6.0)
+	_progress_label = _make_label(216.0, 52.0, 14, Color.WHITE)
+	_progress_label.add_theme_color_override("font_outline_color", TEXT_DARK)
+	_progress_label.add_theme_constant_override("outline_size", 4)
+
+	# Kiri atas (di bawah bar penyelamatan): kotak ikon alat yang dibawa (APAR, kunci, dll)
 	items_row = HBoxContainer.new()
-	items_row.position = Vector2(12, 56)
+	items_row.position = Vector2(14.0, 92.0)
 	items_row.add_theme_constant_override("separation", 6)
 	items_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(items_row)
 
-	# waktu + bintang (kanan atas)
-	time_label = Label.new()
-	time_label.position = Vector2(700, 8)
-	time_label.size = Vector2(250, 34)
-	time_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	time_label.text = "0:00"
-	_outline(time_label, 26)
-	add_child(time_label)
+	# Kanan atas: timer & penghitung korban yang sedang digendong (0/1 atau 1/1)
+	_make_sprite("timer_00.png", 836.0, 10.0)
+	_make_sprite("timer_01.png", 842.0, 22.0)
+	_time_label = _make_label(878.0, 17.0, 18, TEXT_DARK)
+
+	_make_sprite("victim_counter_00.png", 836.0, 56.0)
+	_make_sprite("victim_counter_01.png", 842.0, 68.0)
+	_carry_label = _make_label(878.0, 63.0, 18, TEXT_DARK)
+
+	# Kanan atas (di bawah penghitung korban): 3 bintang skor Level 1
 	for i in range(3):
 		var st := TextureRect.new()
-		st.position = Vector2(950 - 3 * 40 + i * 40, 44)
-		st.size = Vector2(36, 36)
+		st.position = Vector2(838.0 + i * 36.0, 102.0)
+		st.size = Vector2(32.0, 32.0)
 		st.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		st.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		st.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -97,8 +105,64 @@ func _build() -> void:
 		st.texture = _star_full
 		add_child(st)
 		star_rects.append(st)
-	move_child(end_overlay, get_child_count() - 1)   # overlay game over di paling atas
 
+	# Pastikan teks notifikasi, efek flash merah, & overlay game over tetap di lapisan paling depan
+	move_child(hint, get_child_count() - 1)
+	move_child(msg, get_child_count() - 1)
+	move_child(flash_rect, get_child_count() - 1)
+	move_child(end_overlay, get_child_count() - 1)
+
+	set_health(3, 3)
+	set_progress(0, 5)
+	set_time(0.0)
+	set_carry(0, 1)
+
+func _load_hud(file: String) -> Texture2D:
+	var path: String = HUD_PATH + file
+	if ResourceLoader.exists(path):
+		return load(path) as Texture2D
+	push_warning("HUD: gambar tidak ditemukan: " + path)
+	return null
+
+func _make_sprite(file: String, x: float, y: float) -> Sprite2D:
+	var s := Sprite2D.new()
+	s.texture = _load_hud(file)
+	s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	s.centered = false
+	s.scale = Vector2(SC, SC)
+	s.position = Vector2(x, y)
+	add_child(s)
+	return s
+
+func _make_label(x: float, y: float, font_size: int, color: Color) -> Label:
+	var l := Label.new()
+	l.position = Vector2(x, y)
+	l.add_theme_font_size_override("font_size", font_size)
+	l.add_theme_color_override("font_color", color)
+	add_child(l)
+	return l
+
+func set_health(current: int, maximum: int = 3) -> void:
+	var ratio: float = clampf(float(current) / float(maxi(maximum, 1)), 0.0, 1.0)
+	_health_fill.region_rect = Rect2(0.0, 0.0, 72.0 * ratio, 6.0)
+	_health_fill.visible = ratio > 0.0
+	if ratio > 0.6:
+		_health_fill.texture = _fill_green
+	elif ratio > 0.3:
+		_health_fill.texture = _fill_orange
+	else:
+		_health_fill.texture = _fill_red
+
+func set_progress(saved: int, total: int = 5) -> void:
+	var ratio: float = clampf(float(saved) / float(maxi(total, 1)), 0.0, 1.0)
+	_progress_fill.region_rect = Rect2(0.0, 0.0, 72.0 * ratio, 6.0)
+	_progress_fill.visible = ratio > 0.0
+	_progress_label.text = "Selamat %d/%d" % [saved, total]
+
+func set_carry(count: int, capacity: int = 1) -> void:
+	_carry_label.text = "%d/%d" % [count, capacity]
+
+# --- Fungsi yang dipanggil oleh level.gd & player.gd ---
 func say(text: String, secs: float = 3.0) -> void:
 	msg.text = text
 	msg_t = secs
@@ -108,13 +172,15 @@ func set_hint(text: String) -> void:
 
 func set_status(text: String) -> void:
 	status.text = text
+	var m := _num_regex.search(text)
+	if m != null:
+		set_progress(int(m.get_string(1)), int(m.get_string(2)))
 
 func set_lives(n: int) -> void:
-	lives_label.text = "x %d" % n
+	set_health(n, 3)
 
-func set_life_icon(tex: Texture2D) -> void:
-	if tex != null:
-		life_icon.texture = tex
+func set_life_icon(_tex: Texture2D) -> void:
+	pass
 
 func set_items(items: Array) -> void:
 	for c in items_row.get_children():
@@ -157,7 +223,7 @@ func _icon_for(item: String) -> Texture2D:
 	return tex
 
 func set_time(sec: float) -> void:
-	time_label.text = "%d:%02d" % [int(sec / 60.0), int(sec) % 60]
+	_time_label.text = "%d:%02d" % [int(sec / 60.0), int(sec) % 60]
 
 func set_stars(n: int) -> void:
 	for i in range(star_rects.size()):
@@ -174,3 +240,7 @@ func _process(delta: float) -> void:
 	msg_t -= delta
 	if msg_t <= 0.0:
 		msg.text = ""
+
+	var p := get_tree().get_first_node_in_group("player")
+	if p != null:
+		set_carry(1 if p.get("carrying") != null else 0, 1)

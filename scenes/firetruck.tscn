@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://d4fgi0b0qxrjf"]
+
+[ext_resource type="Texture2D" uid="uid://blk5hmcivj103" path="res://assets/truk_damkar_hd_kanan.png" id="1_tpugf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5bdln"]
+size = Vector2(1437.5352, 737.3512)
+
+[node name="firetruck" type="Sprite2D" unique_id=101732531]
+
+[node name="fire truck" type="Sprite2D" parent="." unique_id=1865996752]
+position = Vector2(15.562489, 4.2812457)
+scale = Vector2(0.05130683, 0.054403838)
+texture = ExtResource("1_tpugf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="fire truck" unique_id=1390368528]
+position = Vector2(-52.74822, 32.098064)
+scale = Vector2(0.9999998, 1)
+shape = SubResource("RectangleShape2D_5bdln")

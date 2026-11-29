@@ -7,9 +7,13 @@ func _ready() -> void:
 
 func prompt() -> String:
 	var p := get_parent()
+	if p == null or not is_instance_valid(p):
+		return ""
 	return str(p.prompt()) if p.has_method("prompt") else ""
 
 func interact(player: Node) -> void:
 	var p := get_parent()
+	if p == null or not is_instance_valid(p):
+		return
 	if p.has_method("interact"):
 		p.interact(player)

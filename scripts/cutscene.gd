@@ -245,6 +245,29 @@ func _place_slice(filename: String, pos: Vector2, target_h: float, z_idx: int = 
 		world.add_child(sp)
 	return sp
 
+func _spawn_fire_truck(parent: Node, pos: Vector2, target_w: float, z_idx: int = 2) -> Sprite2D:
+	var path := _find_asset_path("truk_damkar_hd_kanan.png")
+	if path == "":
+		path = _find_asset_path("truck.png")
+	if path == "" or not ResourceLoader.exists(path):
+		return null
+	var tex := load(path) as Texture2D
+	if tex == null or tex.get_width() <= 0:
+		return null
+
+	var sp := Sprite2D.new()
+	sp.texture = tex
+	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sp.region_enabled = false
+	sp.centered = false
+	sp.offset = Vector2(0.0, -float(tex.get_height()))
+	var sc := target_w / float(tex.get_width())
+	sp.scale = Vector2(sc, sc)
+	sp.position = pos
+	sp.z_index = z_idx
+	parent.add_child(sp)
+	return sp
+
 func _build_curtains(win_pos: Vector2, win_size: Vector2, parent: Node) -> void:
 	var c := Node2D.new()
 	c.z_index = 2
@@ -415,31 +438,86 @@ func _build_station_bg() -> void:
 	_rect(Vector2(0, 304), Vector2(960, 6), Color("dc2626"), station_bg)
 	_rect(Vector2(0, GROUND - 6), Vector2(960, 80), Color("0f172a"), station_bg)
 
-	# Garasi truk & papan monitor laporan 113 di dinding
-	_rect(Vector2(580, 120), Vector2(310, GROUND - 126), Color("0f172a"), station_bg)
-	_rect(Vector2(592, 132), Vector2(286, GROUND - 138), Color("1e1b4b"), station_bg)
+	# 1. Loker Perlengkapan Pemadam di sisi kiri (x: 24..120)
+	_rect(Vector2(24, GROUND - 182), Vector2(96, 176), Color("7f1d1d"), station_bg)
+	for i in range(2):
+		var lx := 28.0 + i * 46.0
+		_rect(Vector2(lx, GROUND - 178), Vector2(42, 168), Color("b91c1c"), station_bg)
+		_rect(Vector2(lx + 4, GROUND - 174), Vector2(34, 66), Color("991b1b"), station_bg)
+		# Helm kuning & kisi ventilasi loker
+		_rect(Vector2(lx + 11, GROUND - 134), Vector2(20, 10), Color("facc15"), station_bg)
+		_rect(Vector2(lx + 8, GROUND - 124), Vector2(26, 4), Color("eab308"), station_bg)
+		for vy in range(3):
+			_rect(Vector2(lx + 10, GROUND - 96 + vy * 7), Vector2(22, 3), Color("450a0a"), station_bg)
+		_rect(Vector2(lx + 34, GROUND - 92), Vector2(3, 14), Color("cbd5e1"), station_bg)
+
+	# 2. Rak 2 Tabung APAR di sebelah loker (x: 134..192)
+	_rect(Vector2(134, GROUND - 56), Vector2(58, 50), Color("475569"), station_bg)
+	_rect(Vector2(132, GROUND - 60), Vector2(62, 5), Color("94a3b8"), station_bg)
+	for i in range(2):
+		var ax := 142.0 + i * 24.0
+		_rect(Vector2(ax, GROUND - 92), Vector2(14, 32), Color("ef4444"), station_bg)
+		_rect(Vector2(ax + 2, GROUND - 96), Vector2(10, 4), Color("dc2626"), station_bg)
+		_rect(Vector2(ax + 4, GROUND - 102), Vector2(6, 6), Color("0f172a"), station_bg)
+		_rect(Vector2(ax - 3, GROUND - 98), Vector2(8, 3), Color("1e293b"), station_bg)
+
+	# 3. Papan Monitor Laporan 113 & Jam Dinding
 	_rect(Vector2(130, 115), Vector2(210, 115), Color("0f172a"), station_bg)
 	_rect(Vector2(140, 125), Vector2(190, 95), Color("1e3a8a"), station_bg)
 	_rect(Vector2(155, 145), Vector2(160, 14), Color("ef4444"), station_bg)
 	_rect(Vector2(155, 170), Vector2(120, 10), Color("93c5fd"), station_bg)
 	_rect(Vector2(155, 190), Vector2(140, 10), Color("93c5fd"), station_bg)
 
-	# Meja operator penerima telepon darurat 113
+	# Jam dinding di tengah atas
+	_rect(Vector2(452, 74), Vector2(36, 36), Color("0f172a"), station_bg)
+	_rect(Vector2(456, 78), Vector2(28, 28), Color("f8fafc"), station_bg)
+	_rect(Vector2(469, 83), Vector2(2, 10), Color("0f172a"), station_bg)
+	_rect(Vector2(469, 91), Vector2(8, 2), Color("dc2626"), station_bg)
+
+	# 4. Kursi & Meja Operator + Komputer, Telepon 113, & Radio Dispatch
+	_rect(Vector2(194, GROUND - 64), Vector2(20, 34), Color("1e293b"), station_bg)
+	_rect(Vector2(198, GROUND - 30), Vector2(12, 24), Color("0f172a"), station_bg)
+
 	_rect(Vector2(210, GROUND - 78), Vector2(150, 72), Color("475569"), station_bg)
 	_rect(Vector2(204, GROUND - 84), Vector2(162, 8), Color("94a3b8"), station_bg)
 
-	# Truk pemadam standby di dalam pos (jika truck.png tersedia)
-	if ResourceLoader.exists("res://assets/truck.png"):
-		var st_truck := Sprite2D.new()
-		st_truck.texture = load("res://assets/truck.png")
-		st_truck.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		st_truck.region_enabled = true
-		st_truck.region_rect = Rect2(0, 0, 64, 32)
-		st_truck.centered = false
-		st_truck.scale = Vector2(3.6, 3.6)
-		st_truck.position = Vector2(615, GROUND - 120.0)
-		st_truck.z_index = 2
-		station_bg.add_child(st_truck)
+	# Monitor komputer di atas meja kiri
+	_rect(Vector2(226, GROUND - 118), Vector2(46, 28), Color("0f172a"), station_bg)
+	_rect(Vector2(230, GROUND - 114), Vector2(38, 20), Color("0284c7"), station_bg)
+	_rect(Vector2(234, GROUND - 110), Vector2(22, 4), Color("fde047"), station_bg)
+	_rect(Vector2(234, GROUND - 102), Vector2(30, 3), Color("bae6fd"), station_bg)
+	_rect(Vector2(244, GROUND - 90), Vector2(10, 6), Color("334155"), station_bg)
+	_rect(Vector2(232, GROUND - 87), Vector2(34, 3), Color("cbd5e1"), station_bg)
+
+	# Telepon darurat 113 (merah) & radio dispatch di atas meja kanan
+	_rect(Vector2(288, GROUND - 98), Vector2(26, 14), Color("dc2626"), station_bg)
+	_rect(Vector2(286, GROUND - 103), Vector2(30, 5), Color("991b1b"), station_bg)
+	_rect(Vector2(324, GROUND - 104), Vector2(24, 20), Color("1e293b"), station_bg)
+	_rect(Vector2(328, GROUND - 100), Vector2(16, 6), Color("22c55e"), station_bg)
+	_rect(Vector2(342, GROUND - 122), Vector2(2, 18), Color("94a3b8"), station_bg)
+
+	# 5. Garasi Truk, Lampu Sirine Atas, & Kisi-kisi Rolling Door Terbuka
+	_rect(Vector2(720, 96), Vector2(30, 18), Color("0f172a"), station_bg)
+	_rect(Vector2(724, 100), Vector2(22, 12), Color("ef4444"), station_bg)
+	_rect(Vector2(730, 102), Vector2(10, 6), Color("fef08a"), station_bg)
+
+	_rect(Vector2(580, 120), Vector2(310, GROUND - 126), Color("0f172a"), station_bg)
+	_rect(Vector2(592, 132), Vector2(286, GROUND - 138), Color("1e1b4b"), station_bg)
+
+	# Panel pintu rolling door yang tergulung di bagian atas garasi
+	for ry in range(5):
+		var py := 134.0 + ry * 12.0
+		_rect(Vector2(594, py), Vector2(282, 9), Color("475569"), station_bg)
+		_rect(Vector2(594, py + 7), Vector2(282, 2), Color("64748b"), station_bg)
+
+	# Truk pemadam standby di dalam garasi pos
+	_spawn_fire_truck(station_bg, Vector2(603, GROUND - 6.0), 264.0, 2)
+
+	# 6. Kotak Gulungan Selang Kebakaran (Hose Reel) di pilar kanan (x: 902)
+	_rect(Vector2(902, 218), Vector2(40, 48), Color("991b1b"), station_bg)
+	_rect(Vector2(906, 222), Vector2(32, 40), Color("dc2626"), station_bg)
+	_rect(Vector2(912, 230), Vector2(20, 20), Color("eab308"), station_bg)
+	_rect(Vector2(918, 236), Vector2(8, 8), Color("7f1d1d"), station_bg)
 
 	# Pemadam NPC (Komandan/Operator 113) & Pemadam Player
 	var ff_frames := _make_ff_frames()
@@ -950,15 +1028,7 @@ func _go_level() -> void:
 	get_tree().change_scene_to_file("res://scenes/level_1.tscn")
 
 func _setup_end() -> void:
-	if ResourceLoader.exists("res://assets/truck.png"):
-		var truck := Sprite2D.new()
-		truck.texture = load("res://assets/truck.png")
-		truck.region_enabled = true
-		truck.region_rect = Rect2(0, 0, 64, 32)
-		truck.centered = false
-		truck.scale = Vector2(3, 3)
-		truck.position = Vector2(24, GROUND - 96.0)
-		world.add_child(truck)
+	_spawn_fire_truck(world, Vector2(18, GROUND - 6.0), 195.0, 2)
 
 	kid = _anim(NPC_SHEET, 40, [["idle", 6, 0, 2, 2.0]], Vector2(245, GROUND), 3.0, Vector2(-20, -39))
 	ibu = _anim(NPC_SHEET, 40, [["idle", 3, 0, 2, 2.0]], Vector2(293, GROUND), 3.0, Vector2(-20, -39))

@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://d14o7q64c38bi"]
+
+[ext_resource type="Texture2D" uid="uid://cgrw5md0t5rhh" path="res://assets/anak sekolah/characters/Ks_Actor2.png" id="1_a0rik"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ewkf"]
+atlas = ExtResource("1_a0rik")
+region = Rect2(432, 288, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k55oa"]
+atlas = ExtResource("1_a0rik")
+region = Rect2(480, 288, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5bqxy"]
+atlas = ExtResource("1_a0rik")
+region = Rect2(528, 288, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5bdln"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ewkf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k55oa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5bqxy")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_efvqw"]
+size = Vector2(29, 30)
+
+[node name="Sprite2D" type="Area2D" unique_id=1296515686]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=634680172]
+sprite_frames = SubResource("SpriteFrames_5bdln")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1539616889]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_efvqw")

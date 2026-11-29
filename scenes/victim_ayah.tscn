@@ -58,15 +58,17 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nmd57"]
-size = Vector2(31.25, 32.75)
+size = Vector2(17.8125, 17.1875)
 
 [node name="Ayah" type="Area2D" unique_id=1825058450]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=514809025]
+position = Vector2(-8, 0.375)
+scale = Vector2(0.72, 0.625)
 sprite_frames = SubResource("SpriteFrames_nmd57")
 animation = &"faint"
 autoplay = "faint"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=564702677]
-position = Vector2(1, 7)
+position = Vector2(-7, 6)
 shape = SubResource("RectangleShape2D_nmd57")

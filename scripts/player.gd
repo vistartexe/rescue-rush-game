@@ -41,7 +41,79 @@ var ladder_lock := 0.0
 func _ready() -> void:
 	add_to_group("player")
 	spawn_point = global_position
+	anim.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_setup_nozzle_anim()
 	anim.play("idle")
+
+func _setup_nozzle_anim() -> void:
+	var tex_path := _find_nozzle_texture()
+	if tex_path == "":
+		return
+	var raw_tex := load(tex_path) as Texture2D
+	if raw_tex == null:
+		return
+
+	var img := raw_tex.get_image()
+	if img == null:
+		return
+	if img.is_compressed():
+		img.decompress()
+	img.convert(Image.FORMAT_RGBA8)
+
+	# Jika latar belakangnya masih putih solid, otomatis dibuat transparan
+	var c0 := img.get_pixel(0, 0)
+	if c0.a > 0.9 and c0.r > 0.92 and c0.g > 0.92 and c0.b > 0.92:
+		for y in range(img.get_height()):
+			for x in range(img.get_width()):
+				var c := img.get_pixel(x, y)
+				if c.r > 0.92 and c.g > 0.92 and c.b > 0.92:
+					img.set_pixel(x, y, Color(0, 0, 0, 0))
+
+	var clean_tex := ImageTexture.create_from_image(img)
+	if anim.sprite_frames == null:
+		anim.sprite_frames = SpriteFrames.new()
+	var sf := anim.sprite_frames
+	if sf.has_animation("spray"):
+		sf.remove_animation("spray")
+
+	sf.add_animation("spray")
+	sf.set_animation_loop("spray", true)
+	sf.set_animation_speed("spray", 8.0)
+
+	var fw := int(img.get_width() / 4)
+	var fh := img.get_height()
+	for i in range(4):
+		var at := AtlasTexture.new()
+		at.atlas = clean_tex
+		at.region = Rect2(i * fw, 0, fw, fh)
+		sf.add_frame("spray", at)
+
+func _find_nozzle_texture() -> String:
+	for p in [
+		"res://assets/pemadam_pegang_nozzle.png",
+		"res://assets/Firefighter/pemadam_pegang_nozzle.png"
+	]:
+		if ResourceLoader.exists(p):
+			return p
+	return _scan_asset("res://assets", "pemadam_pegang_nozzle.png")
+
+func _scan_asset(folder: String, target_name: String) -> String:
+	var dir := DirAccess.open(folder)
+	if dir == null:
+		return ""
+	dir.list_dir_begin()
+	var entry := dir.get_next()
+	while entry != "":
+		if not entry.begins_with("."):
+			var full := folder + "/" + entry
+			if dir.current_is_dir():
+				var found := _scan_asset(full, target_name)
+				if found != "":
+					return found
+			elif entry.to_lower() == target_name:
+				return full
+		entry = dir.get_next()
+	return ""
 
 func set_limits(r: Rect2) -> void:
 	cam.limit_left = int(r.position.x)
@@ -51,28 +123,32 @@ func set_limits(r: Rect2) -> void:
 
 # ------------------------------------------------------------ status
 func hurt(_amount: float = 1.0) -> void:
-	# Semua bahaya (api, batu jatuh, dll) langsung mematikan: kurangi 1 nyawa.
-	kill("Kamu terluka!")
+	# Kena damage langsung mengurangi 1 nyawa di tempat tanpa balik ke checkpoint.
+	kill("Kamu terluka!", false, false)
 
-func kill(reason := "Kamu terluka!", force := false) -> void:
+func kill(reason := "Kamu terluka!", force := false, reset_pos := false) -> void:
 	if dead:
 		return
 	if invuln > 0.0 and not force:
 		return
 	lives -= 1
 	flash = 0.4
+	invuln = 1.2
 	water.emitting = false
-	var v := drop_victim()
-	if v != null and v.has_method("release"):
-		v.release()
+
 	if lives <= 0:
 		lives = 0
 		dead = true
+		var v := drop_victim()
+		if v != null and v.has_method("release"):
+			v.release()
 		life_lost.emit(lives, reason)
 		died.emit()
 		return
+
 	life_lost.emit(lives, reason)
-	respawn()
+	if reset_pos:
+		respawn()
 
 func respawn() -> void:
 	global_position = spawn_point

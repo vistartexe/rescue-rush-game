@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://2ag310o2n013"]
+
+[ext_resource type="Texture2D" uid="uid://ctf56k318qfc6" path="res://assets/truck.jpg" id="1_df4kq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5bdln"]
+size = Vector2(2167.5, 950.5)
+
+[node name="mobill" type="Sprite2D" unique_id=973148521]
+position = Vector2(-8, 16)
+scale = Vector2(0.4582122, 0.48111978)
+texture = ExtResource("1_df4kq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2080642952]
+position = Vector2(61.107178, 54.040527)
+shape = SubResource("RectangleShape2D_5bdln")

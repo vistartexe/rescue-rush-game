@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dhfmq15ctwycf" path="res://scripts/level.gd" id="1_kbakr"]
 [ext_resource type="PackedScene" uid="uid://do1hmcadfmqwh" path="res://scenes/block.tscn" id="2_whttb"]
-[ext_resource type="Texture2D" uid="uid://cx15xrk8psfmr" path="res://assets/background/randomСolor/texture_atlas.png" id="3_2cbcq"]
+[ext_resource type="Texture2D" uid="uid://cx15xrk8psfmr" path="res://assets/background/random#U0421olor/texture_atlas.png" id="3_2cbcq"]
 [ext_resource type="PackedScene" uid="uid://cbr0b54ist471" path="res://scenes/door.tscn" id="8_qimmj"]
 [ext_resource type="PackedScene" uid="uid://b04vwyu2bps6b" path="res://scenes/debris.tscn" id="10_vw3w6"]
 [ext_resource type="PackedScene" path="res://scenes/ladder.tscn" id="12_b7juh"]
@@ -381,7 +381,7 @@ position = Vector2(1300, 300)
 position = Vector2(1160, 300)
 
 [node name="APAR" parent="Objek" unique_id=1219021864 instance=ExtResource("14_qgt56")]
-position = Vector2(240, 300)
+position = Vector2(150, 295)
 
 [node name="Kapak" parent="Objek" unique_id=2084709052 instance=ExtResource("16_eqebi")]
 position = Vector2(471, 293)
@@ -396,22 +396,28 @@ size = Vector2(60, 100)
 
 [node name="Api" type="Node2D" parent="." unique_id=1741242242]
 
-[node name="Api560_190" parent="Api" unique_id=585940156 instance=ExtResource("20_uyh5i")]
-position = Vector2(513, 178)
+[node name="Api560_192" parent="Api" unique_id=491748604 instance=ExtResource("20_uyh5i")]
+position = Vector2(279, 291)
 
-[node name="Api560_193" parent="Api" unique_id=491748604 instance=ExtResource("20_uyh5i")]
-position = Vector2(539, 180)
+[node name="Api560_190" parent="Api" unique_id=585940156 instance=ExtResource("20_uyh5i")]
+position = Vector2(477, 215)
+rotation = 3.1415927
+
+[node name="Api560_193" parent="Api" unique_id=945286091 instance=ExtResource("20_uyh5i")]
+position = Vector2(490, 223)
+rotation = -3.1415927
 
 [node name="Api560_191" parent="Api" unique_id=1780584538 instance=ExtResource("20_uyh5i")]
-position = Vector2(534, 178)
-
-[node name="Api560_192" parent="Api" unique_id=1901207663 instance=ExtResource("20_uyh5i")]
-position = Vector2(385, 211)
+position = Vector2(498, 213)
 rotation = -3.1415927
 
 [node name="Api560_194" parent="Api" unique_id=1218728573 instance=ExtResource("20_uyh5i")]
-visible = false
-position = Vector2(432, 290)
+position = Vector2(374, 212)
+rotation = -3.1415927
+
+[node name="Api560_194" parent="Api/Api560_194" unique_id=1641451837 instance=ExtResource("20_uyh5i")]
+position = Vector2(-20.000004, -5.9604645e-08)
+rotation = -6.2831855
 
 [node name="Korban" type="Node2D" parent="." unique_id=1910065367]
 

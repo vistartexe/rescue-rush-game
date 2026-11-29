@@ -34,8 +34,11 @@ var treetex: Texture2D
 var world: Node2D
 var interior_layer: Node2D
 var exterior_bg: Node2D
+var station_bg: Node2D
 var tetangga: AnimatedSprite2D
 var tetangga_2: AnimatedSprite2D
+var ff_player: AnimatedSprite2D
+var ff_npc: AnimatedSprite2D
 var house: Sprite2D
 var fires: Array = []
 var steps: Array = []
@@ -88,6 +91,7 @@ func _ready() -> void:
 	if mode == "intro":
 		_build_interior_bg()
 		_build_intro_exterior_pov()
+		_build_station_bg()
 	else:
 		_build_exterior_bg()
 	_build_speech_bubble()
@@ -400,6 +404,73 @@ func _build_intro_exterior_pov() -> void:
 	tetangga_2.z_index = 3
 	exterior_bg.add_child(tetangga_2)
 
+func _build_station_bg() -> void:
+	station_bg = Node2D.new()
+	station_bg.visible = false
+	world.add_child(station_bg)
+
+	# Dinding & lantai pos pemadam kebakaran
+	_rect(Vector2(0, 0), Vector2(960, GROUND), Color("1e293b"), station_bg)
+	_rect(Vector2(0, 310), Vector2(960, GROUND - 310), Color("334155"), station_bg)
+	_rect(Vector2(0, 304), Vector2(960, 6), Color("dc2626"), station_bg)
+	_rect(Vector2(0, GROUND - 6), Vector2(960, 80), Color("0f172a"), station_bg)
+
+	# Garasi truk & papan monitor laporan 113 di dinding
+	_rect(Vector2(580, 120), Vector2(310, GROUND - 126), Color("0f172a"), station_bg)
+	_rect(Vector2(592, 132), Vector2(286, GROUND - 138), Color("1e1b4b"), station_bg)
+	_rect(Vector2(130, 115), Vector2(210, 115), Color("0f172a"), station_bg)
+	_rect(Vector2(140, 125), Vector2(190, 95), Color("1e3a8a"), station_bg)
+	_rect(Vector2(155, 145), Vector2(160, 14), Color("ef4444"), station_bg)
+	_rect(Vector2(155, 170), Vector2(120, 10), Color("93c5fd"), station_bg)
+	_rect(Vector2(155, 190), Vector2(140, 10), Color("93c5fd"), station_bg)
+
+	# Meja operator penerima telepon darurat 113
+	_rect(Vector2(210, GROUND - 78), Vector2(150, 72), Color("475569"), station_bg)
+	_rect(Vector2(204, GROUND - 84), Vector2(162, 8), Color("94a3b8"), station_bg)
+
+	# Truk pemadam standby di dalam pos (jika truck.png tersedia)
+	if ResourceLoader.exists("res://assets/truck.png"):
+		var st_truck := Sprite2D.new()
+		st_truck.texture = load("res://assets/truck.png")
+		st_truck.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		st_truck.region_enabled = true
+		st_truck.region_rect = Rect2(0, 0, 64, 32)
+		st_truck.centered = false
+		st_truck.scale = Vector2(3.6, 3.6)
+		st_truck.position = Vector2(615, GROUND - 120.0)
+		st_truck.z_index = 2
+		station_bg.add_child(st_truck)
+
+	# Pemadam NPC (Komandan/Operator 113) & Pemadam Player
+	var ff_frames := _make_ff_frames()
+
+	ff_npc = AnimatedSprite2D.new()
+	ff_npc.sprite_frames = ff_frames
+	ff_npc.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	ff_npc.centered = false
+	ff_npc.offset = Vector2(-16, -31)
+	ff_npc.scale = Vector2(3.2, 3.2)
+	ff_npc.position = Vector2(390, GROUND - 6)
+	ff_npc.flip_h = false
+	ff_npc.modulate = Color("fde047")
+	ff_npc.z_index = 3
+	station_bg.add_child(ff_npc)
+	if ff_npc.sprite_frames.has_animation("idle"):
+		ff_npc.play("idle")
+
+	ff_player = AnimatedSprite2D.new()
+	ff_player.sprite_frames = ff_frames
+	ff_player.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	ff_player.centered = false
+	ff_player.offset = Vector2(-16, -31)
+	ff_player.scale = Vector2(3.2, 3.2)
+	ff_player.position = Vector2(545, GROUND - 6)
+	ff_player.flip_h = true
+	ff_player.z_index = 3
+	station_bg.add_child(ff_player)
+	if ff_player.sprite_frames.has_animation("idle"):
+		ff_player.play("idle")
+
 func _build_newspaper(pos: Vector2) -> Node2D:
 	var paper := Node2D.new()
 	paper.position = pos
@@ -704,6 +775,8 @@ func _set_intro_exterior_pov(enabled: bool) -> void:
 		interior_layer.visible = not enabled
 	if exterior_bg != null:
 		exterior_bg.visible = enabled
+	if station_bg != null:
+		station_bg.visible = false
 	for actor in [kakak, ibu, kid, kakek, ayah]:
 		if actor != null:
 			actor.visible = not enabled
@@ -716,6 +789,31 @@ func _set_intro_exterior_pov(enabled: bool) -> void:
 		tetangga.visible = enabled
 	if tetangga_2 != null:
 		tetangga_2.visible = enabled
+
+func _set_intro_station_pov(enabled: bool) -> void:
+	if enabled:
+		if interior_layer != null:
+			interior_layer.visible = false
+		if exterior_bg != null:
+			exterior_bg.visible = false
+		for actor in [kakak, ibu, kid, kakek, ayah]:
+			if actor != null:
+				actor.visible = false
+		if koran != null:
+			koran.visible = false
+		for f in fires:
+			if f != null:
+				f.visible = false
+		if tetangga != null:
+			tetangga.visible = false
+		if tetangga_2 != null:
+			tetangga_2.visible = false
+	if station_bg != null:
+		station_bg.visible = enabled
+	if phone != null:
+		phone.visible = false
+	if siren != null:
+		siren.visible = enabled
 
 func _at(time: float, fn: Callable) -> void:
 	steps.append({"t": time, "fn": fn})
@@ -735,9 +833,9 @@ func _setup_intro() -> void:
 	kakek = _spawn_family_member(0, Vector2(500, GROUND - 100), 3.0, true)
 	kakek.flip_h = true
 
-	ayah = _spawn_family_member(5, Vector2(860, GROUND - 6), 3.0, true)
+	ayah = _spawn_family_member(5, Vector2(595, GROUND - 100), 3.0, true)
 	ayah.flip_h = true
-	koran = _build_newspaper(Vector2(812, GROUND - 78))
+	koran = _build_newspaper(Vector2(560, GROUND - 145))
 
 	if ResourceLoader.exists("res://assets/scene_ui.png"):
 		siren = Sprite2D.new()
@@ -759,7 +857,7 @@ func _setup_intro() -> void:
 		world.add_child(phone)
 
 	_at(0.2, func() -> void:
-		_move_actor(kid, Vector2(590, GROUND - 6), 2.5, "play", "play", 1)
+		_move_actor(kid, Vector2(630, GROUND - 130), 5, "play", "play", 1)
 		_talk("Adik", "\"Wah, korek api ini menyala terang sekali! Coba kudekatkan ke sini...\"", Color("ffd166"), _npc_portrait(6, 10), kid))
 
 	_at(3.2, func() -> void:
@@ -768,7 +866,7 @@ func _setup_intro() -> void:
 
 	_at(5.8, func() -> void:
 		# Api awal menyambar gorden kanan jendela
-		_add_fire_at(Vector2(796, 235), 3.2)
+		_add_fire_at(Vector2(650, 235), 3.2)
 		_drop_newspaper()
 		shake = 0.3
 		_move_actor(kid, Vector2(510, GROUND - 6), 0.7, "walk", "panic", 1)
@@ -827,12 +925,23 @@ func _setup_intro() -> void:
 			phone.visible = true
 		_talk("Tetangga 1 (Telepon 113)", "\"Halo 113! Ada kebakaran hebat di rumah tetangga saya, ada keluarga terjebak di dalam!\"", Color("cbd5e1"), _npc_portrait(2, 2), tetangga, true))
 
-	_at(26.4, func() -> void:
-		if siren != null:
-			siren.visible = true
-		_talk("Petugas Pemadam", "\"Laporan diterima! Unit Pemadam meluncur ke lokasi sekarang!\"", Color("f5a623"), _ff_portrait(), null, true))
+	_at(26.6, func() -> void:
+		# Pindah kamera ke Pos/Kantor Pemadam Kebakaran
+		_set_intro_station_pov(true)
+		_talk("Petugas Operator 113", "\"Siap, laporan diterima! Lokasi dicatat. Tim penyelamat segera bersiap!\"", Color("fde047"), _ff_portrait(), ff_npc, true))
 
-	_at(29.2, func() -> void: _go_level())
+	_at(29.2, func() -> void:
+		_move_actor(ff_player, Vector2(465, GROUND - 6), 0.7, "run", "idle", -1)
+		_talk("Pemadam (Kamu)", "\"Ada panggilan darurat di mana, Komandan? Asapnya sudah tebal?\"", Color("f5a623"), _ff_portrait(), ff_player))
+
+	_at(32.0, func() -> void:
+		_talk("Petugas Operator 113", "\"Perumahan warga dekat sini! Api berasal dari ruang tamu dan penghuni terjebak di dalam. Bawa APAR dan selamatkan semuanya!\"", Color("fde047"), _ff_portrait(), ff_npc, true))
+
+	_at(35.2, func() -> void:
+		_move_actor(ff_player, Vector2(690, GROUND - 6), 1.0, "run", "idle", 1)
+		_talk("Pemadam (Kamu)", "\"Siap laksanakan! Saya langsung meluncur ke lokasi sekarang!\"", Color("f5a623"), _ff_portrait(), ff_player, true))
+
+	_at(37.4, func() -> void: _go_level())
 
 func _go_level() -> void:
 	if done:

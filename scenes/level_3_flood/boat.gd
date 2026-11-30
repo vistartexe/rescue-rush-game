@@ -1,24 +1,25 @@
 extends CharacterBody2D
 ## Perahu karet pemain (Level 3).
-## A/D atau panah kiri/kanan = bergerak, W/S atau panah atas/bawah = pindah jalur,
+## A/D atau panah kiri/kanan = bergerak, W/S atau panah atas/bawah = pindah jalur (ada 3 jalur),
 ## E = menolong korban.
+## Jalur 0 = atas (rumah di sisi seberang), 1 = tengah (sungai, korban hanyut), 2 = bawah (rumah di sisi depan).
 
 signal passengers_changed(count: int, capacity: int)
 signal message(text: String)
 signal health_changed(current: int, maximum: int)
 signal destroyed
 
-# Posisi Y tiap jalur: 0 = jalur atas (jauh), 1 = jalur bawah (dekat).
+# Posisi Y tiap jalur: 0 = atas (jauh), 1 = tengah, 2 = bawah (dekat).
 # Angka ini HARUS sama dengan LANE_Y di obstacle.gd.
-const LANE_Y = [-20.0, 14.0]
+const LANE_Y = [2.0, 38.0, 74.0]
 
-@export var capacity: int = 1               # perahu hanya bisa angkut 1 korban
+@export var capacity: int = 2               # perahu hanya bisa angkut 1 korban
 @export var max_health: int = 3             # nyawa perahu
 @export var hit_half_width: float = 28.0    # setengah lebar area tabrakan perahu
 @export var invulnerable_time: float = 1.5  # kebal sebentar setelah tertabrak
 @export var lane_speed: float = 120.0       # kecepatan pindah jalur
 @export var rescue_range_x: float = 90.0
-@export var rescue_range_y: float = 60.0
+@export var rescue_range_y: float = 100.0      # cukup tinggi untuk korban di atap rumah
 @export var max_speed: float = 140.0
 @export var acceleration: float = 260.0
 @export var water_drag: float = 180.0
@@ -26,10 +27,12 @@ const LANE_Y = [-20.0, 14.0]
 @export var bob_speed: float = 3.0
 @export var min_x: float = -300.0
 @export var max_x: float = 2500.0
+@export var camera_zoom: float = 1.5            # perbesaran tampilan (semua aset ikut lebih besar)
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var camera: Camera2D = $Camera2D
 
-var lane: int = 0
+var lane: int = 0   # mulai di jalur 1 (atas)
 var health: int = 3
 var passengers: Array[String] = []
 var _invulnerable: float = 0.0
@@ -40,7 +43,9 @@ var _time: float = 0.0
 func _ready() -> void:
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	add_to_group("boat")
+	camera.zoom = Vector2(camera_zoom, camera_zoom)
 	health = max_health
+	_set_lane(lane)
 	global_position.y = LANE_Y[lane]
 	Audio.engine_start()
 
@@ -55,14 +60,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		KEY_E:
 			_try_rescue()
 		KEY_W, KEY_UP:
-			_set_lane(0)
+			_set_lane(lane - 1)
 		KEY_S, KEY_DOWN:
-			_set_lane(1)
+			_set_lane(lane + 1)
 
 
 func _set_lane(new_lane: int) -> void:
-	lane = new_lane
-	z_index = new_lane   # jalur bawah digambar di depan jalur atas
+	lane = clampi(new_lane, 0, LANE_Y.size() - 1)
+	z_index = 1 + lane * 2   # jalur bawah digambar di depan jalur atas
 
 
 func _physics_process(delta: float) -> void:
@@ -126,7 +131,7 @@ func _try_rescue() -> void:
 
 	if nearest == null:
 		if wrong_lane:
-			message.emit("Korban di atap hanya bisa dijangkau dari jalur atas (tekan W)!")
+			message.emit("Korban ini ada di jalur lain! Pindah jalur dengan W / S.")
 		else:
 			message.emit("Tidak ada korban dalam jangkauan.")
 		return

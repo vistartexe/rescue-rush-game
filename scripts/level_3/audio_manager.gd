@@ -41,7 +41,7 @@ func _ready() -> void:
 func _load(sound_name: String) -> AudioStream:
 	if _cache.has(sound_name):
 		return _cache[sound_name] as AudioStream
-	var path: String = DIR + sound_name + ".wav"
+	var path: String = sound_name if sound_name.begins_with("res://") else DIR + sound_name + ".wav"
 	if not ResourceLoader.exists(path):
 		push_warning("Audio: file tidak ditemukan: " + path)
 		return null

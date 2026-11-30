@@ -3,7 +3,7 @@ extends Node2D
 ## Alur: cutscene intro -> game -> laporan hasil (Restart / Lanjutkan) -> edukasi -> menu.
 
 @export var time_limit: float = 240.0    # batas waktu misi (detik). Habis = misi berakhir
-@export var star_time: float = 90.0      # semua selamat sebelum detik ini = bintang "Cepat"
+@export var star_time: float = 120.0      # semua selamat sebelum detik ini = bintang "Cepat"
 @export var star_on_texture: Texture2D   # gambar bintang menyala (star_rating_00)
 @export var star_off_texture: Texture2D  # gambar bintang mati (star_rating_01)
 @export_file("*.tscn") var edukasi_scene: String = "res://scenes/level_3_flood/edukasi_level_3.tscn"
@@ -59,7 +59,7 @@ func _ready() -> void:
 	boat.destroyed.connect(_on_boat_destroyed)
 	_refresh_status()
 	_update_timer_label()
-	_show_message("A/D gerak, W/S pindah jalur, E tolong korban. Waktu terbatas!", 7.0)
+	_show_message("A/D gerak, W/S pindah antar 3 jalur, E tolong korban. Waktu terbatas!", 7.0)
 
 # Mengatur posisi, ukuran, font, dan warna isi panel hasil.
 # Mengatur posisi, ukuran, font, dan warna isi panel hasil.
@@ -189,8 +189,10 @@ func _process(delta: float) -> void:
 		return
 
 	# Perahu tiba di posko membawa korban -> turunkan dan hitung selamat.
+	# Perahu tiba di posko membawa korban -> turunkan dan hitung selamat.
 	if boat.passengers.size() > 0 and posko.is_boat_in_range(boat):
 		var delivered: int = boat.unload_passengers()
+		posko.add_evacuees(delivered)
 		saved_victims += delivered
 		_refresh_status()
 		_show_message("%d korban diantar ke posko!" % delivered, 3.0)
@@ -214,7 +216,7 @@ func _end_mission(destroyed: bool) -> void:
 	finished = true
 
 	# Bekukan perahu, korban, dan rintangan (kalau node-nya ada).
-	for node_name in ["Boat", "Korban", "Rintangan"]:
+	for node_name in ["Boat", "Korban", "Rintangan", "Posko", "Rumah"]:
 		var node := get_node_or_null(node_name)
 		if node != null:
 			node.process_mode = Node.PROCESS_MODE_DISABLED

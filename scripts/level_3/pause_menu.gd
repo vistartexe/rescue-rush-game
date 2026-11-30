@@ -58,7 +58,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	# Tidak bisa dijeda saat laporan hasil atau saat misi sudah berakhir.
 	if Engine.has_meta("level3_result"):
 		return
-	var level := get_parent()
+	var level := get_tree().current_scene   # PauseMenu ada di dalam HUD, jadi get_parent() bukan level
 	if level != null and level.get("finished") == true:
 		return
 

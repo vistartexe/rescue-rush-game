@@ -46,7 +46,11 @@ var _rain_sprites: Array = []
 
 # Objek yang diubah selama cutscene berjalan.
 var _dam: Sprite2D
-var _water: ColorRect
+var _water: Node2D
+var _water_tiles: Array = []   # semua tile air yang ganti frame tiap saat
+var _flood_frames: Array[Texture2D] = []
+var _flood_t: float = 0.0
+var _gush: AnimatedSprite2D
 var _boat5: AnimatedSprite2D
 var _boat6: AnimatedSprite2D
 var _eq_items: Array = []
@@ -65,6 +69,17 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	# Permukaan air banjir bergelombang (ganti 4 frame).
+	if not _water_tiles.is_empty() and not _flood_frames.is_empty():
+		_flood_t += delta
+		var frame: Texture2D = _flood_frames[int(_flood_t * 4.0) % _flood_frames.size()]
+		for tile in _water_tiles:
+			if is_instance_valid(tile):
+				tile.texture = frame
+				var r: Rect2 = tile.region_rect          # gelombang bergeser pelan ke kanan
+				r.position.x = fposmod(_flood_t * 10.0, 64.0)
+				tile.region_rect = r
+
 	# Hujan bergulir ke bawah (kalau scene aktif punya hujan).
 	for i in range(_rain_sprites.size()):
 		var rain: Sprite2D = _rain_sprites[i]
@@ -230,6 +245,7 @@ func _clear_world() -> void:
 	for child in _world.get_children():
 		child.queue_free()
 	_rain_sprites.clear()
+	_water_tiles.clear()
 	_world.position = Vector2.ZERO
 
 
@@ -314,6 +330,92 @@ func _add_house_on_water(rel: String, x: float, water_y: float, sc: float) -> Sp
 	_world.add_child(s)
 	return s
 
+const AP := "res://assets/RESCUE_RUSH_assets/pix_v2/"
+
+func _ptex(file: String) -> Texture2D:
+	return load(AP + file) as Texture2D
+
+
+# Gambar pixel. Posisi (x, bottom_y) = tengah-bawah gambar.
+func _add_px(file: String, x: float, bottom_y: float, sc: float = 1.0, parent: Node = null) -> Sprite2D:
+	var tex := _ptex(file)
+	var s := Sprite2D.new()
+	s.texture = tex
+	s.scale = Vector2(sc, sc)
+	var h: float = 0.0
+	if tex != null:
+		h = tex.get_height()
+	s.position = Vector2(x, bottom_y - h * sc * 0.5)
+	var p: Node = parent if parent != null else _world
+	p.add_child(s)
+	return s
+
+
+func _add_storm_background(sky_y: float = 0.0) -> void:
+	_rect(Color("17261c"), 0, 470, 960, 70)
+	var sky := Sprite2D.new()
+	sky.texture = _ptex("sky_cut.png")
+	sky.centered = false
+	sky.scale = Vector2(4.0, 4.0)
+	sky.position = Vector2(0.0, sky_y)
+	_world.add_child(sky)
+
+
+func _add_ground(y: float = 322.0) -> void:
+	var g := Sprite2D.new()
+	g.texture = _ptex("ground_wet.png")
+	g.centered = false
+	g.scale = Vector2(4.0, 4.0)
+	g.position = Vector2(0.0, y)
+	_world.add_child(g)
+
+
+# Air banjir pixel. Permukaan air berada di y node pembawa.
+func _make_water(x: float, surface_y: float, w: float) -> Node2D:
+	var holder := Node2D.new()
+	holder.position = Vector2(x, surface_y)
+	if _flood_frames.is_empty():
+		for i in range(4):
+			_flood_frames.append(_ptex("flood_water_%d.png" % i))
+	# Badan air: cokelat keruh polos, supaya tidak terlihat seperti tembok bata.
+	var body := ColorRect.new()
+	body.color = Color8(102, 94, 68)
+	body.position = Vector2(0.0, 10.0)
+	body.size = Vector2(w, 420.0)
+	body.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	holder.add_child(body)
+	# Permukaan: hanya 6 baris teratas tile air (busa + gelombang), dibuat bergelombang di _process.
+	var tile := Sprite2D.new()
+	tile.texture = _flood_frames[0]
+	_water_tiles.append(tile)
+	tile.centered = false
+	tile.scale = Vector2(2.0, 2.0)
+	tile.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	tile.region_enabled = true
+	tile.region_rect = Rect2(0.0, 0.0, w / 2.0, 6.0)
+	holder.add_child(tile)
+	_world.add_child(holder)
+	return holder
+
+
+# Orang saja di atap, kaki di (x, feet_y).
+func _add_roof_person(kind: String, x: float, feet_y: float, sc: float) -> AnimatedSprite2D:
+	var frames := SpriteFrames.new()
+	frames.set_animation_loop("default", true)
+	frames.set_animation_speed("default", 6.0)
+	var h: float = 29.0
+	for i in range(4):
+		var tex := _ptex("vic_roof_%s_%02d.png" % [kind, i])
+		if tex != null:
+			frames.add_frame("default", tex)
+			h = tex.get_height()
+	var a := AnimatedSprite2D.new()
+	a.sprite_frames = frames
+	a.scale = Vector2(sc, sc)
+	a.position = Vector2(x, feet_y - h * sc * 0.5)
+	_world.add_child(a)
+	a.play("default")
+	return a
 
 func _add_rain(alpha: float = 0.55) -> void:
 	var files: Array = [P_VFX + "rain_heavy_loop_00.png", P_VFX + "rain_heavy_loop_02.png"]
@@ -328,6 +430,7 @@ func _add_rain(alpha: float = 0.55) -> void:
 		s.region_rect = Rect2(32.0 * i, 21.0 * i, SCREEN.x + 64.0, SCREEN.y + 64.0)
 		s.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 		s.modulate = Color(1.0, 1.0, 1.0, alpha)
+		s.z_index = 2   # hujan selalu di depan air dan bendungan
 		_world.add_child(s)
 		_rain_sprites.append(s)
 
@@ -400,11 +503,9 @@ func _build_s1() -> Array:
 
 func _build_s2() -> Array:
 	_scene_title = "Scene 2 - Hujan Deras"
-	_rect(Color("3a4560"), 0, 0, 960, 540)
-	_rect(Color("2f4a35"), 0, 300, 960, 80)
-	for cx in [120.0, 420.0, 720.0, 960.0]:
-		_add_sprite(P_VFX + "dark_storm_clouds_00.png", cx, 110.0, 3.0)
-	_dam = _add_sprite(P_DAM + "dam_conditions_00.png", 480, 330, 3.0)
+	_add_storm_background()
+	_add_ground()
+	_dam = _add_px("dam_intact.png", 316.0, 346.0, 4.0)   # mentok kiri: tepi kiri bendungan di luar layar
 	_add_rain(0.6)
 	return [
 		{"text": "Langit berubah mendung. Hujan deras turun terus-menerus, dan permukaan air di bendungan semakin naik."},
@@ -413,25 +514,37 @@ func _build_s2() -> Array:
 
 
 func _s2_crack() -> void:
-	_dam.texture = _tex(P_DAM + "dam_conditions_01.png")
+	_dam.texture = _ptex("dam_cracked.png")
 	_flash_screen()
 
 
 func _build_s3() -> Array:
 	_scene_title = "Scene 3 - Bendungan Jebol"
-	_rect(Color("3a4560"), 0, 0, 960, 540)
-	_rect(Color("2f4a35"), 0, 300, 960, 80)
-	_dam = _add_sprite(P_DAM + "dam_conditions_01.png", 190, 330, 2.0)
-	_add_sprite(P_ENV + "houses_wood_00.png", 500, 330, 3.0)
-	_add_sprite(P_ENV + "houses_concrete_00.png", 680, 330, 3.0)
-	_add_sprite(P_ENV + "houses_wood_02.png", 860, 330, 3.0)
-	# Warga panik (frame 12-15).
-	_add_anim(P_VILL + "adult_female", 12, 4, 6.0, 440, 345, 3.0)
-	_add_anim(P_VILL + "young_boy", 12, 4, 6.0, 560, 345, 3.0)
-	_add_anim(P_VILL + "elderly_man", 12, 4, 6.0, 700, 345, 3.0)
-	_add_anim(P_VILL + "village_worker", 12, 4, 6.0, 800, 345, 3.0)
-	# Air banjir, awalnya di bawah layar lalu naik.
-	_water = _rect(Color("4aa8e8"), 0, 380, 960, 0)
+	_add_storm_background()
+	_add_ground()
+	_dam = _add_px("dam_cracked.png", 240.0, 346.0, 3.0)
+	var frames := SpriteFrames.new()
+	frames.set_animation_loop("default", true)
+	frames.set_animation_speed("default", 8.0)
+	for i in range(4):
+		frames.add_frame("default", _ptex("gush_%d.png" % i))
+	_gush = AnimatedSprite2D.new()
+	_gush.sprite_frames = frames
+	_gush.centered = false
+	_gush.scale = Vector2(3.0, 3.0)
+	_gush.position = Vector2(240.0 - 81.0 * 3.0, 346.0 - 87.0 * 3.0)
+	_gush.visible = false
+	_world.add_child(_gush)
+	_add_px("house_A.png", 545.0, 346.0, 3.0)
+	_add_px("house_B.png", 705.0, 346.0, 3.0)
+	_add_px("house_C.png", 865.0, 346.0, 3.0)
+	_add_anim(P_VILL + "adult_female", 12, 4, 6.0, 480, 366, 2.2)
+	_add_anim(P_VILL + "young_boy", 12, 4, 6.0, 610, 366, 2.2)
+	_add_anim(P_VILL + "elderly_man", 12, 4, 6.0, 760, 366, 2.2)
+	_add_anim(P_VILL + "village_worker", 12, 4, 6.0, 900, 366, 2.2)
+	_water = _make_water(0.0, 560.0, 960.0)   # mulai di bawah layar, lalu naik memenuhi seluruh lebar layar
+	_dam.z_index = 1     # bendungan dan semburan tetap di depan air
+	_gush.z_index = 1
 	_add_rain(0.5)
 	return [
 		{"text": "Bendungan jebol! Dinding beton runtuh dan air bah mengalir deras menuju Desa A.", "do": _s3_break},
@@ -440,22 +553,24 @@ func _build_s3() -> Array:
 
 
 func _s3_break() -> void:
-	_dam.texture = _tex(P_DAM + "dam_conditions_02.png")
+	_dam.texture = _ptex("dam_burst.png")
+	_gush.visible = true
+	_gush.play("default")
 	_flash_screen()
 	_shake(6.0, 1.2)
 
 
+# Air naik pelan-pelan dari bawah, memenuhi seluruh lebar layar (sampai kiri).
 func _s3_flood() -> void:
 	var tw := _water.create_tween()
-	tw.set_parallel(true)
-	tw.tween_property(_water, "position:y", 255.0, 5.0)
-	tw.tween_property(_water, "size:y", 125.0, 5.0)
-	tw.chain().tween_callback(_s3_roof_victims)
+	tw.tween_property(_water, "position:y", 282.0, 7.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tw.tween_callback(_s3_roof_victims)
 
 
+# Dua warga naik ke atap (rumahnya tetap ada).
 func _s3_roof_victims() -> void:
-	_add_anim(P_VIC + "rooftop_standing", 0, 4, 6.0, 620, 300, 3.0)
-	_add_anim(P_VIC + "rooftop_sitting", 0, 4, 6.0, 800, 300, 3.0)
+	_add_roof_person("standing", 705.0, 252.0, 1.8)
+	_add_roof_person("sitting", 865.0, 252.0, 1.8)
 
 
 func _build_s4() -> Array:
@@ -529,13 +644,18 @@ func _s5_depart() -> void:
 func _build_s6() -> Array:
 	_scene_title = "Scene 6 - Tim SAR di Atas Perahu"
 	var water_y: float = 250.0
-	_rect(Color("3a4560"), 0, 0, 960, 380)
-	_rect(Color("4aa8e8"), 0, water_y, 960, 130)
-	_rect(Color("9bdcff"), 0, water_y - 2.0, 960, 4)   # garis permukaan air
-	_add_house_on_water(P_FLOOD + "rooftop_only_house_00.png", 120, water_y, 2.0)
-	_add_house_on_water(P_FLOOD + "submerged_house_00.png", 340, water_y, 2.0)
-	_add_house_on_water(P_FLOOD + "rooftop_only_house_02.png", 580, water_y, 2.0)
-	_add_house_on_water(P_FLOOD + "submerged_house_02.png", 820, water_y, 2.0)
+	_add_storm_background(-90.0)
+	_make_water(0.0, water_y, 960.0)
+	var roof_x: Array = [120.0, 340.0, 580.0, 820.0]
+	var roof_v: Array = ["A", "B", "C", "A"]
+	for i in range(roof_x.size()):
+		var roof := Sprite2D.new()
+		roof.texture = _ptex("house_roof_%s.png" % roof_v[i])
+		roof.centered = false
+		roof.scale = Vector2(3.0, 3.0)
+		roof.flip_h = (i == 3)
+		roof.position = Vector2(roof_x[i] - 22.0 * 3.0, water_y - 21.0 * 3.0 + 2.0)
+		_world.add_child(roof)
 	# Puing yang hanyut.
 	var debris_files: Array = ["obstacles_01.png", "obstacles_02.png", "obstacles_07.png"]
 	var debris_x: Array = [240.0, 620.0, 880.0]
@@ -600,7 +720,7 @@ func _edu_icon(page: int) -> void:
 		0:
 			_add_anim(P_UI + "flood_danger_indicator", 0, 3, 3.0, 480, 350, 8.0, _icon_holder)
 		1:
-			_add_sprite(P_DAM + "dam_conditions_01.png", 480, 350, 2.0, _icon_holder)
+			_add_px("dam_cracked.png", 480.0, 350.0, 3.0, _icon_holder)
 		2:
 			_add_anim(P_OBJ + "evacuation_area_marker", 0, 2, 2.0, 480, 350, 6.0, _icon_holder)
 		3:

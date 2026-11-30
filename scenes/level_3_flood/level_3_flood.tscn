@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://irk2muvqm3td" path="res://assets/RESCUE_RUSH_assets/11_ui_hud/sprites/star_rating_00.png" id="2_t7g7i"]
 [ext_resource type="Texture2D" uid="uid://day6kqipih4rl" path="res://assets/RESCUE_RUSH_assets/11_ui_hud/sprites/star_rating_01.png" id="3_7b70c"]
 [ext_resource type="PackedScene" uid="uid://bhk6cn35cmv8a" path="res://scenes/level_3_flood/FloodVictim.tscn" id="3_puqnh"]
+[ext_resource type="Script" uid="uid://nr0westh28k7" path="res://scripts/level_3/latar.gd" id="4_7b70c"]
 [ext_resource type="PackedScene" uid="uid://b76jxlj1lo3oi" path="res://scenes/level_3_flood/Posko.tscn" id="4_puqnh"]
 [ext_resource type="PackedScene" uid="uid://jneilq2afybs" path="res://scenes/level_3_flood/Obstacle.tscn" id="5_4v2b5"]
 [ext_resource type="Texture2D" uid="uid://bjtf2numfeaxx" path="res://assets/RESCUE_RUSH_assets/09_obstacles/sprites/obstacles_01.png" id="6_36nck"]
@@ -23,20 +24,9 @@
 [ext_resource type="Texture2D" uid="uid://d4ng6cy2mp0sb" path="res://assets/RESCUE_RUSH_assets/07_vfx/sprites/lightning_strike_01.png" id="24_k8yan"]
 [ext_resource type="Texture2D" uid="uid://64rpejry7vvh" path="res://assets/RESCUE_RUSH_assets/07_vfx/sprites/lightning_strike_02.png" id="25_3xg2x"]
 [ext_resource type="Texture2D" uid="uid://cnh8xcjvpbemv" path="res://assets/RESCUE_RUSH_assets/07_vfx/sprites/lightning_strike_03.png" id="26_sgm17"]
-
-[sub_resource type="GDScript" id="GDScript_am0a3"]
-script/source = "extends Node2D
-
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-"
+[ext_resource type="Script" uid="uid://clof2hxubvgee" path="res://assets/RESCUE_RUSH_assets/traplvl3/godot/mud_trap.gd" id="27_xnk72"]
+[ext_resource type="Texture2D" uid="uid://mmxek6np7iw3" path="res://assets/RESCUE_RUSH_assets/pix_v2/house_roof_B.png" id="40_roofb"]
+[ext_resource type="Texture2D" uid="uid://ll4ap776lx54" path="res://assets/RESCUE_RUSH_assets/pix_v2/house_roof_C.png" id="41_roofc"]
 
 [node name="Level3Flood_tscn" type="Node2D" unique_id=2096654452]
 script = ExtResource("1_0kaxi")
@@ -44,34 +34,104 @@ star_on_texture = ExtResource("2_t7g7i")
 star_off_texture = ExtResource("3_7b70c")
 
 [node name="Latar" type="Node2D" parent="." unique_id=1633839458]
-script = SubResource("GDScript_am0a3")
+script = ExtResource("4_7b70c")
 
 [node name="Air" type="ColorRect" parent="." unique_id=1394708973]
 offset_left = -1400.0
+offset_top = 1.0
 offset_right = 3000.0
-offset_bottom = 300.0
-color = Color(0.007843138, 0.53333336, 0.81960785, 1)
+offset_bottom = 301.0
+color = Color(0.48147434, 0.35967442, 0.185954, 1)
+
+[node name="Rumah" type="Node2D" parent="." unique_id=1975470860]
+
+[node name="RumahAtap1" type="Sprite2D" parent="Rumah" unique_id=1893607375]
+texture_filter = 1
+position = Vector2(656, -39)
+scale = Vector2(2, 2)
+texture = ExtResource("40_roofb")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 44, 20)
+
+[node name="RumahAtap3" type="Sprite2D" parent="Rumah" unique_id=860465779]
+texture_filter = 1
+position = Vector2(1207, -39)
+scale = Vector2(2, 2)
+texture = ExtResource("40_roofb")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 44, 20)
+
+[node name="RumahAtap4" type="Sprite2D" parent="Rumah" unique_id=371063192]
+texture_filter = 1
+position = Vector2(1756, -39)
+scale = Vector2(2, 2)
+texture = ExtResource("40_roofb")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 44, 20)
+
+[node name="RumahAtap2" type="Sprite2D" parent="Rumah" unique_id=1641421958]
+z_index = 6
+texture_filter = 1
+position = Vector2(856, 106)
+scale = Vector2(2, 2)
+texture = ExtResource("41_roofc")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 44, 20)
+
+[node name="RumahAtap5" type="Sprite2D" parent="Rumah" unique_id=1394675132]
+z_index = 6
+texture_filter = 1
+position = Vector2(1406, 105)
+scale = Vector2(2, 2)
+texture = ExtResource("41_roofc")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 44, 20)
+
+[node name="RumahAtap6" type="Sprite2D" parent="Rumah" unique_id=586973732]
+z_index = 6
+texture_filter = 1
+position = Vector2(1956, 106)
+scale = Vector2(2, 2)
+texture = ExtResource("41_roofc")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 44, 20)
 
 [node name="Posko" parent="." unique_id=743025698 instance=ExtResource("4_puqnh")]
-position = Vector2(-200, -14)
+position = Vector2(-40, 8)
 
 [node name="Boat" parent="." unique_id=1448683041 instance=ExtResource("1_41mpo")]
-position = Vector2(0, -20)
+position = Vector2(20, -20)
+min_x = 4.0
 
-[node name="korban" type="Node2D" parent="." unique_id=1120846423]
+[node name="Korban" type="Node2D" parent="." unique_id=1120846423]
 
-[node name="FloodVictim" parent="korban" unique_id=725620586 instance=ExtResource("3_puqnh")]
-position = Vector2(250, -12)
+[node name="tengah1" parent="Korban" unique_id=725620586 instance=ExtResource("3_puqnh")]
+position = Vector2(245, 64)
 victim_name = "Pak Budi"
+required_lane = 2
 
-[node name="FloodVictim2" parent="korban" unique_id=949422213 instance=ExtResource("3_puqnh")]
-position = Vector2(520, -12)
+[node name="tengah2" parent="Korban" unique_id=949422213 instance=ExtResource("3_puqnh")]
+position = Vector2(520, 58)
 victim_name = "Bu Sari"
 animation_name = "waving"
+required_lane = 2
 cry_kind = "woman"
 
-[node name="FloodVictim3" parent="korban" unique_id=398775924 instance=ExtResource("3_puqnh")]
-position = Vector2(800, -18)
+[node name="tengah3" parent="Korban" unique_id=1612995309 instance=ExtResource("3_puqnh")]
+position = Vector2(1600, 58)
+victim_name = "Siti"
+animation_name = "waving"
+required_lane = 2
+cry_kind = "woman"
+
+[node name="atas1" parent="Korban" unique_id=398775924 instance=ExtResource("3_puqnh")]
+position = Vector2(700, -43)
 victim_name = "Rina"
 animation_name = "roof_standing"
 drift_speed = 0.0
@@ -79,17 +139,53 @@ bob_height = 0.0
 required_lane = 1
 cry_kind = "woman"
 
-[node name="FloodVictim4" parent="korban" unique_id=789225104 instance=ExtResource("3_puqnh")]
-position = Vector2(1100, -12)
-victim_name = "Kakek Joko"
+[node name="atas2" parent="Korban" unique_id=79099455 instance=ExtResource("3_puqnh")]
+position = Vector2(1250, -43)
+victim_name = "Dewi"
+animation_name = "roof_standing"
+drift_speed = 0.0
+bob_height = 0.0
+required_lane = 1
+cry_kind = "woman"
 
-[node name="FloodVictim5" parent="korban" unique_id=520644067 instance=ExtResource("3_puqnh")]
-position = Vector2(1400, -18)
+[node name="atas3" parent="Korban" unique_id=260162277 instance=ExtResource("3_puqnh")]
+position = Vector2(1800, -43)
+victim_name = "Pak Hasan"
+animation_name = "roof_standing"
+drift_speed = 0.0
+bob_height = 0.0
+required_lane = 1
+
+[node name="tengah4" parent="Korban" unique_id=789225104 instance=ExtResource("3_puqnh")]
+position = Vector2(1099, 64)
+victim_name = "Kakek Joko"
+required_lane = 2
+
+[node name="bawah1" parent="Korban" unique_id=520644067 instance=ExtResource("3_puqnh")]
+position = Vector2(900, 102)
 victim_name = "Adi"
 animation_name = "roof_sitting"
 drift_speed = 0.0
 bob_height = 0.0
+required_lane = 3
 cry_kind = "kid"
+
+[node name="bawah2" parent="Korban" unique_id=767546871 instance=ExtResource("3_puqnh")]
+position = Vector2(1450, 102)
+victim_name = "Pak Joni"
+animation_name = "roof_sitting"
+drift_speed = 0.0
+bob_height = 0.0
+required_lane = 3
+
+[node name="bawah3" parent="Korban" unique_id=980722305 instance=ExtResource("3_puqnh")]
+position = Vector2(2000, 102)
+victim_name = "Nina"
+animation_name = "roof_sitting"
+drift_speed = 0.0
+bob_height = 0.0
+required_lane = 3
+cry_kind = "woman"
 
 [node name="Rintangan" type="Node2D" parent="." unique_id=1883928471]
 
@@ -101,23 +197,24 @@ hit_half_width = 26.0
 [node name="Obstacle2" parent="Rintangan" unique_id=1103069609 instance=ExtResource("5_4v2b5")]
 position = Vector2(750, 0)
 texture = ExtResource("7_khyii")
-lane = 1
+lane = 2
 hit_half_width = 28.0
 
 [node name="Obstacle3" parent="Rintangan" unique_id=404287252 instance=ExtResource("5_4v2b5")]
 position = Vector2(1050, 0)
 texture = ExtResource("8_kdoko")
+lane = 0
 hit_half_width = 17.0
 
 [node name="Obstacle4" parent="Rintangan" unique_id=1458371687 instance=ExtResource("5_4v2b5")]
 position = Vector2(1350, 0)
 texture = ExtResource("9_qvevp")
-lane = 1
 hit_half_width = 18.0
 
 [node name="Obstacle5" parent="Rintangan" unique_id=271677309 instance=ExtResource("5_4v2b5")]
 position = Vector2(1650, 0)
 texture = ExtResource("10_l2mkp")
+lane = 2
 hit_half_width = 22.0
 
 [node name="Obstacle6" parent="Rintangan" unique_id=292646295 instance=ExtResource("5_4v2b5")]
@@ -200,3 +297,19 @@ script = ExtResource("22_t7g7i")
 
 [node name="PauseMenu" type="CanvasLayer" parent="HUD" unique_id=1939167709]
 script = ExtResource("23_7b70c")
+
+[node name="Jebakan" type="Node2D" parent="." unique_id=1738584093]
+
+[node name="JebakanA" type="Node2D" parent="Jebakan" unique_id=2031809975]
+position = Vector2(900, 0)
+script = ExtResource("27_xnk72")
+lane = 0
+
+[node name="JebakanB" type="Node2D" parent="Jebakan" unique_id=2109624405]
+position = Vector2(1500, 0)
+script = ExtResource("27_xnk72")
+
+[node name="JebakanC" type="Node2D" parent="Jebakan" unique_id=1031047147]
+position = Vector2(1800, 0)
+script = ExtResource("27_xnk72")
+lane = 2

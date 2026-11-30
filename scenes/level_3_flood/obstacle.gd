@@ -4,10 +4,10 @@ extends Node2D
 ## perahu rusak. Setelah lewat batas kanan, rintangan muncul lagi dari kiri.
 
 # Posisi Y tiap jalur. HARUS sama dengan LANE_Y di boat.gd.
-const LANE_Y = [-20.0, 14.0]
+const LANE_Y = [2.0, 38.0, 74.0]
 
 @export var texture: Texture2D                       # gambar rintangan
-@export_enum("Atas", "Bawah") var lane: int = 0      # jalur tempat rintangan berada
+@export_enum("Atas", "Tengah", "Bawah") var lane: int = 1   # jalur tempat rintangan berada
 @export var drift_speed: float = 25.0                # kecepatan hanyut ke kanan
 @export var hit_half_width: float = 20.0             # setengah lebar area tabrakan
 @export var damage: int = 1
@@ -24,7 +24,7 @@ var _already_hit: bool = false   # supaya satu rintangan tidak melukai berkali-k
 
 func _ready() -> void:
 	position.y = LANE_Y[lane]
-	z_index = lane
+	z_index = 1 + lane * 2   # sama dengan rumus z perahu di boat.gd
 	_time = randf() * TAU
 	if texture != null:
 		sprite.texture = texture

@@ -46,6 +46,8 @@ position = Vector2(1, 10.375)
 shape = SubResource("RectangleShape2D_508kr")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1496362129]
+limit_top = -152
+limit_bottom = 208
 position_smoothing_enabled = true
 
 [node name="rescuearea" type="Area2D" parent="." unique_id=143163583]

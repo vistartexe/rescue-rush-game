@@ -1,0 +1,15 @@
+ASET PIXEL BARU - RESCUE RUSH (Level 3)
+Semua gambar ukuran asli (pixel art). Di Godot pakai texture filter = Nearest (default project kamu sudah nearest).
+Skala tampil yang disarankan: kali 4 (dam/rumah/posko) agar sama dengan gambar versi halus.
+
+dam_intact / dam_cracked / dam_burst  : bendungan utuh / retak / jebol (162x87)
+gush_0..3                             : semburan air dari lubang bendungan (animasi, tumpuk di atas dam_burst, ukuran sama)
+house_A/B/C                           : rumah utuh (44x39)
+house_roof_A/B/C                      : rumah terendam, hanya atap (44x25), garis air di baris ke-20
+posko                                 : posko evakuasi + dermaga (112x54), garis air di baris ke-37
+vic_roof_standing_00..03 / sitting    : ORANG SAJA di atap (tanpa atap) -> letakkan di atas house_roof_*
+vic_floating / vic_waving             : korban hanyut tanpa air piksel biru lama
+flood_water_0..3                      : tile air banjir cokelat keruh (64x32), 4 frame untuk animasi
+sky_cut / sky_tile / cloud_tile       : langit badai, tile langit, awan
+ground_wet                            : tanah basah
+rain_a / rain_b                       : hujan (tile 64x64)

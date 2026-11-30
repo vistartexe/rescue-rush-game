@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/level_2/l2_obstacle.gd" id="1_l2_obsta"]
+[ext_resource type="Texture2D" path="res://assets/level2/slab_tall.png" id="2_slab_tal"]
+[ext_resource type="Script" path="res://scripts/shared/interact_proxy.gd" id="4_interact"]
+
+[sub_resource type="RectangleShape2D" id="Rect_3_28x48"]
+size = Vector2(28, 48)
+
+[sub_resource type="RectangleShape2D" id="Rect_5_68x56"]
+size = Vector2(68, 56)
+
+[node name="Rintangan" type="Node2D"]
+script = ExtResource("1_l2_obsta")
+needs_item = "linggis"
+tool_name = "Linggis"
+hits_needed = 4
+prompt_text = "Hancurkan beton (Linggis)"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_slab_tal")
+centered = false
+offset = Vector2(-16, -48)
+
+[node name="Body" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body"]
+position = Vector2(0, -24)
+shape = SubResource("Rect_3_28x48")
+
+[node name="Interact" type="Area2D" parent="."]
+script = ExtResource("4_interact")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interact"]
+position = Vector2(0, -28)
+shape = SubResource("Rect_5_68x56")

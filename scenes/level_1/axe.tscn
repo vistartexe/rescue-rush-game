@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bmahkkaeai12w"]
+
+[ext_resource type="Script" uid="uid://bbmlo75dp07iq" path="res://scripts/shared/pickup.gd" id="1_oine7"]
+[ext_resource type="Texture2D" uid="uid://bwadwwktqs4mo" path="res://assets/Axe.png" id="2_725vr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oprun"]
+atlas = ExtResource("2_725vr")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rvtye"]
+size = Vector2(19, 25.5)
+
+[node name="Axe" type="Area2D" unique_id=633963406]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_oine7")
+item = "kapak"
+label = "Kapak"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2084093924]
+position = Vector2(-4.0000005, 1.9073486e-06)
+scale = Vector2(0.3125, 0.359375)
+texture = SubResource("AtlasTexture_oprun")
+centered = false
+offset = Vector2(-16, -31)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1435728087]
+shape = SubResource("RectangleShape2D_rvtye")

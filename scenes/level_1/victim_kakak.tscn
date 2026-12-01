@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://6u47ofrdyi2e"]
+
+[ext_resource type="Script" uid="uid://cfqud8e0ca7fq" path="res://scripts/shared/victim.gd" id="1_62ve0"]
+[ext_resource type="Texture2D" uid="uid://bxiig0cul2it8" path="res://assets/rescue_rush_npc_sheet.png" id="2_nd43m"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_npyvv"]
+atlas = ExtResource("2_nd43m")
+region = Rect2(160, 40, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p8myf"]
+atlas = ExtResource("2_nd43m")
+region = Rect2(200, 40, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nd43m"]
+atlas = ExtResource("2_nd43m")
+region = Rect2(240, 40, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a3j8s"]
+atlas = ExtResource("2_nd43m")
+region = Rect2(280, 40, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ahte"]
+atlas = ExtResource("2_nd43m")
+region = Rect2(320, 40, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_llpl2"]
+atlas = ExtResource("2_nd43m")
+region = Rect2(360, 40, 40, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5bdln"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_npyvv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p8myf")
+}],
+"loop": 1,
+"name": &"faint",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nd43m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a3j8s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ahte")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_llpl2")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nmd57"]
+size = Vector2(37, 30)
+
+[node name="Kakak" type="Area2D" unique_id=1540817544]
+script = ExtResource("1_62ve0")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=194347215]
+sprite_frames = SubResource("SpriteFrames_5bdln")
+animation = &"faint"
+autoplay = "faint"
+frame_progress = 0.30538288
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1309768275]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_nmd57")

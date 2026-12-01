@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://b04vwyu2bps6b"]
+
+[ext_resource type="Script" uid="uid://dy02tip8u5iqc" path="res://scripts/level_1/debris.gd" id="1_f5p3d"]
+[ext_resource type="Texture2D" uid="uid://d1kkxgy0r2c4w" path="res://assets/level2/beam_fallen.png" id="2_1ysct"]
+[ext_resource type="Script" uid="uid://cdnekx48bo14s" path="res://scripts/shared/interact_proxy.gd" id="3_x7l0b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rjnbg"]
+size = Vector2(14, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_45b16"]
+size = Vector2(16, 18)
+
+[node name="Debris" type="Node2D" unique_id=93739813]
+script = ExtResource("1_f5p3d")
+
+[node name="Body" type="StaticBody2D" parent="." unique_id=1890226269]
+position = Vector2(22, 31)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body" unique_id=1078430562]
+position = Vector2(-22, -32)
+shape = SubResource("RectangleShape2D_rjnbg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=230695005]
+position = Vector2(-11.000002, -18)
+rotation = 0.6034385
+scale = Vector2(0.48958334, 0.5714286)
+texture = ExtResource("2_1ysct")
+centered = false
+region_rect = Rect2(0, 64, 32, 32)
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1708983666]
+position = Vector2(-17, -5.999999)
+rotation = 0.046295803
+scale = Vector2(0.48958334, 0.5714286)
+texture = ExtResource("2_1ysct")
+centered = false
+region_rect = Rect2(0, 64, 32, 32)
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=1268127772]
+position = Vector2(-9, -9.999999)
+rotation = 0.5138732
+scale = Vector2(0.48958334, 0.5714286)
+texture = ExtResource("2_1ysct")
+centered = false
+region_rect = Rect2(0, 64, 32, 32)
+
+[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=1261731508]
+position = Vector2(-18, 1.9999998)
+rotation = 0.045690954
+scale = Vector2(0.48958334, 0.5714286)
+texture = ExtResource("2_1ysct")
+centered = false
+region_rect = Rect2(0, 64, 32, 32)
+
+[node name="InteractArea" type="Area2D" parent="." unique_id=1711301351]
+position = Vector2(0, -4)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("3_x7l0b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea" unique_id=1821754038]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_45b16")

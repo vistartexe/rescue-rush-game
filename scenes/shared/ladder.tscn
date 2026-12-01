@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/shared/ladder.gd" id="1_kbrf4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fsyjv"]
+size = Vector2(20, 120)
+
+[node name="Ladder" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_kbrf4")
+height = 120.0
+top_offset = 112.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -60)
+shape = SubResource("RectangleShape2D_fsyjv")

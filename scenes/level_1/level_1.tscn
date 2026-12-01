@@ -1,0 +1,583 @@
+[gd_scene format=3 uid="uid://clg0pgjsil00q"]
+
+[ext_resource type="Script" uid="uid://dhfmq15ctwycf" path="res://scripts/level_1/level_1.gd" id="1_kbakr"]
+[ext_resource type="PackedScene" uid="uid://do1hmcadfmqwh" path="res://scenes/shared/block.tscn" id="2_whttb"]
+[ext_resource type="Texture2D" uid="uid://cx15xrk8psfmr" path="res://assets/background/random#U0421olor/texture_atlas.png" id="3_2cbcq"]
+[ext_resource type="Texture2D" uid="uid://vyw63d56kagt" path="res://assets/night_sky/png/night sky.png" id="3_so66j"]
+<<<<<<< HEAD:scenes/level_1.tscn
+[ext_resource type="PackedScene" uid="uid://d4h8vkrwvy15x" path="res://scenes/pohon_1.tscn" id="4_isj1j"]
+[ext_resource type="PackedScene" uid="uid://dxv8wg0fbj1pu" path="res://scenes/rak_1.tscn" id="5_k8ld0"]
+[ext_resource type="PackedScene" uid="uid://d4fgi0b0qxrjf" path="res://scenes/firetruck.tscn" id="6_wbtxt"]
+[ext_resource type="PackedScene" uid="uid://g0rkmg4up4k7" path="res://scenes/jendela.tscn" id="8_mbb35"]
+[ext_resource type="PackedScene" uid="uid://cbr0b54ist471" path="res://scenes/door.tscn" id="8_qimmj"]
+[ext_resource type="PackedScene" uid="uid://b04vwyu2bps6b" path="res://scenes/debris.tscn" id="10_vw3w6"]
+[ext_resource type="PackedScene" path="res://scenes/ladder.tscn" id="12_b7juh"]
+[ext_resource type="Script" uid="uid://cfqud8e0ca7fq" path="res://scripts/victim.gd" id="13_7nomh"]
+[ext_resource type="PackedScene" uid="uid://c7egc0kwvsexn" path="res://scenes/extinguisher.tscn" id="14_qgt56"]
+[ext_resource type="PackedScene" uid="uid://b37ncgf5r1e11" path="res://scenes/victim_ayah.tscn" id="15_1s4pk"]
+[ext_resource type="PackedScene" uid="uid://bmahkkaeai12w" path="res://scenes/axe.tscn" id="16_eqebi"]
+[ext_resource type="PackedScene" uid="uid://6u47ofrdyi2e" path="res://scenes/victim_kakak.tscn" id="16_x2xxo"]
+[ext_resource type="PackedScene" uid="uid://y1lsdrmttvy8" path="res://scenes/key.tscn" id="17_whd20"]
+[ext_resource type="PackedScene" path="res://scenes/exit_zone.tscn" id="18_7jgmx"]
+[ext_resource type="PackedScene" uid="uid://cl2pks26iehjd" path="res://scenes/fire.tscn" id="20_uyh5i"]
+[ext_resource type="PackedScene" uid="uid://br21wj27nam45" path="res://scenes/npcpemadam.tscn" id="22_d5akn"]
+[ext_resource type="PackedScene" uid="uid://dxxt1ylyuhjpo" path="res://scenes/victim_kakek.tscn" id="22_qtqsv"]
+[ext_resource type="Script" uid="uid://ditqaemd802hk" path="res://scripts/npcpemadam.gd" id="23_wbtxt"]
+[ext_resource type="PackedScene" uid="uid://bgsyvxn8yxoyg" path="res://scenes/victim_ibu.tscn" id="24_riaan"]
+[ext_resource type="PackedScene" uid="uid://bowbhfjdqo8qn" path="res://scenes/victim_anak.tscn" id="25_g08dj"]
+[ext_resource type="Script" uid="uid://c11mnbs4jweg4" path="res://scenes/leadernpc.gd" id="25_s7g0b"]
+[ext_resource type="PackedScene" uid="uid://ietllk3h80mo" path="res://scenes/player.tscn" id="26_s06ep"]
+[ext_resource type="PackedScene" uid="uid://ch0a7830vjg4p" path="res://scenes/overheat.tscn" id="27_mmfjm"]
+[ext_resource type="Script" uid="uid://bxe5m3ut45ydk" path="res://scripts/overhead_hazard.gd" id="28_k8ld0"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="28_rruc1"]
+=======
+[ext_resource type="PackedScene" uid="uid://d4h8vkrwvy15x" path="res://scenes/level_1/pohon_1.tscn" id="4_isj1j"]
+[ext_resource type="PackedScene" uid="uid://d4fgi0b0qxrjf" path="res://scenes/level_1/firetruck.tscn" id="6_wbtxt"]
+[ext_resource type="PackedScene" uid="uid://cbr0b54ist471" path="res://scenes/level_1/door.tscn" id="8_qimmj"]
+[ext_resource type="PackedScene" uid="uid://b04vwyu2bps6b" path="res://scenes/level_1/debris.tscn" id="10_vw3w6"]
+[ext_resource type="PackedScene" path="res://scenes/shared/ladder.tscn" id="12_b7juh"]
+[ext_resource type="Script" uid="uid://cfqud8e0ca7fq" path="res://scripts/shared/victim.gd" id="13_7nomh"]
+[ext_resource type="PackedScene" uid="uid://c7egc0kwvsexn" path="res://scenes/level_1/extinguisher.tscn" id="14_qgt56"]
+[ext_resource type="PackedScene" uid="uid://b37ncgf5r1e11" path="res://scenes/level_1/victim_ayah.tscn" id="15_1s4pk"]
+[ext_resource type="PackedScene" uid="uid://bmahkkaeai12w" path="res://scenes/level_1/axe.tscn" id="16_eqebi"]
+[ext_resource type="PackedScene" uid="uid://6u47ofrdyi2e" path="res://scenes/level_1/victim_kakak.tscn" id="16_x2xxo"]
+[ext_resource type="PackedScene" uid="uid://y1lsdrmttvy8" path="res://scenes/level_1/key.tscn" id="17_whd20"]
+[ext_resource type="PackedScene" path="res://scenes/shared/exit_zone.tscn" id="18_7jgmx"]
+[ext_resource type="PackedScene" uid="uid://cl2pks26iehjd" path="res://scenes/level_1/fire.tscn" id="20_uyh5i"]
+[ext_resource type="PackedScene" uid="uid://br21wj27nam45" path="res://scenes/level_1/npcpemadam.tscn" id="22_d5akn"]
+[ext_resource type="PackedScene" uid="uid://dxxt1ylyuhjpo" path="res://scenes/level_1/victim_kakek.tscn" id="22_qtqsv"]
+[ext_resource type="Script" uid="uid://ditqaemd802hk" path="res://scripts/level_1/npcpemadam.gd" id="23_wbtxt"]
+[ext_resource type="PackedScene" uid="uid://bgsyvxn8yxoyg" path="res://scenes/level_1/victim_ibu.tscn" id="24_riaan"]
+[ext_resource type="PackedScene" uid="uid://bowbhfjdqo8qn" path="res://scenes/level_1/victim_anak.tscn" id="25_g08dj"]
+[ext_resource type="Script" uid="uid://qhws8uy26f3l" path="res://scripts/level_1/leadernpc.gd" id="25_x2fux"]
+[ext_resource type="PackedScene" uid="uid://ietllk3h80mo" path="res://scenes/shared/player.tscn" id="26_s06ep"]
+[ext_resource type="PackedScene" path="res://scenes/shared/hud.tscn" id="28_rruc1"]
+>>>>>>> c43a733287cf1bf1749766284a63eb484852c551:scenes/level_1/level_1.tscn
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5bdln"]
+atlas = ExtResource("3_2cbcq")
+region = Rect2(256.318, 384.05673, 31.16272, 32.23831)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ve87"]
+region = Rect2(160, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wwyva"]
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dgcbh"]
+region = Rect2(160, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r1t8k"]
+region = Rect2(224, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cojun"]
+region = Rect2(128, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ulm7r"]
+region = Rect2(160, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cyse8"]
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_35bf0"]
+region = Rect2(0, 0, 64, 32)
+
+[node name="Level1" type="Node2D" unique_id=477521067]
+script = ExtResource("1_kbakr")
+
+[node name="Latar" type="Node2D" parent="." unique_id=1933010982]
+
+[node name="Langit" parent="Latar" unique_id=1845701686 instance=ExtResource("2_whttb")]
+z_index = -20
+position = Vector2(-565, 18)
+size = Vector2(2240, 340)
+color = Color(0.0784314, 0.0941176, 0.180392, 1)
+solid = false
+
+[node name="Sprite2D2" type="Sprite2D" parent="Latar/Langit" unique_id=406615345]
+position = Vector2(525, 246)
+scale = Vector2(1.0062499, 1)
+texture = ExtResource("3_so66j")
+
+[node name="RuangTamu" parent="Latar" unique_id=236194405 instance=ExtResource("2_whttb")]
+z_index = -10
+position = Vector2(-2, 204)
+
+[node name="Sprite2D2" type="Sprite2D" parent="Latar/RuangTamu" unique_id=1379768227]
+position = Vector2(621.125, 22.25)
+scale = Vector2(1.7500006, 1.546875)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D2" unique_id=488241732]
+position = Vector2(-30.903717, 0.20779419)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D2" unique_id=1771927884]
+position = Vector2(-61.71118, 0.20779419)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D2" unique_id=1549113837]
+position = Vector2(-92.51865, 0.20779419)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D6" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D2" unique_id=205795474]
+position = Vector2(-122.92853, 0.48484448)
+scale = Vector2(0.9956003, 1.0230821)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Latar/RuangTamu" unique_id=977110769]
+position = Vector2(624, 71)
+scale = Vector2(1.5887094, 1.546875)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D3" unique_id=107614689]
+position = Vector2(-33.36042, 3.2323198)
+scale = Vector2(1.1801414, 1.1976798)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D3" unique_id=1191212585]
+position = Vector2(-69.2386, 3.2323198)
+scale = Vector2(1.1801414, 1.1976798)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D3" unique_id=2097748164]
+position = Vector2(-103.857925, 4.708767e-06)
+scale = Vector2(1.0672293, 1.0129818)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D3/Sprite2D5" unique_id=1461795347]
+position = Vector2(-30.079283, 1.2763579)
+scale = Vector2(0.9515551, 1.0176456)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D3/Sprite2D5" unique_id=1556559128]
+position = Vector2(-60.748398, -0.6381779)
+scale = Vector2(1.0466826, 1.0176454)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Latar/RuangTamu" unique_id=783503010]
+position = Vector2(357, 21)
+scale = Vector2(1.5887094, 1.546875)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D4" unique_id=746662212]
+position = Vector2(-29.249859, -0.5309386)
+scale = Vector2(0.914944, 0.9624761)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D4" unique_id=319726248]
+position = Vector2(-57.279213, 1.1250377e-06)
+scale = Vector2(0.89402026, 0.93578374)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Latar/RuangTamu" unique_id=254933515]
+position = Vector2(302.8125, 69.625)
+scale = Vector2(1.6653211, 1.7109374)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D5" unique_id=897178443]
+position = Vector2(-29.395514, -0.2575106)
+scale = Vector2(0.924341, 0.9795653)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D5" unique_id=816326850]
+position = Vector2(-57.383503, 0.22148868)
+scale = Vector2(0.90074867, 0.94962674)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D5" unique_id=1155700659]
+position = Vector2(-51.903355, -26.2164)
+scale = Vector2(1.1476331, 1.0677488)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D5/Sprite2D5" unique_id=1264954045]
+position = Vector2(-29.395514, -0.2575106)
+scale = Vector2(0.924341, 0.9795653)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D5/Sprite2D5" unique_id=502801569]
+position = Vector2(-57.383503, 0.22148868)
+scale = Vector2(0.90074867, 0.94962674)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D5/Sprite2D5" unique_id=1767796231]
+position = Vector2(-33.26297, 24.643192)
+scale = Vector2(1.0651065, 1.0198524)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D5/Sprite2D5/Sprite2D5" unique_id=1596598610]
+position = Vector2(-29.395514, -0.2575106)
+scale = Vector2(0.924341, 0.9795653)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D5/Sprite2D5/Sprite2D5" unique_id=778063920]
+position = Vector2(-59.027805, 0.22148868)
+scale = Vector2(1.0068327, 0.94962674)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D5/Sprite2D5/Sprite2D5" unique_id=1580467703]
+position = Vector2(2.1172664, -23.039608)
+scale = Vector2(1.0651065, 1.0198524)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D5/Sprite2D5/Sprite2D5/Sprite2D5" unique_id=225948688]
+position = Vector2(-29.395514, -0.2575106)
+scale = Vector2(0.924341, 0.9795653)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Latar/RuangTamu/Sprite2D5/Sprite2D5/Sprite2D5/Sprite2D5" unique_id=393165877]
+position = Vector2(-55.637558, 0.22148868)
+scale = Vector2(0.78810704, 0.94962674)
+texture = SubResource("AtlasTexture_5bdln")
+
+[node name="Dapur" parent="Latar" unique_id=373521075 instance=ExtResource("2_whttb")]
+z_index = -10
+position = Vector2(652, 204)
+size = Vector2(650, 98)
+color = Color(0.784314, 0.737255, 0.627451, 1)
+solid = false
+
+[node name="RuangBelakang" parent="Latar" unique_id=77949547 instance=ExtResource("2_whttb")]
+z_index = -10
+position = Vector2(1300, 202)
+size = Vector2(484, 98)
+color = Color(0.658824, 0.596078, 0.501961, 1)
+solid = false
+
+[node name="KamarAnak" parent="Latar" unique_id=1920937815 instance=ExtResource("2_whttb")]
+z_index = -10
+position = Vector2(0, 100)
+size = Vector2(800, 90)
+color = Color(0.65098, 0.541176, 0.596078, 1)
+solid = false
+
+[node name="KamarTidur" parent="Latar" unique_id=1127513570 instance=ExtResource("2_whttb")]
+z_index = -10
+position = Vector2(800, 100)
+size = Vector2(984, 90)
+color = Color(0.54902, 0.501961, 0.596078, 1)
+solid = false
+
+[node name="Struktur" type="Node2D" parent="." unique_id=278339390]
+
+[node name="DindingKiriAtas2" parent="Struktur" unique_id=585778264 instance=ExtResource("2_whttb")]
+position = Vector2(-1, 153)
+size = Vector2(16, 118)
+color = Color(0.290196, 0.2, 0.156863, 1)
+
+[node name="LantaiBawah" parent="Struktur" unique_id=2146975307 instance=ExtResource("2_whttb")]
+position = Vector2(0, 300)
+size = Vector2(1800, 40)
+
+[node name="Halaman" parent="Struktur" unique_id=325538363 instance=ExtResource("2_whttb")]
+position = Vector2(-420, 300)
+size = Vector2(420, 40)
+color = Color(0.227451, 0.415686, 0.227451, 1)
+
+[node name="LantaiAtasKiri" parent="Struktur" unique_id=1225336394 instance=ExtResource("2_whttb")]
+position = Vector2(0, 190)
+size = Vector2(1136, 12)
+
+[node name="LantaiAtasKanan" parent="Struktur" unique_id=136268996 instance=ExtResource("2_whttb")]
+position = Vector2(1184, 190)
+size = Vector2(616, 12)
+
+[node name="Atap" parent="Struktur" unique_id=684914614 instance=ExtResource("2_whttb")]
+position = Vector2(0, 84)
+size = Vector2(1800, 16)
+color = Color(0.478431, 0.203922, 0.188235, 1)
+
+[node name="DindingKanan" parent="Struktur" unique_id=967366922 instance=ExtResource("2_whttb")]
+position = Vector2(1784, 84)
+size = Vector2(16, 216)
+color = Color(0.290196, 0.2, 0.156863, 1)
+
+[node name="DindingKiriAtas" parent="Struktur" unique_id=1512849514 instance=ExtResource("2_whttb")]
+position = Vector2(0, 84)
+size = Vector2(16, 118)
+color = Color(0.290196, 0.2, 0.156863, 1)
+
+[node name="BatasKiri" parent="Struktur" unique_id=453323701 instance=ExtResource("2_whttb")]
+position = Vector2(-440, -100)
+size = Vector2(20, 500)
+color = Color(0, 0, 0, 0)
+
+[node name="BatasKanan" parent="Struktur" unique_id=1596226519 instance=ExtResource("2_whttb")]
+position = Vector2(1800, -100)
+size = Vector2(20, 500)
+color = Color(0, 0, 0, 0)
+
+[node name="AmbangPintuDobrak" parent="Struktur" unique_id=1016628812 instance=ExtResource("2_whttb")]
+position = Vector2(646, 202)
+size = Vector2(8, 64)
+color = Color(0.290196, 0.2, 0.156863, 1)
+
+[node name="AmbangPintuKunci" parent="Struktur" unique_id=711327684 instance=ExtResource("2_whttb")]
+position = Vector2(796, 100)
+size = Vector2(8, 58)
+color = Color(0.290196, 0.2, 0.156863, 1)
+
+[node name="AmbangBalok" parent="Struktur" unique_id=1292861336 instance=ExtResource("2_whttb")]
+position = Vector2(1296, 202)
+size = Vector2(8, 64)
+color = Color(0.290196, 0.2, 0.156863, 1)
+
+[node name="Dekorasi" type="Node2D" parent="." unique_id=458758565]
+
+[node name="Rak1" parent="Dekorasi" unique_id=1356124160 instance=ExtResource("5_k8ld0")]
+position = Vector2(78.00001, 281)
+scale = Vector2(0.9843753, 1.2626961)
+
+[node name="Meja1" type="Sprite2D" parent="Dekorasi" unique_id=416817861]
+z_index = -5
+position = Vector2(170, 300)
+texture = SubResource("AtlasTexture_1ve87")
+centered = false
+offset = Vector2(-16, -31)
+
+[node name="Kursi1" type="Sprite2D" parent="Dekorasi" unique_id=1382649604]
+z_index = -5
+position = Vector2(205, 300)
+centered = false
+offset = Vector2(-16, -31)
+
+[node name="Gorden1" type="Sprite2D" parent="Dekorasi" unique_id=1914744566]
+z_index = -5
+position = Vector2(560, 300)
+texture = SubResource("AtlasTexture_wwyva")
+centered = false
+offset = Vector2(-16, -31)
+
+[node name="MejaDapur" type="Sprite2D" parent="Dekorasi" unique_id=1791863634]
+z_index = -5
+position = Vector2(860, 300)
+texture = SubResource("AtlasTexture_dgcbh")
+centered = false
+offset = Vector2(-16, -31)
+
+[node name="KursiDapur" type="Sprite2D" parent="Dekorasi" unique_id=2073194819]
+z_index = -5
+position = Vector2(895, 300)
+texture = SubResource("AtlasTexture_r1t8k")
+centered = false
+offset = Vector2(-16, -31)
+
+[node name="RakAtas" type="Sprite2D" parent="Dekorasi" unique_id=1482837739]
+z_index = -5
+position = Vector2(90, 190)
+texture = SubResource("AtlasTexture_cojun")
+centered = false
+offset = Vector2(-16, -31)
+
+[node name="MejaAtas" type="Sprite2D" parent="Dekorasi" unique_id=1969862167]
+z_index = -5
+position = Vector2(560, 190)
+texture = SubResource("AtlasTexture_ulm7r")
+centered = false
+offset = Vector2(-16, -31)
+
+[node name="GordenAtas" type="Sprite2D" parent="Dekorasi" unique_id=1927027375]
+z_index = -5
+position = Vector2(1450, 190)
+texture = SubResource("AtlasTexture_cyse8")
+centered = false
+offset = Vector2(-16, -31)
+
+[node name="TrukDamkar" type="Sprite2D" parent="Dekorasi" unique_id=763430336]
+z_index = -4
+position = Vector2(-340, 300)
+scale = Vector2(1.3, 1.3)
+texture = SubResource("AtlasTexture_35bf0")
+centered = false
+offset = Vector2(-32, -32)
+
+[node name="Meja2" type="Sprite2D" parent="Dekorasi" unique_id=1214046298]
+
+[node name="Pohon2" parent="Dekorasi" unique_id=813316945 instance=ExtResource("4_isj1j")]
+position = Vector2(-398, 266.99997)
+scale = Vector2(1.09375, 1.140625)
+
+[node name="Pohon3" parent="Dekorasi" unique_id=1447829517 instance=ExtResource("4_isj1j")]
+position = Vector2(-284, 267)
+scale = Vector2(1.09375, 1.140625)
+
+[node name="Pohon6" parent="Dekorasi" unique_id=1261392269 instance=ExtResource("4_isj1j")]
+position = Vector2(-173, 268)
+scale = Vector2(1.09375, 1.140625)
+
+[node name="firetruck" parent="Dekorasi" unique_id=101732531 instance=ExtResource("6_wbtxt")]
+position = Vector2(-92, 281)
+
+[node name="jendela" parent="Dekorasi" unique_id=1633190167 instance=ExtResource("8_mbb35")]
+
+[node name="Objek" type="Node2D" parent="." unique_id=2031575299]
+
+[node name="PintuDepan" parent="Objek" unique_id=663206876 instance=ExtResource("8_qimmj")]
+position = Vector2(8, 300)
+start_open = true
+
+[node name="PintuDapurMacet" parent="Objek" unique_id=624130581 instance=ExtResource("8_qimmj")]
+position = Vector2(650, 300)
+kick_to_open = true
+
+[node name="PintuKamarAnak" parent="Objek" unique_id=1229602714 instance=ExtResource("8_qimmj")]
+position = Vector2(800, 190)
+locked = true
+
+[node name="BalokJatuh" parent="Objek" unique_id=1858986365 instance=ExtResource("10_vw3w6")]
+position = Vector2(1300, 283)
+
+[node name="Tangga" parent="Objek" unique_id=1960045953 instance=ExtResource("12_b7juh")]
+position = Vector2(1160, 300)
+
+[node name="APAR" parent="Objek" unique_id=1219021864 instance=ExtResource("14_qgt56")]
+position = Vector2(150, 295)
+
+[node name="Kapak" parent="Objek" unique_id=2084709052 instance=ExtResource("16_eqebi")]
+position = Vector2(445, 296)
+rotation = -2.1979897
+
+[node name="Kunci" parent="Objek" unique_id=1607570742 instance=ExtResource("17_whd20")]
+position = Vector2(902, 284)
+
+[node name="ZonaKeluar" parent="Objek" unique_id=1978951765 instance=ExtResource("18_7jgmx")]
+position = Vector2(-1, 202)
+size = Vector2(60, 100)
+
+[node name="Api" type="Node2D" parent="." unique_id=1741242242]
+
+[node name="Api560_192" parent="Api" unique_id=491748604 instance=ExtResource("20_uyh5i")]
+position = Vector2(257, 288)
+
+[node name="Api560_192" parent="Api/Api560_192" unique_id=326061920 instance=ExtResource("20_uyh5i")]
+position = Vector2(-14, 0)
+
+[node name="Api560_207" parent="Api" unique_id=2133956793 instance=ExtResource("20_uyh5i")]
+position = Vector2(384, 282)
+
+[node name="Api560_192" parent="Api/Api560_207" unique_id=1465907275 instance=ExtResource("20_uyh5i")]
+position = Vector2(-280, -68)
+rotation = -3.1415927
+
+[node name="Api560_197" parent="Api" unique_id=795121498 instance=ExtResource("20_uyh5i")]
+position = Vector2(3.9999924, 228)
+rotation = -0.566163
+
+[node name="Api560_198" parent="Api" unique_id=2012974648 instance=ExtResource("20_uyh5i")]
+position = Vector2(1, 239)
+rotation = -0.566163
+
+[node name="Api560_199" parent="Api" unique_id=53419028 instance=ExtResource("20_uyh5i")]
+position = Vector2(4.0000076, 209.00002)
+rotation = -0.566163
+
+[node name="Api560_200" parent="Api" unique_id=1881192041 instance=ExtResource("20_uyh5i")]
+position = Vector2(2.0000076, 176.00002)
+rotation = -0.566163
+
+[node name="Api560_201" parent="Api" unique_id=3100237 instance=ExtResource("20_uyh5i")]
+position = Vector2(3, 162)
+rotation = -0.566163
+
+[node name="Api560_202" parent="Api" unique_id=2069528543 instance=ExtResource("20_uyh5i")]
+position = Vector2(2, 150)
+rotation = -0.566163
+
+[node name="Api560_203" parent="Api" unique_id=1170072863 instance=ExtResource("20_uyh5i")]
+position = Vector2(3, 133)
+rotation = -0.566163
+
+[node name="Api560_204" parent="Api" unique_id=2047755466 instance=ExtResource("20_uyh5i")]
+position = Vector2(33.00001, 219)
+rotation = 0.6335659
+
+[node name="Api560_205" parent="Api" unique_id=2066803767 instance=ExtResource("20_uyh5i")]
+position = Vector2(32.999996, 231.00002)
+rotation = 0.6335659
+
+[node name="Api560_206" parent="Api" unique_id=187289699 instance=ExtResource("20_uyh5i")]
+position = Vector2(32.999996, 246.00002)
+rotation = 0.6335659
+
+[node name="Api560_190" parent="Api" unique_id=585940156 instance=ExtResource("20_uyh5i")]
+position = Vector2(477, 215)
+rotation = 3.1415927
+
+[node name="Api560_193" parent="Api" unique_id=945286091 instance=ExtResource("20_uyh5i")]
+position = Vector2(490, 223)
+rotation = -3.1415927
+
+[node name="Api560_195" parent="Api" unique_id=1002724293 instance=ExtResource("20_uyh5i")]
+position = Vector2(662, 283)
+
+[node name="Api560_196" parent="Api" unique_id=574964908 instance=ExtResource("20_uyh5i")]
+position = Vector2(661, 295)
+
+[node name="Api560_194" parent="Api" unique_id=1218728573 instance=ExtResource("20_uyh5i")]
+position = Vector2(374, 212)
+rotation = -3.1415927
+
+[node name="Api560_194" parent="Api/Api560_194" unique_id=1641451837 instance=ExtResource("20_uyh5i")]
+position = Vector2(-20.000004, -5.9604645e-08)
+rotation = -6.2831855
+
+[node name="Api560_191" parent="Api/Api560_194" unique_id=1780584538 instance=ExtResource("20_uyh5i")]
+position = Vector2(-125, 0.99998474)
+
+[node name="Korban" type="Node2D" parent="." unique_id=1910065367]
+
+[node name="Kakek" parent="Korban" unique_id=52761845 instance=ExtResource("22_qtqsv")]
+position = Vector2(1600, 300)
+
+[node name="Ibu" parent="Korban" unique_id=1480605555 instance=ExtResource("24_riaan")]
+position = Vector2(1500, 190)
+
+[node name="Anak" parent="Korban" unique_id=913562759 instance=ExtResource("25_g08dj")]
+position = Vector2(260, 190)
+
+[node name="Ayah" parent="Korban" unique_id=1825058450 instance=ExtResource("15_1s4pk")]
+position = Vector2(327, 288)
+script = ExtResource("13_7nomh")
+victim_name = "Ayah"
+
+[node name="Kakak" parent="Korban" unique_id=1540817544 instance=ExtResource("16_x2xxo")]
+position = Vector2(792, 289)
+
+[node name="Player" parent="." unique_id=38189961 instance=ExtResource("26_s06ep")]
+position = Vector2(-356, 326)
+
+[node name="HUD" parent="." unique_id=263704862 instance=ExtResource("28_rruc1")]
+
+[node name="npc_pemadam" type="Node2D" parent="." unique_id=757488733]
+
+[node name="npcpemadam" parent="npc_pemadam" unique_id=769657476 instance=ExtResource("22_d5akn")]
+position = Vector2(-68, 268)
+collision_layer = 4294967295
+collision_mask = 4294967295
+script = ExtResource("23_wbtxt")
+
+[node name="leader" parent="npc_pemadam" unique_id=1573363089 instance=ExtResource("22_d5akn")]
+position = Vector2(-151, 304)
+collision_layer = 4294967295
+collision_mask = 4294967295
+script = ExtResource("25_s7g0b")
+
+[node name="Overheat" parent="." unique_id=869179361 instance=ExtResource("27_mmfjm")]
+position = Vector2(503, 200)
+rotation = 3.1415927
+script = ExtResource("28_k8ld0")
+durasi_nyembur = 2
+durasi_jeda = 2
+mulai_menyembur = true
+pesan_peringatan = "Api sedang menyembur! Tunggu berhenti lalu cepat lewat!"
+jeda_pesan = 2.5
+
+[node name="Overheat2" parent="." unique_id=1026141267 instance=ExtResource("27_mmfjm")]
+position = Vector2(398, 198)
+rotation = 3.1415927
+script = ExtResource("28_k8ld0")
+durasi_nyembur = 2
+durasi_jeda = 2
+mulai_menyembur = true
+pesan_peringatan = "Api sedang menyembur! Tunggu berhenti lalu cepat lewat!"
+jeda_pesan = 2.5

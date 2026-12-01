@@ -2,7 +2,7 @@ extends SceneTree
 # Alat pembuat scene. Jalankan: godot --headless --path . -s res://tools/build.gd
 # (Sudah dijalankan; file .tscn hasilnya ada di folder scenes/. Tidak perlu dijalankan lagi.)
 
-const Util = preload("res://scripts/util.gd")
+const Util = preload("res://scripts/shared/util.gd")
 
 func _own(n: Node, root: Node) -> void:
 	n.owner = root
@@ -51,7 +51,7 @@ func _inst(path: String) -> Node:
 func build_player() -> void:
 	var root := CharacterBody2D.new()
 	root.name = "Player"
-	root.set_script(load("res://scripts/player.gd"))
+	root.set_script(load("res://scripts/shared/player.gd"))
 	root.collision_layer = 2
 	root.collision_mask = 1
 	var a := AnimatedSprite2D.new()
@@ -96,12 +96,12 @@ func build_player() -> void:
 	w.local_coords = false
 	w.position = Vector2(16, -14)
 	_add(sp, w, "Water", root)
-	_save(root, "res://scenes/player.tscn")
+	_save(root, "res://scenes/shared/player.tscn")
 
 func build_door() -> void:
 	var root := Node2D.new()
 	root.name = "Door"
-	root.set_script(load("res://scripts/door.gd"))
+	root.set_script(load("res://scripts/level_1/door.gd"))
 	var body := StaticBody2D.new()
 	body.collision_layer = 1
 	_add(root, body, "Body", root)
@@ -114,17 +114,17 @@ func build_door() -> void:
 	s.offset = Vector2(-16, -31)
 	_add(root, s, "Sprite2D", root)
 	var ia := Area2D.new()
-	ia.set_script(load("res://scripts/interact_proxy.gd"))
+	ia.set_script(load("res://scripts/shared/interact_proxy.gd"))
 	ia.collision_layer = 4
 	ia.collision_mask = 0
 	_add(root, ia, "InteractArea", root)
 	_cs(ia, root, 34, 36, Vector2(0, -18))
-	_save(root, "res://scenes/door.tscn")
+	_save(root, "res://scenes/level_1/door.tscn")
 
 func build_debris() -> void:
 	var root := Node2D.new()
 	root.name = "Debris"
-	root.set_script(load("res://scripts/debris.gd"))
+	root.set_script(load("res://scripts/level_1/debris.gd"))
 	var body := StaticBody2D.new()
 	body.collision_layer = 1
 	_add(root, body, "Body", root)
@@ -137,17 +137,17 @@ func build_debris() -> void:
 	s.offset = Vector2(-16, -31)
 	_add(root, s, "Sprite2D", root)
 	var ia := Area2D.new()
-	ia.set_script(load("res://scripts/interact_proxy.gd"))
+	ia.set_script(load("res://scripts/shared/interact_proxy.gd"))
 	ia.collision_layer = 4
 	ia.collision_mask = 0
 	_add(root, ia, "InteractArea", root)
 	_cs(ia, root, 36, 36, Vector2(0, -18))
-	_save(root, "res://scenes/debris.tscn")
+	_save(root, "res://scenes/level_1/debris.tscn")
 
 func build_pickup(nm: String, item: String, label: String, col: int, row: int) -> void:
 	var root := Area2D.new()
 	root.name = nm
-	root.set_script(load("res://scripts/pickup.gd"))
+	root.set_script(load("res://scripts/shared/pickup.gd"))
 	root.set("item", item)
 	root.set("label", label)
 	root.collision_layer = 0
@@ -159,7 +159,7 @@ func build_pickup(nm: String, item: String, label: String, col: int, row: int) -
 func build_fire() -> void:
 	var root := Area2D.new()
 	root.name = "Fire"
-	root.set_script(load("res://scripts/fire.gd"))
+	root.set_script(load("res://scripts/level_1/fire.gd"))
 	root.collision_layer = 8
 	root.collision_mask = 2
 	var a := AnimatedSprite2D.new()
@@ -169,12 +169,12 @@ func build_fire() -> void:
 	a.autoplay = "burn"
 	_add(root, a, "AnimatedSprite2D", root)
 	_cs(root, root, 18, 24, Vector2(0, -12))
-	_save(root, "res://scenes/fire.tscn")
+	_save(root, "res://scenes/level_1/fire.tscn")
 
 func build_victim(nm: String, vname: String, row: int) -> void:
 	var root := Area2D.new()
 	root.name = nm
-	root.set_script(load("res://scripts/victim.gd"))
+	root.set_script(load("res://scripts/shared/victim.gd"))
 	root.set("victim_name", vname)
 	root.collision_layer = 4
 	root.collision_mask = 0
@@ -199,20 +199,20 @@ func build_zone(nm: String, script_path: String, w: float, h: float, mask: int) 
 func build_ladder() -> void:
 	var root := Area2D.new()
 	root.name = "Ladder"
-	root.set_script(load("res://scripts/ladder.gd"))
+	root.set_script(load("res://scripts/shared/ladder.gd"))
 	root.collision_layer = 0
 	root.collision_mask = 2
 	_cs(root, root, 20, 120, Vector2(0, -60))
-	_save(root, "res://scenes/ladder.tscn")
+	_save(root, "res://scenes/shared/ladder.tscn")
 
 func build_block() -> void:
 	var root := StaticBody2D.new()
 	root.name = "Block"
-	root.set_script(load("res://scripts/block.gd"))
+	root.set_script(load("res://scripts/shared/block.gd"))
 	root.collision_layer = 1
 	root.collision_mask = 0
 	_cs(root, root, 64, 16, Vector2(32, 8))
-	_save(root, "res://scenes/block.tscn")
+	_save(root, "res://scenes/shared/block.tscn")
 
 func _label(parent: Node, root: Node, nm: String, pos: Vector2, size: Vector2, fs: int, center := false) -> Label:
 	var l := Label.new()
@@ -229,7 +229,7 @@ func _label(parent: Node, root: Node, nm: String, pos: Vector2, size: Vector2, f
 func build_hud() -> void:
 	var root := CanvasLayer.new()
 	root.name = "HUD"
-	root.set_script(load("res://scripts/hud.gd"))
+	root.set_script(load("res://scripts/shared/hud.gd"))
 	var f := ColorRect.new()
 	f.color = Color(1, 0, 0, 0)
 	f.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -257,11 +257,11 @@ func build_hud() -> void:
 	t.autowrap_mode = TextServer.AUTOWRAP_WORD
 	t.add_theme_font_size_override("font_size", 20)
 	_add(o, t, "EndText", root)
-	_save(root, "res://scenes/hud.tscn")
+	_save(root, "res://scenes/shared/hud.tscn")
 
 # --------------------------------------------------------------- level 1
 func blk(parent: Node, root: Node, nm: String, pos: Vector2, size: Vector2, col: Color, solid := true, z := 0) -> void:
-	var b := _inst("res://scenes/block.tscn")
+	var b := _inst("res://scenes/shared/block.tscn")
 	b.position = pos
 	b.set("size", size)
 	b.set("color", col)
@@ -289,7 +289,7 @@ func deco(parent: Node, root: Node, nm: String, col: int, row: int, pos: Vector2
 func build_level1() -> void:
 	var root := Node2D.new()
 	root.name = "Level1"
-	root.set_script(load("res://scripts/level.gd"))
+	root.set_script(load("res://scripts/level_1/level_1.gd"))
 	var bg := Node2D.new()
 	_add(root, bg, "Latar", root)
 	blk(bg, root, "Langit", Vector2(-420, 0), Vector2(2240, 340), Color("14182e"), false, -20)
@@ -354,7 +354,7 @@ func build_level1() -> void:
 	put(vic, root, "victim_anak", "Anak", Vector2(260, 190))
 	put(root, root, "player", "Player", Vector2(300, 300))
 	put(root, root, "hud", "HUD", Vector2.ZERO)
-	_save(root, "res://scenes/level_1.tscn")
+	_save(root, "res://scenes/level_1/level_1.tscn")
 
 func _atlas64(path: String) -> AtlasTexture:
 	var a := AtlasTexture.new()
@@ -374,7 +374,7 @@ func _init() -> void:
 	build_victim("VictimAnak", "Anak", 6)
 	build_victim("VictimIbu", "Ibu", 3)
 	build_victim("VictimKakek", "Kakek", 0)
-	build_zone("Exit_Zone", "res://scripts/exit_zone.gd", 48, 100, 2)
+	build_zone("Exit_Zone", "res://scripts/shared/exit_zone.gd", 48, 100, 2)
 	build_ladder()
 	build_hud()
 	build_level1()

@@ -21,8 +21,8 @@ const P_OBJ := "10_interactive_objects/sprites/"
 const P_UI := "11_ui_hud/sprites/"
 
 @export_enum("intro", "edukasi") var mode: String = "intro"
-@export_file("*.tscn") var next_scene_after_intro: String = "res://scenes/level_3_flood/level_3_flood.tscn"
-@export_file("*.tscn") var next_scene_after_edukasi: String = "res://scenes/menu.tscn"
+@export_file("*.tscn") var next_scene_after_intro: String = "res://scenes/level_3/level_3_flood.tscn"
+@export_file("*.tscn") var next_scene_after_edukasi: String = "res://scenes/shared/menu.tscn"
 
 var _world: Node2D
 var _icon_holder: Node2D
@@ -41,7 +41,6 @@ var _steps: Array = []
 var _step_index: int = -1
 var _typing: Tween
 var _busy: bool = true
-var _base: String = ""   # folder aset yang ditemukan otomatis
 var _rain_sprites: Array = []
 
 # Objek yang diubah selama cutscene berjalan.
@@ -129,7 +128,7 @@ func _build_ui() -> void:
 	_hint_label.position = Vector2(470.0, 110.0)
 	_hint_label.size = Vector2(390.0, 20.0)
 	_hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_hint_label.text = "[Spasi / klik] lanjut    [Esc] lewati"
+	_hint_label.text = "[E / Spasi / klik] lanjut    [Enter] lewati"
 	_hint_label.add_theme_font_size_override("font_size", 12)
 	_hint_label.add_theme_color_override("font_color", Color("a8a08c"))
 	_panel.add_child(_hint_label)
@@ -219,12 +218,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	var advance: bool = false
 
+	# Kontrol dialog (sama untuk semua level):
+	#   E / Spasi / klik = lanjut dialog,  Enter = lewati cutscene.
 	var key := event as InputEventKey
 	if key != null and key.pressed and not key.echo:
-		if key.keycode == KEY_ESCAPE:
+		if key.keycode == KEY_ENTER or key.keycode == KEY_KP_ENTER or key.keycode == KEY_ESCAPE:
 			_finish()
 			return
-		if key.keycode == KEY_SPACE or key.keycode == KEY_ENTER or key.keycode == KEY_KP_ENTER:
+		if key.keycode == KEY_E or key.keycode == KEY_SPACE:
 			advance = true
 
 	var click := event as InputEventMouseButton
@@ -330,6 +331,7 @@ func _add_house_on_water(rel: String, x: float, water_y: float, sc: float) -> Sp
 	_world.add_child(s)
 	return s
 
+const WATER_DIR := "res://assets/RESCUE_RUSH_assets/RESCUE_RUSH_water_brown/"
 const AP := "res://assets/RESCUE_RUSH_assets/pix_v2/"
 
 func _ptex(file: String) -> Texture2D:
@@ -375,24 +377,26 @@ func _make_water(x: float, surface_y: float, w: float) -> Node2D:
 	var holder := Node2D.new()
 	holder.position = Vector2(x, surface_y)
 	if _flood_frames.is_empty():
-		for i in range(4):
-			_flood_frames.append(_ptex("flood_water_%d.png" % i))
-	# Badan air: cokelat keruh polos, supaya tidak terlihat seperti tembok bata.
-	var body := ColorRect.new()
-	body.color = Color8(102, 94, 68)
-	body.position = Vector2(0.0, 10.0)
-	body.size = Vector2(w, 420.0)
-	body.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		for i in range(8):
+			_flood_frames.append(load(WATER_DIR + "sprites/edge_crest_loop_%02d.png" % i))
+	# Badan air: tile arus cokelat yang diulang.
+	var body := Sprite2D.new()
+	body.texture = load(WATER_DIR + "tiles_static/water_flow_static.png")
+	body.centered = false
+	body.position = Vector2(0.0, 11.0)
+	body.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	body.region_enabled = true
+	body.region_rect = Rect2(0.0, 0.0, w, 420.0)
 	holder.add_child(body)
-	# Permukaan: hanya 6 baris teratas tile air (busa + gelombang), dibuat bergelombang di _process.
+	# Permukaan: garis ombak (crest) yang beranimasi.
 	var tile := Sprite2D.new()
 	tile.texture = _flood_frames[0]
 	_water_tiles.append(tile)
 	tile.centered = false
-	tile.scale = Vector2(2.0, 2.0)
+	tile.position = Vector2(0.0, -5.0)
 	tile.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	tile.region_enabled = true
-	tile.region_rect = Rect2(0.0, 0.0, w / 2.0, 6.0)
+	tile.region_rect = Rect2(0.0, 0.0, w, 16.0)
 	holder.add_child(tile)
 	_world.add_child(holder)
 	return holder
@@ -708,7 +712,7 @@ func _build_edukasi() -> Array:
 		 "text": "Kenakan pelampung, tetap tenang di perahu, dan ikuti arahan petugas SAR. Keselamatan bersama dimulai dari kepatuhan pada petunjuk yang benar.",
 		 "do": _edu_icon.bind(5)},
 		{"title": "Misi Selesai",
-		 "text": "Terima kasih sudah menjadi bagian dari tim SAR! Tekan Spasi untuk kembali ke menu.",
+		 "text": "Terima kasih sudah menjadi bagian dari tim SAR! Tekan E / Spasi untuk kembali ke menu.",
 		 "do": _edu_icon.bind(-1)},
 	]
 

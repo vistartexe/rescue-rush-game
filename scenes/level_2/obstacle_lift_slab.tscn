@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/level_2/l2_obstacle.gd" id="1_l2_obsta"]
+[ext_resource type="Texture2D" path="res://assets/level2/slab.png" id="2_slab"]
+[ext_resource type="Script" path="res://scripts/shared/interact_proxy.gd" id="3_interact"]
+
+[sub_resource type="RectangleShape2D" id="Rect_4_104x38"]
+size = Vector2(104, 38)
+
+[node name="Rintangan" type="Node2D"]
+script = ExtResource("1_l2_obsta")
+needs_item = "dongkrak"
+tool_name = "Dongkrak"
+hits_needed = 3
+prompt_text = "Angkat beton (Dongkrak)"
+z_index = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_slab")
+centered = false
+offset = Vector2(-32, -20)
+
+[node name="Interact" type="Area2D" parent="."]
+script = ExtResource("3_interact")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interact"]
+position = Vector2(0, -19)
+shape = SubResource("Rect_4_104x38")

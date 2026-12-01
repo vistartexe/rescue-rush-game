@@ -1,248 +1,604 @@
-import sys, random, os
+#!/usr/bin/env python3
+"""Generator aset Level 2 (Gempa Bumi di Sekolah) - gaya pixel-art berlapis seperti Level 1.
+
+Cara pakai (dari folder proyek):  python3 tools/make_level2_assets.py
+Butuh: Pillow + numpy.  Hasil ditulis ke assets/level2/ dan assets/level2/interior/.
+Sprite interior (loker, mesin minuman, meja, papan tulis, rak, dll.) dipotong dari
+assets/ruang kelas dan koridor/*.png sehingga gayanya sama dengan aset kelas/koridor bawaan.
+"""
+import os
+import random
+import sys
+import numpy as np
 from PIL import Image, ImageDraw
-OUT = sys.argv[1]
-os.makedirs(OUT, exist_ok=True)
-rnd = random.Random(7)
-OL = (28, 24, 40, 255)
-def C(h, a=255):
-    h = h.lstrip('#'); return (int(h[0:2],16), int(h[2:4],16), int(h[4:6],16), a)
-CON = [C('9aa0a8'), C('7d838c'), C('5c626b'), C('b8bec6')]
-BRICK = [C('b5654a'), C('8f4a38'), C('d08a6a')]
-WOOD = [C('8b5a2b'), C('6a4220'), C('a8743e')]
-def new(w, h): 
-    im = Image.new('RGBA', (w, h), (0,0,0,0)); return im, ImageDraw.Draw(im)
-def save(im, name): im.save(os.path.join(OUT, name))
-def outline(im):
-    w,h = im.size; px = im.load(); src = im.copy(); sp = src.load()
-    for y in range(h):
-        for x in range(w):
-            if sp[x,y][3] == 0:
-                for dx,dy in ((1,0),(-1,0),(0,1),(0,-1)):
-                    nx,ny = x+dx,y+dy
-                    if 0<=nx<w and 0<=ny<h and sp[nx,ny][3] > 0 and sp[nx,ny] != OL:
-                        px[x,y] = OL; break
-    return im
-def speckle(d, box, cols, n):
-    x0,y0,x1,y1 = box
-    for _ in range(n):
-        d.point((rnd.randint(x0,x1), rnd.randint(y0,y1)), fill=rnd.choice(cols))
 
-# ---- rubble piles (3 variants) 32x28
-for i,(w,h) in enumerate([(32,24),(32,30),(32,18)]):
-    im,d = new(w,h)
-    pts = [(0,h-1),(3,h-8-i*2),(9,h-14-i*3),(16,2+ (2-i)*2),(23,h-13-i*2),(29,h-7),(w-1,h-1)]
-    d.polygon(pts, fill=CON[0])
-    d.polygon([(8,h-1),(12,h-10),(19,h-12),(24,h-1)], fill=CON[1])
-    d.rectangle((2,h-5,12,h-1), fill=CON[2]); d.rectangle((18,h-6,28,h-1), fill=BRICK[1])
-    d.rectangle((20,h-9,26,h-6), fill=BRICK[0]); d.rectangle((5,h-10,9,h-8), fill=CON[3])
-    d.line((14,3+(2-i)*2,22,h-6), fill=C('5b3a29'), width=1)   # rebar
-    d.line((10,h-12,5,h-20 if h>20 else h-16), fill=C('7b4a2c'), width=1)
-    speckle(d,(2,h-12,w-3,h-2),[CON[3],CON[2]],14)
-    save(outline(im), f'rubble_{i}.png')
+ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "assets", "level2")
+INT = os.path.join(OUT, "interior")
+SRC = os.path.join(ROOT, "assets", "ruang kelas dan koridor")
+os.makedirs(INT, exist_ok=True)
 
-# ---- concrete slab with rebar 64x20
-im,d = new(64,20)
-d.rectangle((0,4,63,16), fill=CON[0]); d.rectangle((0,4,63,6), fill=CON[3]); d.rectangle((0,14,63,16), fill=CON[2])
-for x in (10,22,36,50): d.line((x,6,x-4,14), fill=CON[2])
-for x in (-2,6,14): d.line((x+60,8,x+66,2), fill=C('7b4a2c'))
-d.line((0,10,6,10), fill=C('7b4a2c')); d.line((58,12,63,12), fill=C('7b4a2c'))
-speckle(d,(1,5,62,15),[CON[1],CON[3]],30)
-save(outline(im),'slab.png')
 
-# ---- tall slab (blocks tunnel, heavy) 32x48
-im,d = new(32,48)
-d.rectangle((2,0,29,47), fill=CON[0]); d.rectangle((2,0,6,47), fill=CON[3]); d.rectangle((26,0,29,47), fill=CON[2])
-d.line((10,0,18,20), fill=CON[2]); d.line((18,20,12,34), fill=CON[2]); d.line((12,34,20,47), fill=CON[2])
-d.line((20,2,28,-1), fill=C('7b4a2c')); d.line((8,44,14,47), fill=C('7b4a2c'))
-speckle(d,(7,1,25,46),[CON[1],CON[3]],40)
-save(outline(im),'slab_tall.png')
+# ------------------------------------------------------------------ alat gambar
+def hexc(h):
+    h = h.lstrip("#")
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 
-# ---- ground tiles 32x32: asphalt/floor chunk top, and crack/edge
-im,d = new(32,32)
-d.rectangle((0,0,31,31), fill=C('6b6f78')); d.rectangle((0,0,31,3), fill=C('8d929b')); d.rectangle((0,4,31,4), fill=C('4d5058'))
-speckle(d,(0,6,31,31),[C('5e626b'),C('7a7f88'),C('565a62')],70)
-save(im,'ground_tile.png')
-im,d = new(32,32)
-d.rectangle((0,0,31,31), fill=C('6b6f78')); d.rectangle((0,0,31,3), fill=C('8d929b'))
-speckle(d,(0,6,31,31),[C('5e626b'),C('7a7f88')],50)
-pts=[(14,0),(17,6),(13,12),(18,19),(14,25),(17,31)]
-d.line(pts, fill=C('15121c'), width=2)
-d.line([(16,8),(24,12),(27,18)], fill=C('15121c')); d.line([(14,18),(7,22)], fill=C('15121c'))
-save(im,'ground_cracked.png')
-# gap edge (broken chunk hanging) 32x32
-im,d = new(32,32)
-d.polygon([(0,0),(31,0),(31,10),(24,16),(26,24),(14,31),(8,22),(0,18)], fill=C('6b6f78'))
-d.rectangle((0,0,31,3), fill=C('8d929b'))
-speckle(d,(0,5,30,28),[C('5e626b'),C('4d5058')],30)
-save(outline(im),'ground_broken.png')
 
-# ---- crowbar 32x32
-im,d = new(32,32)
-d.line((8,26,22,8), fill=C('3c4254'), width=3); d.line((9,25,22,9), fill=C('8a93a8'), width=1)
-d.line((22,8,27,10), fill=C('3c4254'), width=3); d.line((22,8,26,5), fill=C('3c4254'), width=2)
-d.rectangle((7,25,9,27), fill=C('c9382e'))
-save(outline(im),'crowbar.png')
-# ---- hydraulic jack 32x32
-im,d = new(32,32)
-d.rectangle((6,24,26,28), fill=C('3c4254')); d.rectangle((10,10,22,24), fill=C('d6572a')); d.rectangle((10,10,12,24), fill=C('f08a4b'))
-d.rectangle((14,4,18,10), fill=C('aab2c4')); d.rectangle((8,2,24,5), fill=C('3c4254'))
-d.line((22,18,29,12), fill=C('3c4254'), width=2); d.rectangle((13,15,19,17), fill=C('28303f'))
-save(outline(im),'jack.png')
-# ---- plank / papan 40x12
-im,d = new(40,12)
-d.rectangle((0,3,39,9), fill=WOOD[0]); d.rectangle((0,3,39,4), fill=WOOD[2]); d.rectangle((0,8,39,9), fill=WOOD[1])
-for x in (4,14,26,35): d.point((x,6), fill=WOOD[1])
-d.rectangle((2,3,3,9), fill=C('3c4254')); d.rectangle((36,3,37,9), fill=C('3c4254'))
-save(outline(im),'plank.png')
-# ---- stretcher 40x14
-im,d = new(40,14)
-d.rectangle((1,5,38,10), fill=C('e8c25a')); d.rectangle((1,5,38,6), fill=C('f5dc8a'))
-d.rectangle((0,3,2,12), fill=C('3c4254')); d.rectangle((37,3,39,12), fill=C('3c4254'))
-d.rectangle((6,2,14,5), fill=C('f2f2f2'))
-save(outline(im),'stretcher.png')
+def ramp(*cols):
+    return [hexc(c) if isinstance(c, str) else c for c in cols]
 
-# ---- falling rock sheet 4x(16x16)
-sh,_ = new(64,16)
-for i in range(4):
-    im,d = new(16,16)
-    pts=[(8,1),(14,5),(13,12),(7,15),(2,11),(2,5)]
-    d.polygon(pts, fill=CON[0]); d.polygon([(8,1),(14,5),(8,8)], fill=CON[3]); d.polygon([(7,15),(13,12),(8,8),(2,11)], fill=CON[2])
-    if i%2: d.line((4,5,10,10), fill=CON[2])
-    sh.paste(outline(im),(i*16,0))
-save(sh,'falling_rock.png')
-# ---- dust puff sheet 4 frames 32x32
-sh,_ = new(128,32)
-for i in range(4):
-    im,d = new(32,32)
-    r = 6+i*3; a = 200-i*45
-    for (cx,cy,rr) in [(16,20,r),(10,22,r-3),(22,22,r-2),(16,14,r-4)]:
-        d.ellipse((cx-rr,cy-rr//1.5,cx+rr,cy+rr//1.5), fill=(190,175,150,max(a,30)))
-    sh.paste(im,(i*32,0))
-save(sh,'dust.png')
-# ---- warning marker (red triangle) 16x16 x2 frames
-sh,_ = new(32,16)
-for i,col in enumerate([C('e83a3a'),C('ffd166')]):
-    im,d = new(16,16)
-    d.polygon([(8,1),(15,14),(1,14)], fill=col); d.rectangle((7,5,8,10), fill=OL); d.rectangle((7,12,8,13), fill=OL)
-    sh.paste(outline(im),(i*16,0))
-save(sh,'warning.png')
 
-# ---- tent posko 96x64
-im,d = new(96,64)
-d.polygon([(0,26),(48,2),(95,26)], fill=C('e8ebf0')); d.polygon([(0,26),(48,2),(48,26)], fill=C('d6dae2'))
-for x in range(6,96,16): d.polygon([(x,25),(x+8,25),(48,2)], fill=C('d6552a')) if False else None
-d.polygon([(8,25),(48,2),(60,8),(24,25)], fill=C('d6552a'))
-d.polygon([(48,2),(95,26),(78,26),(48,10)], fill=C('d6552a'))
-d.rectangle((6,26,89,60), fill=C('f4f4f6')); d.rectangle((6,26,89,29), fill=C('d6552a'))
-d.rectangle((12,32,24,60), fill=C('3c4254')); d.rectangle((72,32,84,60), fill=C('3c4254'))
-d.rectangle((36,36,58,52), fill=C('ffffff')); d.rectangle((45,38,49,50), fill=C('d6252a')); d.rectangle((40,42,54,46), fill=C('d6252a'))
-d.rectangle((6,60,89,63), fill=C('8d929b'))
-save(outline(im),'tent.png')
-# ---- flag pole 16x48
-im,d = new(16,48)
-d.rectangle((2,2,3,47), fill=C('8a93a8')); d.polygon([(4,3),(15,6),(4,12)], fill=C('d6252a'))
-save(outline(im),'flag.png')
-# ---- evacuation sign 32x32 (EVAKUASI hijau)
-im,d = new(32,32)
-d.rectangle((2,2,29,22), fill=C('2e9a52')); d.rectangle((2,2,29,4), fill=C('4ac777'))
-d.rectangle((14,22,17,31), fill=C('8a93a8'))
-d.rectangle((6,10,22,12), fill=C('ffffff')); d.polygon([(20,7),(27,11),(20,16)], fill=C('ffffff'))
-save(outline(im),'sign_evac.png')
-# ---- stars 32x32
-for name,fill,hi in (('star_full',C('ffc83d'),C('fff0a8')),('star_empty',C('3b4256'),C('4d556c'))):
-    im,d = new(32,32)
-    import math
-    pts=[]
-    for k in range(10):
-        ang = -math.pi/2 + k*math.pi/5; r = 14 if k%2==0 else 6
-        pts.append((16+r*math.cos(ang), 17+r*math.sin(ang)))
-    d.polygon(pts, fill=fill); d.polygon([pts[0],pts[1],(16,17),pts[9]], fill=hi)
-    save(outline(im),name+'.png')
-# ---- radio 16x24 (2 frames blinking)
-sh,_ = new(32,24)
-for i in range(2):
-    im,d = new(16,24)
-    d.line((11,0,11,5), fill=C('3c4254')); d.rectangle((3,5,13,23), fill=C('2b3a6b')); d.rectangle((5,7,11,12), fill=C('7fd3ff'))
-    d.rectangle((5,15,6,16), fill=C('e83a3a') if i else C('5a2a2a')); d.rectangle((9,15,10,16), fill=C('ffd166'))
-    d.rectangle((5,19,11,21), fill=C('1a2342'))
-    sh.paste(outline(im),(i*16,0))
-save(sh,'radio.png')
+# ramp: [outline, shadow, base, light, highlight]
+STEEL = ramp("1c2230", "56627a", "8c9ab2", "c4d0e2", "eef4ff")
+RED = ramp("3a0f12", "8e1d20", "d2342f", "f0624e", "ffa58a")
+WOOD = ramp("2c1a10", "6a4223", "9b6a38", "c8935a", "e8bf8a")
+CONC = ramp("2a2c33", "6f737d", "9da1ab", "c3c6ce", "e6e8ec")
+ROCK = ramp("26272d", "5d5f69", "868994", "adb0ba", "d2d5dc")
+RUST = ramp("3a1608", "8a3a14", "c4621f", "e8903c", "ffc27a")
+CANVAS = ramp("3b3a33", "9a9484", "cfc8b0", "ebe5cf", "fffbea")
+GREEN = ramp("14301a", "2c6a34", "4a9a48", "7ac85a", "b6ee82")
+DIRT = ramp("2a1a12", "5b3b26", "7e5436", "a47346", "c79a64")
+ORANGE = ramp("4a1a08", "b8480f", "ec7a1c", "ffa23c", "ffd078")
+NAVY = ramp("0e1424", "26385e", "3f5d94", "6b8cc4", "a8c4f0")
+SKY = ramp("3a566e", "6f94b4", "a8c8e0", "cfe4f2", "f4fbff")
 
-# ================= classroom (cutscene) =================
-# blackboard 96x48
-im,d = new(96,48)
-d.rectangle((0,0,95,47), fill=WOOD[1]); d.rectangle((3,3,92,41), fill=C('2f5a46')); d.rectangle((3,3,92,5), fill=C('3d7058'))
-d.line((12,14,50,14), fill=(235,235,235,255)); d.line((12,22,64,22), fill=(235,235,235,255)); d.line((12,30,40,30), fill=(235,235,235,255))
-d.rectangle((6,42,90,46), fill=WOOD[0]); d.rectangle((60,41,66,43), fill=(240,240,240,255))
-save(outline(im),'blackboard.png')
-# desk (with chair) 40x32
-im,d = new(40,32)
-d.rectangle((2,10,30,14), fill=WOOD[2]); d.rectangle((2,13,30,14), fill=WOOD[1]); d.rectangle((4,14,5,28), fill=C('4a4a56')); d.rectangle((27,14,28,28), fill=C('4a4a56'))
-d.rectangle((32,12,34,26), fill=WOOD[1]); d.rectangle((24,18,34,20), fill=WOOD[0]); d.rectangle((24,20,25,28), fill=WOOD[1]); d.rectangle((33,20,34,28), fill=WOOD[1])
-d.rectangle((8,8,14,10), fill=C('4a7fd6')); d.rectangle((16,7,20,10), fill=C('ffffff'))
-save(outline(im),'desk.png')
-# teacher desk 56x34
-im,d = new(56,34)
-d.rectangle((1,8,54,14), fill=WOOD[0]); d.rectangle((1,8,54,9), fill=WOOD[2]); d.rectangle((3,14,10,31), fill=WOOD[1]); d.rectangle((45,14,52,31), fill=WOOD[1])
-d.rectangle((14,4,24,8), fill=C('c9382e')); d.rectangle((30,2,38,8), fill=C('f2f2f2'))
-save(outline(im),'teacher_desk.png')
-# window 48x56 (day sky)
-im,d = new(48,56)
-d.rectangle((0,0,47,55), fill=C('8f6a45')); d.rectangle((4,4,43,51), fill=C('9fd8ff'))
-d.rectangle((4,4,43,12), fill=C('c7ecff')); d.rectangle((22,4,25,51), fill=C('8f6a45')); d.rectangle((4,26,43,29), fill=C('8f6a45'))
-d.ellipse((30,10,38,18), fill=C('fff3a0'))
-save(outline(im),'window.png')
-# clock 16x16
-im,d = new(16,16)
-d.ellipse((0,0,15,15), fill=C('f2f2f2')); d.ellipse((1,1,14,14), outline=C('3c4254')); d.line((8,8,8,3), fill=OL); d.line((8,8,12,8), fill=OL)
-save(outline(im),'clock.png')
-# lamp 24x16
-im,d = new(24,16)
-d.line((12,0,12,5), fill=C('3c4254')); d.polygon([(2,14),(6,5),(18,5),(22,14)], fill=C('e8e8ee')); d.rectangle((6,13,18,15), fill=C('fff3a0'))
-save(outline(im),'lamp.png')
-# bookshelf 40x64
-im,d = new(40,64)
-d.rectangle((0,0,39,63), fill=WOOD[1])
-for r in range(4):
-    y=3+r*15; d.rectangle((3,y,36,y+12), fill=C('4a3320'))
-    x=4
-    while x<34:
-        w=rnd.randint(3,5); col=rnd.choice([C('d6552a'),C('4a7fd6'),C('2e9a52'),C('e8c25a'),C('9b5fc0')])
-        d.rectangle((x,y+2+rnd.randint(0,2),x+w,y+12), fill=col); x+=w+1
-save(outline(im),'bookshelf.png')
-# ceiling chunk 3 variants
-for i,(w,h) in enumerate([(40,24),(28,20),(20,16)]):
-    im,d = new(w,h)
-    d.polygon([(0,h//3),(w//3,0),(w-4,3),(w-1,h-6),(w//2,h-1),(3,h-4)], fill=C('d9d6cf'))
-    d.polygon([(w//2,h-1),(w-1,h-6),(w-4,3),(w//2,h//2)], fill=C('b4b0a8'))
-    d.line((4,h//2,w//2,h//3), fill=C('8d8a82')); speckle(d,(3,3,w-4,h-4),[C('b4b0a8'),C('ffffff')],10)
-    save(outline(im),f'ceiling_chunk_{i}.png')
-# big fallen concrete beam 72x28 (cutscene: menimpa siswa)
-im,d = new(72,28)
-d.polygon([(0,14),(10,2),(66,4),(71,16),(60,27),(6,26)], fill=CON[0]); d.polygon([(0,14),(10,2),(66,4),(30,12)], fill=CON[3])
-d.polygon([(6,26),(60,27),(71,16),(40,18)], fill=CON[2]); d.line((20,6,26,24), fill=CON[2]); d.line((44,6,38,22), fill=CON[2])
-d.line((62,10,71,4), fill=C('7b4a2c'), width=2); d.line((0,20,-3,22), fill=C('7b4a2c'))
-speckle(d,(4,5,66,24),[CON[1],CON[3]],40)
-save(outline(im),'beam_fallen.png')
-# wall crack overlay 48x64
-im,d = new(48,64)
-pts=[(24,0),(20,10),(27,20),(18,30),(25,42),(19,52),(23,63)]
-d.line(pts, fill=C('2a2330'), width=2)
-for p,q in (((27,20),(38,26)),((18,30),(8,36)),((25,42),(36,48))): d.line((p,q), fill=C('2a2330'))
-save(im,'wall_crack.png')
-# school facade tile 64x96 (outdoor, level backdrop) + ruined variant
-def facade(ruined):
-    im,d = new(64,96)
-    d.rectangle((0,0,63,95), fill=C('e6dcc4')); d.rectangle((0,0,63,5), fill=C('b5654a')); d.rectangle((0,88,63,95), fill=C('8d929b'))
-    for (x,y) in ((6,14),(36,14),(6,52),(36,52)):
-        d.rectangle((x,y,x+21,y+28), fill=C('3c4254')); d.rectangle((x+2,y+2,x+19,y+26), fill=C('7fb4d8'))
-        d.line((x+10,y+2,x+10,y+26), fill=C('3c4254')); d.line((x+2,y+14,x+19,y+14), fill=C('3c4254'))
+
+class Cv:
+    def __init__(self, w, h):
+        self.w, self.h = w, h
+        self.a = np.zeros((h, w, 4), np.uint8)
+
+    def mask(self, fn):
+        im = Image.new("L", (self.w, self.h), 0)
+        fn(ImageDraw.Draw(im))
+        return np.array(im) > 0
+
+    def poly_mask(self, pts):
+        return self.mask(lambda d: d.polygon(pts, fill=255))
+
+    def rect_mask(self, x, y, w, h):
+        return self.mask(lambda d: d.rectangle([x, y, x + w - 1, y + h - 1], fill=255))
+
+    def ellipse_mask(self, x0, y0, x1, y1):
+        return self.mask(lambda d: d.ellipse([x0, y0, x1, y1], fill=255))
+
+    def fill(self, m, col, a=255):
+        self.a[m] = (*col, a)
+
+    def shaded(self, m, pal, seed=0, speckle=0.06, outline=True):
+        """Isi bentuk dengan 4 nada + outline gelap + bintik halus."""
+        rng = random.Random(seed)
+        inner = erode(m)
+        hl = inner & ~shift(inner, 1, 1)          # tepi menghadap cahaya (kiri-atas)
+        hl2 = hl & ~shift(hl, 1, 1)
+        sh = inner & ~shift(inner, -1, -1)         # tepi membelakangi cahaya (kanan-bawah)
+        self.fill(m, pal[0])
+        self.fill(inner, pal[2])
+        self.fill(sh, pal[1])
+        self.fill(hl, pal[3])
+        self.fill(hl2, pal[4])
+        if speckle > 0:
+            ys, xs = np.nonzero(inner & ~hl & ~sh)
+            for y, x in zip(ys, xs):
+                r = rng.random()
+                if r < speckle:
+                    self.a[y, x, :3] = pal[1]
+                elif r < speckle * 1.6:
+                    self.a[y, x, :3] = pal[3]
+        if not outline:
+            self.fill(m & ~inner, pal[2])
+
+    def px(self, x, y, col, a=255):
+        if 0 <= x < self.w and 0 <= y < self.h:
+            self.a[y, x] = (*col, a)
+
+    def line(self, p0, p1, col, th=1):
+        m = self.mask(lambda d: d.line([p0, p1], fill=255, width=th))
+        self.fill(m, col)
+
+    def paste(self, im, x, y):
+        im = np.array(im.convert("RGBA"))
+        h, w = im.shape[:2]
+        for yy in range(h):
+            for xx in range(w):
+                if im[yy, xx, 3] > 0 and 0 <= x + xx < self.w and 0 <= y + yy < self.h:
+                    self.a[y + yy, x + xx] = im[yy, xx]
+
+    def img(self):
+        return Image.fromarray(self.a, "RGBA")
+
+    def save(self, folder, name):
+        self.img().save(os.path.join(folder, name))
+
+
+def erode(m):
+    p = np.pad(m, 1)
+    return m & p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:]
+
+
+def shift(m, dx, dy):
+    out = np.zeros_like(m)
+    h, w = m.shape
+    xs, xd = (slice(0, w - dx), slice(dx, w)) if dx >= 0 else (slice(-dx, w), slice(0, w + dx))
+    ys, yd = (slice(0, h - dy), slice(dy, h)) if dy >= 0 else (slice(-dy, h), slice(0, h + dy))
+    out[yd, xd] = m[ys, xs]
+    return out
+
+
+def blob(cv, cx, cy, rx, ry, pal, seed, jitter=0.35, n=9):
+    rng = random.Random(seed)
+    pts = []
+    for i in range(n):
+        ang = i / n * 6.2832
+        k = 1.0 - jitter * rng.random()
+        pts.append((cx + np.cos(ang) * rx * k, cy + np.sin(ang) * ry * k))
+    m = cv.poly_mask(pts)
+    cv.shaded(m, pal, seed)
+    return m
+
+
+# ------------------------------------------------------------------ alat bantu
+def crowbar():
+    c = Cv(32, 32)
+    # batang baja miring
+    c.shaded(c.poly_mask([(7, 27), (9, 29), (26, 12), (24, 10)]), STEEL, 1)
+    # kait di ujung atas
+    c.shaded(c.poly_mask([(24, 10), (26, 12), (29, 9), (28, 5), (24, 4), (23, 6), (26, 7)]), STEEL, 2)
+    # ujung pipih bawah
+    c.shaded(c.poly_mask([(5, 25), (9, 29), (4, 30), (3, 27)]), STEEL, 3)
+    # pita merah
+    c.shaded(c.poly_mask([(14, 22), (16, 24), (19, 21), (17, 19)]), RED, 4, 0)
+    return c
+
+
+def jack():
+    c = Cv(32, 32)
+    c.shaded(c.rect_mask(6, 26, 20, 5), STEEL, 5)                      # alas
+    c.shaded(c.poly_mask([(9, 26), (23, 26), (21, 11), (11, 11)]), RED, 6)  # tabung
+    c.shaded(c.rect_mask(13, 6, 6, 6), STEEL, 7)                       # batang naik
+    c.shaded(c.rect_mask(9, 3, 14, 4), STEEL, 8)                       # tatakan
+    c.shaded(c.rect_mask(11, 15, 10, 2), STEEL, 9, 0)                  # pita
+    c.shaded(c.poly_mask([(22, 22), (30, 14), (31, 16), (24, 24)]), STEEL, 10)  # tuas
+    return c
+
+
+def plank():
+    c = Cv(40, 12)
+    m = c.rect_mask(0, 2, 40, 8)
+    c.shaded(m, WOOD, 11, 0.02)
+    for x in range(3, 38, 6):
+        c.px(x, 5, WOOD[1])
+        c.px(x + 1, 6, WOOD[1])
+    for x in (4, 35):
+        c.px(x, 4, STEEL[3])
+        c.px(x, 7, STEEL[3])
+    c.px(0, 2, (0, 0, 0), 0)
+    return c
+
+
+def beam_fallen():
+    c = Cv(72, 28)
+    m = c.poly_mask([(2, 16), (6, 8), (66, 6), (70, 14), (68, 24), (4, 26)])
+    c.shaded(m, CONC, 12)
+    # tulangan besi menyembul
+    for (x, y, dx, dy) in [(66, 10, 5, -3), (67, 17, 4, 1), (3, 14, -3, -2), (4, 21, -2, 3)]:
+        c.line((x, y), (x + dx, y + dy), RUST[2], 1)
+        c.px(x + dx, y + dy, RUST[4])
+    for x in range(14, 62, 12):
+        c.line((x, 8), (x + 3, 24), CONC[1], 1)
+    return c
+
+
+def slab():
+    c = Cv(64, 20)
+    m = c.poly_mask([(0, 5), (4, 1), (60, 0), (63, 6), (62, 17), (58, 19), (3, 19), (0, 14)])
+    c.shaded(m, CONC, 13)
+    c.line((20, 2), (26, 9), CONC[1])
+    c.line((26, 9), (24, 17), CONC[1])
+    c.line((44, 1), (40, 8), CONC[1])
+    return c
+
+
+def slab_tall():
+    c = Cv(32, 48)
+    m = c.poly_mask([(3, 47), (1, 20), (6, 6), (14, 1), (24, 3), (30, 14), (29, 47)])
+    c.shaded(m, CONC, 14)
+    for (x, y, dx, dy) in [(10, 3, -2, -4), (20, 4, 3, -4)]:
+        c.line((x, y), (x + dx, y + dy), RUST[2])
+        c.px(x + dx, y + dy, RUST[4])
+    c.line((12, 10), (17, 22), CONC[1])
+    c.line((17, 22), (13, 34), CONC[1])
+    c.line((22, 18), (26, 30), CONC[1])
+    return c
+
+
+def rubble(k):
+    sizes = [(32, 24), (32, 30), (32, 18)]
+    w, h = sizes[k]
+    c = Cv(w, h)
+    rng = random.Random(40 + k)
+    n = [5, 7, 4][k]
+    for i in range(n):
+        rx = rng.randint(4, 8)
+        ry = rng.randint(3, 6)
+        cx = rng.randint(rx + 1, w - rx - 2)
+        cy = h - ry - 1 - (rng.randint(0, h // 2 - 2) if i > n // 2 else 0)
+        blob(c, cx, cy, rx, ry, ROCK if i % 2 else CONC, 50 + k * 10 + i)
+    # besi tulangan
+    c.line((w // 2, h - 8), (w // 2 + 6, h - 14 - k * 3), RUST[2])
+    return c
+
+
+def falling_rock():
+    c = Cv(64, 16)
+    for i in range(4):
+        sub = Cv(16, 16)
+        blob(sub, 8, 8, 5 + (i % 2), 5, ROCK if i % 2 else CONC, 70 + i, 0.3, 8)
+        c.paste(sub.img(), i * 16, 0)
+    return c
+
+
+def ground_tile():
+    c = Cv(32, 32)
+    rng = random.Random(80)
+    c.a[:, :, :3] = DIRT[2]
+    c.a[:, :, 3] = 255
+    for y in range(32):
+        for x in range(32):
+            r = rng.random()
+            if r < 0.10:
+                c.a[y, x, :3] = DIRT[1]
+            elif r < 0.17:
+                c.a[y, x, :3] = DIRT[3]
+    for (x, y) in [(5, 18), (19, 24), (26, 14), (11, 27)]:
+        blob(c, x, y, 3, 2, ROCK, x * 7 + y, 0.2, 7)
+    # rumput
+    c.a[0:6, :, :3] = GREEN[2]
+    for x in range(32):
+        d = 4 + (rng.random() < 0.5) + (x % 5 == 0)
+        c.a[d:d + 2, x, :3] = GREEN[1] if d > 4 else GREEN[2]
+        if rng.random() < 0.4:
+            c.a[0, x, :3] = GREEN[4]
+        elif rng.random() < 0.4:
+            c.a[1, x, :3] = GREEN[3]
+    c.a[0:1, :, :3] = np.where(c.a[0:1, :, :3] == GREEN[2], GREEN[3], c.a[0:1, :, :3])
+    c.a[6:8, :, :3] = DIRT[1]
+    return c
+
+
+def ground_broken():
+    c = ground_tile()
+    # tepi runtuh miring + retakan
+    for x in range(32):
+        cut = int(4 + x * 0.7)
+        c.a[cut:, x, 3] = 0
+    m = c.a[:, :, 3] > 0
+    edge = m & ~erode(m)
+    c.a[edge, :3] = DIRT[0]
+    return c
+
+
+def ceiling_chunk(k):
+    sizes = [(40, 24), (28, 20), (20, 16)]
+    w, h = sizes[k]
+    c = Cv(w, h)
+    m = c.poly_mask([(1, h - 6), (4, 3), (w - 6, 1), (w - 1, h // 2), (w - 4, h - 2), (5, h - 1)])
+    c.shaded(m, CONC, 90 + k)
+    c.line((w // 3, 2), (w // 3 + 3, h - 4), CONC[1])
+    c.line((w - 8, h - 3), (w - 6, h // 2), RUST[2])
+    return c
+
+
+def tent():
+    c = Cv(96, 64)
+    m = c.poly_mask([(4, 62), (48, 6), (92, 62)])
+    c.shaded(m, ORANGE, 100, 0.03)
+    # kain putih berstrip
+    c.shaded(c.poly_mask([(30, 62), (48, 30), (66, 62)]), CANVAS, 101, 0)
+    c.shaded(c.poly_mask([(40, 62), (48, 46), (56, 62)]), NAVY, 102, 0)      # pintu tenda gelap
+    for x in range(14, 84, 14):
+        c.line((x, 60), (min(48, x + 14) if x < 48 else max(48, x - 14), 20 if x < 48 else 20), ORANGE[1])
+    c.line((48, 6), (48, 0), STEEL[1], 2)
+    c.shaded(c.rect_mask(38, 20, 20, 7), RED, 103, 0)                             # palang
+    c.px(48, 23, (255, 255, 255))
+    c.px(47, 23, (255, 255, 255))
+    c.px(49, 23, (255, 255, 255))
+    c.px(48, 22, (255, 255, 255))
+    c.px(48, 24, (255, 255, 255))
+    return c
+
+
+def flag():
+    c = Cv(16, 48)
+    c.shaded(c.rect_mask(2, 2, 2, 46), STEEL, 104, 0)
+    c.shaded(c.poly_mask([(4, 4), (15, 6), (14, 14), (4, 16)]), RED, 105, 0)
+    c.px(9, 9, (255, 255, 255))
+    c.px(8, 10, (255, 255, 255))
+    c.px(10, 10, (255, 255, 255))
+    c.px(9, 11, (255, 255, 255))
+    return c
+
+
+def stretcher():
+    c = Cv(40, 14)
+    c.shaded(c.rect_mask(1, 5, 38, 5), ORANGE, 106, 0)
+    c.shaded(c.rect_mask(0, 3, 40, 2), STEEL, 107, 0)
+    for x in (4, 34):
+        c.shaded(c.rect_mask(x, 9, 2, 5), STEEL, 108, 0)
+    return c
+
+
+def sign_evac():
+    c = Cv(32, 32)
+    c.shaded(c.rect_mask(14, 14, 3, 18), STEEL, 109, 0)
+    c.shaded(c.rect_mask(2, 1, 28, 15), GREEN, 110, 0.02)
+    c.fill(c.rect_mask(4, 3, 24, 11), GREEN[2])
+    # panah putih
+    for (x, y) in [(8, 8), (9, 8), (10, 8), (11, 8), (12, 8), (13, 8), (14, 8), (15, 8), (16, 8), (17, 8),
+                   (10, 6), (9, 7), (9, 9), (10, 10), (11, 5), (11, 11)]:
+        c.px(x, y, (255, 255, 255))
+    for (x, y) in [(21, 5), (22, 5), (21, 6), (21, 7), (22, 7), (21, 8), (21, 9), (21, 10), (22, 10), (23, 5), (24, 5)]:
+        c.px(x, y, (255, 255, 255))
+    return c
+
+
+def radio():
+    c = Cv(32, 24)
+    c.shaded(c.rect_mask(2, 8, 28, 15), NAVY, 111)
+    c.line((24, 8), (28, 1), STEEL[3])
+    c.shaded(c.rect_mask(5, 11, 12, 9), STEEL, 112, 0)
+    for y in (13, 15, 17):
+        c.line((7, y), (14, y), STEEL[0])
+    c.px(22, 13, (255, 90, 70))
+    c.px(23, 13, (255, 90, 70))
+    c.px(22, 17, (120, 255, 150))
+    c.px(23, 17, (120, 255, 150))
+    return c
+
+
+def star(full):
+    c = Cv(32, 32)
+    pts = []
+    for i in range(10):
+        r = 14 if i % 2 == 0 else 6
+        ang = -1.5708 + i * 0.6283
+        pts.append((16 + r * np.cos(ang), 17 + r * np.sin(ang)))
+    m = c.poly_mask(pts)
+    if full:
+        c.shaded(m, ramp("5a3a00", "c48a0a", "ffc42e", "ffe070", "fff5b8"), 120, 0.0)
+    else:
+        c.shaded(m, ramp("1f232d", "3a4150", "566074", "6e7a90", "8794ac"), 121, 0.0)
+    return c
+
+
+def school_wall(ruined):
+    c = Cv(64, 96)
+    m = c.rect_mask(0, 8, 64, 88)
+    c.shaded(m, ramp("4a3b33", "a88b6a", "d8c19c", "efdcb8", "fff2d6"), 130, 0.02, False)
+    c.fill(c.rect_mask(0, 0, 64, 8), (122, 80, 56))
+    c.fill(c.rect_mask(0, 8, 64, 2), (90, 58, 40))
+    for x in (10, 38):
+        c.shaded(c.rect_mask(x, 24, 16, 24), SKY, 131 + x)
+        c.fill(c.rect_mask(x, 35, 16, 2), (126, 90, 60))
+        c.fill(c.rect_mask(x + 7, 24, 2, 24), (126, 90, 60))
+    c.fill(c.rect_mask(0, 86, 64, 10), (122, 100, 80))
     if ruined:
-        d.polygon([(0,0),(63,0),(63,14),(44,24),(50,40),(30,48),(34,60),(14,64),(0,50)], fill=(0,0,0,0))
-        d.line([(44,24),(50,40),(30,48),(34,60),(14,64)], fill=C('2a2330'), width=1)
-        d.line([(10,70),(24,88)], fill=C('2a2330')); d.line([(52,60),(58,92)], fill=C('2a2330'))
-        d.rectangle((6,52,27,80), fill=C('241e2c')) if False else None
-    return outline(im)
-save(facade(False),'school_wall.png'); save(facade(True),'school_wall_ruined.png')
-# sun/sky not needed. Done.
-print('ok', len(os.listdir(OUT)))
+        for x in range(64):
+            cut = int(12 + 18 * abs(np.sin(x * 0.19)) + (x % 7 == 0) * 4)
+            c.a[0:cut, x, 3] = 0
+        c.line((30, 20), (36, 40), CONC[0])
+        c.line((36, 40), (32, 60), CONC[0])
+        c.line((32, 60), (38, 80), CONC[0])
+        c.shaded(c.ellipse_mask(40, 84, 62, 95), CONC, 140)
+        for (cx, cy, r) in ((6, 90, 5), (22, 92, 4)):
+            blob(c, cx, cy, r + 2, r, ROCK, cx, 0.3, 8)
+    return c
+
+
+# ------------------------------------------------------------------ interior (dipotong dari atlas)
+def crop(atlas, box, trim=True):
+    im = Image.open(os.path.join(SRC, atlas)).convert("RGBA").crop(box)
+    if trim:
+        bb = im.getbbox()
+        if bb:
+            im = im.crop(bb)
+    return im
+
+
+def save_img(im, name, folder=INT):
+    im.save(os.path.join(folder, name))
+
+
+def scale_n(im, n):
+    return im.resize((im.width * n, im.height * n), Image.NEAREST)
+
+
+def build_interior():
+    C, R = "Classrooms.png", "corridor school.png"
+    # --- sprite perabot (koordinat atlas)
+    save_img(crop(R, (2, 8, 26, 48)), "vending_red.png")
+    save_img(crop(R, (2, 56, 26, 96)), "vending_blue.png")
+    save_img(crop(R, (32, 20, 48, 27)), "sign_exit.png")
+    save_img(crop(R, (50, 16, 61, 31)), "extinguisher.png")
+    save_img(crop(R, (64, 9, 80, 48)), "locker_orange.png")
+    save_img(crop(R, (80, 9, 96, 48)), "locker_yellow.png")
+    save_img(crop(R, (160, 9, 176, 48)), "locker_gray.png")
+    save_img(crop(R, (32, 57, 64, 96)), "locker_gray4.png")
+    save_img(crop(R, (102, 6, 112, 48)), "pillar.png")
+    save_img(crop(C, (224, 13, 288, 32)), "desk.png")
+    save_img(crop(C, (224, 60, 256, 80)), "desk_broken.png")
+    save_img(crop(C, (320, 61, 336, 80)), "desk_small.png")
+    save_img(crop(C, (96, 103, 160, 128)), "teacher_desk_a.png")
+    save_img(crop(C, (160, 103, 192, 128)), "teacher_desk_b.png")
+    save_img(crop(C, (224, 118, 240, 143)), "chair_front.png")
+    save_img(crop(C, (256, 118, 272, 143)), "chair_side.png")
+    save_img(crop(C, (96, 64, 128, 96)), "poster_map.png")
+    save_img(crop(C, (320, 144, 352, 191)), "bookshelf.png")
+    save_img(crop(C, (117, 203, 153, 240)), "whiteboard.png")
+
+    # papan tulis hijau: tutup kiri/kanan + bagian tengah diulang -> 96x48
+    bd = crop(C, (176, 144, 224, 192))
+    bd = bd.crop(bd.getbbox())
+    w, h = bd.size
+    out = Image.new("RGBA", (96, h), (0, 0, 0, 0))
+    cap = 8
+    out.paste(bd.crop((0, 0, cap, h)), (0, 0))
+    out.paste(bd.crop((w - cap, 0, w, h)), (96 - cap, 0))
+    mid = bd.crop((cap, 0, w - cap, h))
+    x = cap
+    while x < 96 - cap:
+        out.paste(mid.crop((0, 0, min(mid.width, 96 - cap - x), h)), (x, 0))
+        x += mid.width
+    save_img(out, "blackboard.png")
+
+    # rak buku roboh (diputar 90 derajat)
+    save_img(crop(C, (320, 144, 352, 191)).rotate(90, expand=True), "bookshelf_fallen.png")
+
+    # jendela dengan kaca
+    win = crop(C, (0, 96, 48, 144), False)
+    cv = Cv(win.width, win.height)
+    cv.paste(win, 0, 0)
+    inner = (cv.a[:, :, 3] == 0)
+    ys, xs = np.nonzero(inner)
+    # isi hanya lubang bagian dalam (bukan di luar bingkai)
+    lo_x, hi_x = 6, win.width - 7
+    lo_y, hi_y = 6, win.height - 7
+    for y, x in zip(ys, xs):
+        if lo_x <= x <= hi_x and lo_y <= y <= hi_y:
+            t = (y - lo_y) / max(1, hi_y - lo_y)
+            col = tuple(int(SKY[3][i] * (1 - t) + SKY[2][i] * t) for i in range(3))
+            cv.a[y, x] = (*col, 255)
+    cv.fill(cv.rect_mask(win.width // 2 - 1, lo_y, 2, hi_y - lo_y + 1), WOOD[2])
+    cv.fill(cv.rect_mask(lo_x, win.height // 2 - 1, hi_x - lo_x + 1, 2), WOOD[2])
+    cv.px(lo_x + 3, lo_y + 3, (255, 255, 255))
+    cv.px(lo_x + 4, lo_y + 3, (255, 255, 255))
+    save_img(cv.img(), "window.png")
+
+    # --- tekstur dinding & lantai (tile)
+    atl = Image.open(os.path.join(SRC, C)).convert("RGBA")
+    for nm, x0 in (("wall_kelas.png", 0), ("wall_mint.png", 48)):
+        top = atl.crop((x0, 0, x0 + 48, 40))
+        w = Image.new("RGBA", (48, 112), (0, 0, 0, 0))
+        w.paste(top, (0, 0)); w.paste(top, (0, 40))
+        w.paste(atl.crop((x0, 40, x0 + 48, 48)), (0, 80))
+        w.paste(atl.crop((48, 52, 96, 76)), (0, 88))
+        w.save(os.path.join(INT, nm))
+    atl.crop((0, 52, 48, 76)).save(os.path.join(INT, "floor_wood.png"))
+
+    # lorong: abu-abu kebiruan + list bawah (dipotong dari panel loker polos)
+    panel = Image.open(os.path.join(SRC, R)).convert("RGBA").crop((176, 12, 192, 48))
+    pc = Cv(16, 112)
+    base_col = tuple(int(v) for v in np.array(panel)[20, 8, :3])
+    pc.a[:, :, :3] = base_col
+    pc.a[:, :, 3] = 255
+    pc.paste(panel, 0, 76)
+    for y in range(72):
+        t = y / 72.0
+        pc.a[y, :, :3] = [int(base_col[i] * (0.93 + 0.07 * t)) for i in range(3)]
+    pc.save(INT, "wall_lorong.png")
+    # lantai ubin lorong 32x24
+    fl = Cv(32, 24)
+    for y in range(24):
+        for x in range(32):
+            chk = ((x // 16) + (y // 12)) % 2
+            fl.a[y, x] = (*((168, 176, 188) if chk else (150, 160, 174)), 255)
+    for x in range(32):
+        fl.a[0, x, :3] = (205, 212, 224)
+        fl.a[11, x, :3] = (120, 130, 148)
+        fl.a[23, x, :3] = (120, 130, 148)
+    for y in range(24):
+        fl.a[y, 0, :3] = (120, 130, 148)
+        fl.a[y, 16, :3] = (120, 130, 148)
+    fl.save(INT, "floor_lorong.png")
+    # pelat beton lantai 2 / atap, 64x14
+    sl = Cv(64, 14)
+    sl.a[:, :, :3] = CONC[2]
+    sl.a[:, :, 3] = 255
+    sl.a[0:2, :, :3] = CONC[4]
+    sl.a[2:3, :, :3] = CONC[3]
+    sl.a[11:14, :, :3] = CONC[1]
+    sl.a[13:14, :, :3] = CONC[0]
+    rng = random.Random(7)
+    for _ in range(40):
+        sl.a[rng.randint(3, 10), rng.randint(0, 63), :3] = CONC[1 if rng.random() < .5 else 3]
+    sl.save(INT, "slab_floor.png")
+    # dinding partisi (plester + retak), 16x56
+    pt = Cv(16, 56)
+    pt.a[:, :, :3] = (186, 168, 140)
+    pt.a[:, :, 3] = 255
+    pt.a[:, 0, :3] = (120, 100, 80)
+    pt.a[:, 15, :3] = (120, 100, 80)
+    pt.a[0:3, :, :3] = (110, 84, 60)
+    pt.save(INT, "partition.png")
+
+
+def build_doors_and_props():
+    # pintu kelas (macet) 2 frame @ 24x48: tertutup | terbuka/rusak
+    d = Cv(48, 48)
+    for f in range(2):
+        s = Cv(24, 48)
+        if f == 0:
+            s.shaded(s.rect_mask(0, 0, 24, 48), WOOD, 150 + f, 0.04)
+            s.shaded(s.rect_mask(4, 5, 16, 16), WOOD, 152, 0.02)
+            s.shaded(s.rect_mask(4, 26, 16, 18), WOOD, 153, 0.02)
+            s.shaded(s.rect_mask(15, 24, 4, 3), STEEL, 154, 0)
+            s.line((6, 12), (18, 3), WOOD[0])      # retak / macet
+        else:
+            s.shaded(s.poly_mask([(0, 0), (3, 2), (4, 46), (0, 47)]), WOOD, 155, 0.02)
+            s.fill(s.rect_mask(5, 0, 19, 48), (20, 18, 28), 180)
+            s.shaded(s.poly_mask([(10, 46), (22, 44), (23, 47), (9, 47)]), CONC, 156)
+        d.paste(s.img(), f * 24, 0)
+    d.save(OUT, "door_stuck.png")
+
+    # tempat tidur UKS 48x20
+    b = Cv(48, 20)
+    b.shaded(b.rect_mask(0, 8, 48, 7), CANVAS, 160, 0.01)
+    b.shaded(b.rect_mask(2, 5, 12, 4), CANVAS, 161, 0)
+    b.shaded(b.rect_mask(0, 14, 48, 2), STEEL, 162, 0)
+    for x in (2, 44):
+        b.shaded(b.rect_mask(x, 15, 2, 5), STEEL, 163, 0)
+    b.fill(b.rect_mask(30, 8, 17, 3), RED[2])
+    b.save(INT, "bed_uks.png")
+
+    # lemari P3K 24x34
+    k = Cv(24, 34)
+    k.shaded(k.rect_mask(0, 0, 24, 34), CANVAS, 164, 0.01)
+    k.fill(k.rect_mask(2, 2, 20, 30), CANVAS[3])
+    k.fill(k.rect_mask(10, 8, 4, 14), RED[2])
+    k.fill(k.rect_mask(5, 13, 14, 4), RED[2])
+    k.save(INT, "first_aid.png")
+
+    # lampu gantung rusak (kabel) 12x24
+    l = Cv(12, 24)
+    l.line((6, 0), (6, 12), STEEL[1])
+    l.shaded(l.rect_mask(1, 12, 10, 4), STEEL, 165, 0)
+    l.fill(l.rect_mask(2, 16, 8, 2), (255, 232, 140))
+    l.save(INT, "lamp_hang.png")
+
+
+def main():
+    items = {
+        "crowbar.png": crowbar, "jack.png": jack, "plank.png": plank, "beam_fallen.png": beam_fallen,
+        "slab.png": slab, "slab_tall.png": slab_tall,
+        "rubble_0.png": lambda: rubble(0), "rubble_1.png": lambda: rubble(1), "rubble_2.png": lambda: rubble(2),
+        "falling_rock.png": falling_rock, "ground_tile.png": ground_tile, "ground_broken.png": ground_broken,
+        "ceiling_chunk_0.png": lambda: ceiling_chunk(0), "ceiling_chunk_1.png": lambda: ceiling_chunk(1),
+        "ceiling_chunk_2.png": lambda: ceiling_chunk(2), "tent.png": tent, "flag.png": flag,
+        "stretcher.png": stretcher, "sign_evac.png": sign_evac, "radio.png": radio,
+        "star_full.png": lambda: star(True), "star_empty.png": lambda: star(False),
+        "school_wall.png": lambda: school_wall(False), "school_wall_ruined.png": lambda: school_wall(True),
+    }
+    for name, fn in items.items():
+        fn().save(OUT, name)
+    build_interior()
+    build_doors_and_props()
+    # ikon nyawa pemain SAR
+    sar = os.path.join(OUT, "sar", "SarIdle.png")
+    if os.path.exists(sar):
+        Image.open(sar).convert("RGBA").crop((0, 0, 32, 32)).save(os.path.join(OUT, "sar", "sar_icon.png"))
+    print("selesai ->", OUT)
+
+
+if __name__ == "__main__":
+    main()

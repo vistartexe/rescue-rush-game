@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/rescue_rush_npc_sheet.png" id="1_rescue_r"]
+[ext_resource type="Script" path="res://scripts/level_2/l2_victim.gd" id="2_l2_victi"]
+
+[sub_resource type="AtlasTexture" id="V0"]
+atlas = ExtResource("1_rescue_r")
+region = Rect2(160, 40, 40, 40)
+
+[sub_resource type="AtlasTexture" id="V1"]
+atlas = ExtResource("1_rescue_r")
+region = Rect2(200, 40, 40, 40)
+
+[sub_resource type="AtlasTexture" id="V2"]
+atlas = ExtResource("1_rescue_r")
+region = Rect2(0, 40, 40, 40)
+
+[sub_resource type="AtlasTexture" id="V3"]
+atlas = ExtResource("1_rescue_r")
+region = Rect2(40, 40, 40, 40)
+
+[sub_resource type="SpriteFrames" id="SF_v"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("V0")
+}, {
+"duration": 1.0,
+"texture": SubResource("V1")
+}],
+"loop": true,
+"name": &"faint",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("V2")
+}, {
+"duration": 1.0,
+"texture": SubResource("V3")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 2.0
+}]
+
+[sub_resource type="RectangleShape2D" id="Rect_3_34x16"]
+size = Vector2(34, 16)
+
+[node name="Korban" type="Area2D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("2_l2_victi")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SF_v")
+animation = &"faint"
+centered = false
+offset = Vector2(-20, -39)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -8)
+shape = SubResource("Rect_3_34x16")

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://booycp3jw7em1"]
+
+[ext_resource type="Texture2D" uid="uid://bqbuiwc54kk3d" path="res://assets/sierrassets furniture pack/furniture/individual sprites/part-Slice 14.png" id="1_8cdue"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5bdln"]
+size = Vector2(12, 13)
+
+[node name="potbunga" type="Node2D" unique_id=2053588357]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2046248845]
+position = Vector2(1.1920929e-07, -0.99999976)
+scale = Vector2(1, 0.8333334)
+texture = ExtResource("1_8cdue")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=74117580]
+shape = SubResource("RectangleShape2D_5bdln")

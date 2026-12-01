@@ -184,14 +184,12 @@ func _spawn_tree(parent: Node, pos: Vector2, sc: float, z_idx: int = 0, flip: bo
 	return tree_node
 
 func _spawn_trees_around_house(parent: Node) -> void:
-	# Deretan pohon di sisi kiri & kanan rumah (sekitar HX = 572, lebar rumah = 384)
 	_spawn_tree(parent, Vector2(65, GROUND - 4), 2.4, 0, false, 0)
 	_spawn_tree(parent, Vector2(145, GROUND - 2), 2.9, 1, true, 2)
 	_spawn_tree(parent, Vector2(235, GROUND - 5), 2.2, 0, false, 4)
 	_spawn_tree(parent, Vector2(455, GROUND - 4), 2.5, 0, true, 1)
 	_spawn_tree(parent, Vector2(525, GROUND - 2), 2.8, 1, false, 3)
 
-	# Sisi kanan rumah
 	_spawn_tree(parent, Vector2(935, GROUND - 4), 2.6, 0, false, 2)
 	_spawn_tree(parent, Vector2(1005, GROUND - 2), 3.0, 1, true, 5)
 	_spawn_tree(parent, Vector2(1075, GROUND - 5), 2.3, 0, false, 1)
@@ -277,7 +275,6 @@ func _build_curtains(win_pos: Vector2, win_size: Vector2, parent: Node) -> void:
 	var rod_x := win_pos.x - 10.0
 	var rod_w := win_size.x + 20.0
 
-	# Batang gorden kayu gelap + ujung finial
 	_rect_on(c, Vector2(rod_x, rod_y), Vector2(rod_w, 6.0), Color("3d261c"))
 	_rect_on(c, Vector2(rod_x - 4.0, rod_y - 2.0), Vector2(6.0, 10.0), Color("c48a47"))
 	_rect_on(c, Vector2(rod_x + rod_w - 2.0, rod_y - 2.0), Vector2(6.0, 10.0), Color("c48a47"))
@@ -287,7 +284,6 @@ func _build_curtains(win_pos: Vector2, win_size: Vector2, parent: Node) -> void:
 	var fold_w := 8.0
 	var cols := [Color("6b221e"), Color("8f322c"), Color("a83c35"), Color("8f322c"), Color("591b18"), Color("782823")]
 
-	# Panel gorden kiri
 	var left_x := win_pos.x - 4.0
 	for i in range(int(panel_w / fold_w)):
 		var fx := left_x + i * fold_w
@@ -295,10 +291,8 @@ func _build_curtains(win_pos: Vector2, win_size: Vector2, parent: Node) -> void:
 		_rect_on(c, Vector2(fx, rod_y + 5.0), Vector2(fold_w, fh), cols[i % cols.size()])
 		_rect_on(c, Vector2(fx + 1.0, rod_y + 5.0), Vector2(2.0, fh), Color("c4544c"))
 
-	# Tali pengikat (tieback) kiri
 	_rect_on(c, Vector2(left_x - 2.0, win_pos.y + 88.0), Vector2(panel_w + 4.0, 6.0), Color("c48a47"))
 
-	# Panel gorden kanan
 	var right_x := win_pos.x + win_size.x - panel_w + 4.0
 	for i in range(int(panel_w / fold_w)):
 		var fx := right_x + i * fold_w
@@ -306,7 +300,6 @@ func _build_curtains(win_pos: Vector2, win_size: Vector2, parent: Node) -> void:
 		_rect_on(c, Vector2(fx, rod_y + 5.0), Vector2(fold_w, fh), cols[(i + 2) % cols.size()])
 		_rect_on(c, Vector2(fx + 1.0, rod_y + 5.0), Vector2(2.0, fh), Color("c4544c"))
 
-	# Tali pengikat (tieback) kanan
 	_rect_on(c, Vector2(right_x - 2.0, win_pos.y + 88.0), Vector2(panel_w + 4.0, 6.0), Color("c48a47"))
 
 func _rect_on(parent: Node, pos: Vector2, size: Vector2, col: Color) -> void:
@@ -320,21 +313,17 @@ func _build_interior_bg() -> void:
 	interior_layer = Node2D.new()
 	world.add_child(interior_layer)
 
-	# Dinding ruang tamu & panel kayu bawah
 	_rect(Vector2(0, 0), Vector2(960, GROUND), Color("b59a78"), interior_layer)
 	_rect(Vector2(0, 315), Vector2(960, GROUND - 315), Color("9c805e"), interior_layer)
 	_rect(Vector2(0, 310), Vector2(960, 7), Color("6a4a38"), interior_layer)
 
-	# Plafon & bingkai dinding kiri-kanan ruangan
 	_rect(Vector2(0, 0), Vector2(960, 44), Color("4a3328"), interior_layer)
 	_rect(Vector2(0, 0), Vector2(26, 540), Color("4a3328"), interior_layer)
 	_rect(Vector2(934, 0), Vector2(26, 540), Color("4a3328"), interior_layer)
 
-	# Lantai kayu dalam rumah
 	_rect(Vector2(0, GROUND - 6), Vector2(960, 80), Color("6a4a38"), interior_layer)
 	_rect(Vector2(0, GROUND - 6), Vector2(960, 6), Color("876047"), interior_layer)
 
-	# Jendela ruang tamu (langit malam di luar) + gorden
 	var win_pos := Vector2(632, 122)
 	var win_size := Vector2(168, 148)
 	_rect(win_pos, win_size, Color("4a3328"), interior_layer)
@@ -345,22 +334,13 @@ func _build_interior_bg() -> void:
 	_rect(Vector2(640, 193), Vector2(152, 6), Color("4a3328"), interior_layer)
 	_build_curtains(win_pos, win_size, interior_layer)
 
-	# Pintu dari part-Slice 306.png menempel sampai lantai di sisi kiri
 	_place_slice(SLICE_DOOR, Vector2(96, GROUND - 155), 134.0, 1, true, false, interior_layer)
-
-	# Rak buku dari Slice 113.png di dekat pintu
 	_place_slice(SLICE_BOOKSHELF, Vector2(200, GROUND - 140), 112.0, 1, true, false, interior_layer)
-
-	# Lukisan dari part-Slice 371.png & 373.png diperbesar sedikit di dinding
 	_place_slice(SLICE_PAINTING, Vector2(360, 155), 76.0, 1, false, false, interior_layer)
 	_place_slice(SLICE_PAINTING_ALT, Vector2(480, 155), 76.0, 1, false, false, interior_layer)
-
-	# Sofa (part-Slice 49.png), piano (part-Slice 282.png), & meja (part-Slice 230.png)
 	_place_slice(SLICE_SOFA, Vector2(480, GROUND - 100), 68.0, 1, true, false, interior_layer)
 	_place_slice(SLICE_PIANO, Vector2(750, GROUND - 120), 82.0, 1, true, false, interior_layer)
 	_place_slice(SLICE_TABLE, Vector2(480, GROUND - 30), 66.0, 1, true, false, interior_layer)
-
-	# Properti tambahan (2 kursi untuk Slice 46.png)
 	_place_slice(SLICE_EXTRA_46, Vector2(580, GROUND - 100), 68.0, 1, true, false, interior_layer)
 	_place_slice(SLICE_EXTRA_46, Vector2(380, GROUND - 100), 68.0, 1, true, false, interior_layer)
 
@@ -369,7 +349,6 @@ func _build_intro_exterior_pov() -> void:
 	exterior_bg.visible = false
 	world.add_child(exterior_bg)
 
-	# Langit malam & halaman depan rumah tetangga
 	_rect(Vector2(0, 0), Vector2(960, 540), Color("14182e"), exterior_bg)
 	_rect(Vector2(60, 40), Vector2(4, 4), Color(1, 1, 0.85, 0.75), exterior_bg)
 	_rect(Vector2(180, 75), Vector2(4, 4), Color(1, 1, 0.85, 0.6), exterior_bg)
@@ -406,7 +385,6 @@ func _build_intro_exterior_pov() -> void:
 			if f.sprite_frames.has_animation("burn"):
 				f.play("burn")
 
-	# Dua karakter tetangga awalnya tidak ada; muncul berjalan masuk saat POV luar aktif
 	tetangga = _anim(NPC_SHEET, 40, [
 		["idle", 2, 0, 2, 2.0],
 		["panic", 2, 2, 2, 6.0],
@@ -438,26 +416,22 @@ func _build_station_bg() -> void:
 	station_bg.visible = false
 	world.add_child(station_bg)
 
-	# Dinding & lantai pos pemadam kebakaran
 	_rect(Vector2(0, 0), Vector2(960, GROUND), Color("1e293b"), station_bg)
 	_rect(Vector2(0, 310), Vector2(960, GROUND - 310), Color("334155"), station_bg)
 	_rect(Vector2(0, 304), Vector2(960, 6), Color("dc2626"), station_bg)
 	_rect(Vector2(0, GROUND - 6), Vector2(960, 80), Color("0f172a"), station_bg)
 
-	# 1. Loker Perlengkapan Pemadam di sisi kiri (x: 24..120)
 	_rect(Vector2(24, GROUND - 182), Vector2(96, 176), Color("7f1d1d"), station_bg)
 	for i in range(2):
 		var lx := 28.0 + i * 46.0
 		_rect(Vector2(lx, GROUND - 178), Vector2(42, 168), Color("b91c1c"), station_bg)
 		_rect(Vector2(lx + 4, GROUND - 174), Vector2(34, 66), Color("991b1b"), station_bg)
-		# Helm kuning & kisi ventilasi loker
 		_rect(Vector2(lx + 11, GROUND - 134), Vector2(20, 10), Color("facc15"), station_bg)
 		_rect(Vector2(lx + 8, GROUND - 124), Vector2(26, 4), Color("eab308"), station_bg)
 		for vy in range(3):
 			_rect(Vector2(lx + 10, GROUND - 96 + vy * 7), Vector2(22, 3), Color("450a0a"), station_bg)
 		_rect(Vector2(lx + 34, GROUND - 92), Vector2(3, 14), Color("cbd5e1"), station_bg)
 
-	# 2. Rak 2 Tabung APAR di sebelah loker (x: 134..192)
 	_rect(Vector2(134, GROUND - 56), Vector2(58, 50), Color("475569"), station_bg)
 	_rect(Vector2(132, GROUND - 60), Vector2(62, 5), Color("94a3b8"), station_bg)
 	for i in range(2):
@@ -467,27 +441,23 @@ func _build_station_bg() -> void:
 		_rect(Vector2(ax + 4, GROUND - 102), Vector2(6, 6), Color("0f172a"), station_bg)
 		_rect(Vector2(ax - 3, GROUND - 98), Vector2(8, 3), Color("1e293b"), station_bg)
 
-	# 3. Papan Monitor Laporan 113 & Jam Dinding
 	_rect(Vector2(130, 115), Vector2(210, 115), Color("0f172a"), station_bg)
 	_rect(Vector2(140, 125), Vector2(190, 95), Color("1e3a8a"), station_bg)
 	_rect(Vector2(155, 145), Vector2(160, 14), Color("ef4444"), station_bg)
 	_rect(Vector2(155, 170), Vector2(120, 10), Color("93c5fd"), station_bg)
 	_rect(Vector2(155, 190), Vector2(140, 10), Color("93c5fd"), station_bg)
 
-	# Jam dinding di tengah atas
 	_rect(Vector2(452, 74), Vector2(36, 36), Color("0f172a"), station_bg)
 	_rect(Vector2(456, 78), Vector2(28, 28), Color("f8fafc"), station_bg)
 	_rect(Vector2(469, 83), Vector2(2, 10), Color("0f172a"), station_bg)
 	_rect(Vector2(469, 91), Vector2(8, 2), Color("dc2626"), station_bg)
 
-	# 4. Kursi & Meja Operator + Komputer, Telepon 113, & Radio Dispatch
 	_rect(Vector2(194, GROUND - 64), Vector2(20, 34), Color("1e293b"), station_bg)
 	_rect(Vector2(198, GROUND - 30), Vector2(12, 24), Color("0f172a"), station_bg)
 
 	_rect(Vector2(210, GROUND - 78), Vector2(150, 72), Color("475569"), station_bg)
 	_rect(Vector2(204, GROUND - 84), Vector2(162, 8), Color("94a3b8"), station_bg)
 
-	# Monitor komputer di atas meja kiri
 	_rect(Vector2(226, GROUND - 118), Vector2(46, 28), Color("0f172a"), station_bg)
 	_rect(Vector2(230, GROUND - 114), Vector2(38, 20), Color("0284c7"), station_bg)
 	_rect(Vector2(234, GROUND - 110), Vector2(22, 4), Color("fde047"), station_bg)
@@ -495,14 +465,12 @@ func _build_station_bg() -> void:
 	_rect(Vector2(244, GROUND - 90), Vector2(10, 6), Color("334155"), station_bg)
 	_rect(Vector2(232, GROUND - 87), Vector2(34, 3), Color("cbd5e1"), station_bg)
 
-	# Telepon darurat 113 (merah) & radio dispatch di atas meja kanan
 	_rect(Vector2(288, GROUND - 98), Vector2(26, 14), Color("dc2626"), station_bg)
 	_rect(Vector2(286, GROUND - 103), Vector2(30, 5), Color("991b1b"), station_bg)
 	_rect(Vector2(324, GROUND - 104), Vector2(24, 20), Color("1e293b"), station_bg)
 	_rect(Vector2(328, GROUND - 100), Vector2(16, 6), Color("22c55e"), station_bg)
 	_rect(Vector2(342, GROUND - 122), Vector2(2, 18), Color("94a3b8"), station_bg)
 
-	# 5. Garasi Truk, Lampu Sirine Atas, & Kisi-kisi Rolling Door Terbuka
 	_rect(Vector2(720, 96), Vector2(30, 18), Color("0f172a"), station_bg)
 	_rect(Vector2(724, 100), Vector2(22, 12), Color("ef4444"), station_bg)
 	_rect(Vector2(730, 102), Vector2(10, 6), Color("fef08a"), station_bg)
@@ -510,22 +478,18 @@ func _build_station_bg() -> void:
 	_rect(Vector2(580, 120), Vector2(310, GROUND - 126), Color("0f172a"), station_bg)
 	_rect(Vector2(592, 132), Vector2(286, GROUND - 138), Color("1e1b4b"), station_bg)
 
-	# Panel pintu rolling door yang tergulung di bagian atas garasi
 	for ry in range(5):
 		var py := 134.0 + ry * 12.0
 		_rect(Vector2(594, py), Vector2(282, 9), Color("475569"), station_bg)
 		_rect(Vector2(594, py + 7), Vector2(282, 2), Color("64748b"), station_bg)
 
-	# Truk pemadam standby di dalam garasi pos
 	_spawn_fire_truck(station_bg, Vector2(603, GROUND - 6.0), 264.0, 2)
 
-	# 6. Kotak Gulungan Selang Kebakaran (Hose Reel) di pilar kanan (x: 902)
 	_rect(Vector2(902, 218), Vector2(40, 48), Color("991b1b"), station_bg)
 	_rect(Vector2(906, 222), Vector2(32, 40), Color("dc2626"), station_bg)
 	_rect(Vector2(912, 230), Vector2(20, 20), Color("eab308"), station_bg)
 	_rect(Vector2(918, 236), Vector2(8, 8), Color("7f1d1d"), station_bg)
 
-	# Pemadam NPC (Komandan/Operator 113) & Pemadam Player
 	var ff_frames := _make_ff_frames()
 
 	ff_npc = AnimatedSprite2D.new()
@@ -622,6 +586,7 @@ func _build_exterior_bg() -> void:
 func _build_speech_bubble() -> void:
 	speech_bubble = Panel.new()
 	speech_bubble.size = Vector2(42, 30)
+	speech_bubble.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	speech_bubble.visible = false
 	speech_bubble.z_index = 20
 	var sb := StyleBoxFlat.new()
@@ -635,6 +600,7 @@ func _build_speech_bubble() -> void:
 	speech_bubble_lbl = Label.new()
 	speech_bubble_lbl.text = "..."
 	speech_bubble_lbl.size = Vector2(42, 30)
+	speech_bubble_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	speech_bubble_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	speech_bubble_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	speech_bubble_lbl.add_theme_font_size_override("font_size", 16)
@@ -778,6 +744,7 @@ func _build_ui() -> void:
 	var panel := Panel.new()
 	panel.position = Vector2(16, 434)
 	panel.size = Vector2(928, 96)
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color(0.06, 0.08, 0.12, 0.90)
 	sb.border_color = Color("f5a623")
@@ -789,6 +756,7 @@ func _build_ui() -> void:
 	var p_frame := Panel.new()
 	p_frame.position = Vector2(12, 10)
 	p_frame.size = Vector2(76, 76)
+	p_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var p_sb := StyleBoxFlat.new()
 	p_sb.bg_color = Color(0.12, 0.16, 0.24, 1.0)
 	p_sb.border_color = Color("94a3b8")
@@ -800,6 +768,7 @@ func _build_ui() -> void:
 	portrait_rect = TextureRect.new()
 	portrait_rect.position = Vector2(4, 4)
 	portrait_rect.size = Vector2(68, 68)
+	portrait_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	portrait_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	portrait_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	portrait_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -808,6 +777,7 @@ func _build_ui() -> void:
 	speaker_label = Label.new()
 	speaker_label.position = Vector2(102, 8)
 	speaker_label.size = Vector2(800, 26)
+	speaker_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	speaker_label.add_theme_font_size_override("font_size", 18)
 	speaker_label.add_theme_color_override("font_color", Color("f5a623"))
 	panel.add_child(speaker_label)
@@ -815,6 +785,7 @@ func _build_ui() -> void:
 	label = Label.new()
 	label.position = Vector2(102, 34)
 	label.size = Vector2(810, 56)
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.add_theme_font_size_override("font_size", 19)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD
 	panel.add_child(label)
@@ -822,17 +793,20 @@ func _build_ui() -> void:
 	var hint := Label.new()
 	hint.text = "E / Spasi: lanjut dialog    Enter: lewati"
 	hint.position = Vector2(660, 10)
+	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hint.add_theme_font_size_override("font_size", 14)
 	hint.modulate = Color(1, 1, 1, 0.75)
 	ui.add_child(hint)
 
 	overlay = ColorRect.new()
 	overlay.color = Color(0, 0, 0, 0.85)
+	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
 	overlay.visible = false
 	ui.add_child(overlay)
 
 	l_edu = Label.new()
+	l_edu.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	l_edu.set_anchors_preset(Control.PRESET_FULL_RECT)
 	l_edu.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l_edu.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -949,8 +923,8 @@ func _setup_intro() -> void:
 		_talk("Kakak", "\"Hei Adik! Jangan main korek api di dekat gorden, nanti bahaya!\"", Color("ff8fa3"), _npc_portrait(1, 0), kakak, true))
 
 	_at(5.8, func() -> void:
-		# Api awal menyambar gorden kanan jendela + bunyi api kecil dari autoload Audio
-		Audio1.fire_start("small", -4.0)
+		if has_node("/root/Audio1"):
+			Audio1.fire_start("small", -4.0)
 		_add_fire_at(Vector2(650, 235), 3.2)
 		_drop_newspaper()
 		shake = 0.3
@@ -964,14 +938,12 @@ func _setup_intro() -> void:
 		_move_actor(kakek, Vector2(675, GROUND - 6), 1.4, "walk", "panic", -1)
 		_move_actor(ibu, Vector2(355, GROUND - 6), 1.0, "walk", "panic", 1)
 		_move_actor(kakak, Vector2(435, GROUND - 6), 0.9, "walk", "panic", 1)
-		# Api menyambar sofa & piano (tidak mengenai Ibu/Kakek)
 		_add_fire_at(Vector2(480, GROUND - 125), 3.3)
 		_add_fire_at(Vector2(750, GROUND - 155), 3.4)
 		_smoke(Vector2(620, 210))
 		_talk("Ibu", "\"Ya ampun, apinya cepat sekali membesar! Semuanya menjauh dari jendela!\"", Color("d8b4fe"), _npc_portrait(3, 2), ibu, true))
 
 	_at(11.5, func() -> void:
-		# Ayah berlari sambil agak naik ke atas ke arah depan pintu lalu menghadap ke pintu
 		_move_actor(ayah, Vector2(118, GROUND - 100), 1.4, "walk", "panic", -1)
 		_talk("Ayah", "\"Pintu depan macet dan asapnya mulai tebal! Kakek, lewat sini!\"", Color("7dd3fc"), _npc_portrait(5, 2), ayah, true))
 
@@ -979,7 +951,6 @@ func _setup_intro() -> void:
 		for m in family_faint:
 			if m != null and m.sprite_frames != null and m.sprite_frames.has_animation("faint"):
 				m.play("faint")
-		# Api merambat ke rak buku, lukisan, & kursi di belakang (jauh dari Ibu & Kakek)
 		_add_fire_at(Vector2(200, GROUND - 195), 3.2)
 		_add_fire_at(Vector2(480, 175), 3.0)
 		_add_fire_at(Vector2(580, GROUND - 125), 3.1)
@@ -994,8 +965,8 @@ func _setup_intro() -> void:
 		_talk("Kakak", "\"Ayah! Ibu! Kakek! Bangun!! Tolong, ada kebakaran!!\"", Color("ff8fa3"), _npc_portrait(1, 2), kakak, true))
 
 	_at(20.8, func() -> void:
-		# Pindah POV ke luar rumah; hentikan suara api ruangan dan tampilkan 2 tetangga
-		Audio1.stop_fire()
+		if has_node("/root/Audio1"):
+			Audio1.stop_fire()
 		_set_intro_exterior_pov(true)
 		tetangga.position = Vector2(-40, GROUND - 6)
 		tetangga_2.position = Vector2(-95, GROUND - 6)
@@ -1012,7 +983,6 @@ func _setup_intro() -> void:
 		_talk("Tetangga 1 (Telepon 113)", "\"Halo 113! Ada kebakaran hebat di rumah tetangga saya, ada keluarga terjebak di dalam!\"", Color("cbd5e1"), _npc_portrait(2, 2), tetangga, true))
 
 	_at(26.6, func() -> void:
-		# Pindah kamera ke Pos/Kantor Pemadam Kebakaran
 		_set_intro_station_pov(true)
 		_talk("Petugas Operator 113", "\"Siap, laporan diterima! Lokasi dicatat. Tim penyelamat segera bersiap!\"", Color("fde047"), _ff_portrait(), ff_npc, true))
 
@@ -1033,12 +1003,12 @@ func _go_level() -> void:
 	if done:
 		return
 	done = true
-<<<<<<< HEAD:scripts/cutscene.gd
-	Audio1.stop_fire()
-	get_tree().change_scene_to_file("res://scenes/level_1.tscn")
-=======
-	get_tree().change_scene_to_file("res://scenes/level_1/level_1.tscn")
->>>>>>> c43a733287cf1bf1749766284a63eb484852c551:scripts/level_1/cutscene_level_1.gd
+	if has_node("/root/Audio1"):
+		Audio1.stop_fire()
+	var path := "res://scenes/level_1/level_1.tscn"
+	if not ResourceLoader.exists(path):
+		path = "res://scenes/level_1.tscn"
+	get_tree().change_scene_to_file(path)
 
 func _setup_end() -> void:
 	_spawn_fire_truck(world, Vector2(18, GROUND - 6.0), 195.0, 2)
@@ -1141,11 +1111,12 @@ func _show_result_stars() -> void:
 func _process(delta: float) -> void:
 	t += delta
 	while step_i < steps.size() and t >= float(steps[step_i]["t"]):
-		(steps[step_i]["fn"] as Callable).call()
+		var fn: Callable = steps[step_i]["fn"]
 		step_i += 1
+		fn.call()
 
 	if visible_chars < full_text.length():
-		visible_chars = min(float(full_text.length()), visible_chars + 48.0 * delta)
+		visible_chars = min(float(full_text.length()), visible_chars + 65.0 * delta)
 		label.text = full_text.substr(0, int(visible_chars))
 
 	if active_speaker_node != null and speech_bubble.visible:
@@ -1165,7 +1136,6 @@ func _process(delta: float) -> void:
 		phone.region_rect = Rect2((int(t * 4.0) % 3) * 32, 32, 32, 32)
 
 func _advance() -> void:
-	# E / Spasi: selesaikan teks yang sedang diketik, atau langsung ke dialog berikutnya.
 	if done:
 		return
 	if visible_chars < full_text.length():
@@ -1174,44 +1144,39 @@ func _advance() -> void:
 		return
 	if step_i < steps.size():
 		t = maxf(t, float(steps[step_i]["t"]))
+		while step_i < steps.size() and t >= float(steps[step_i]["t"]):
+			var fn: Callable = steps[step_i]["fn"]
+			step_i += 1
+			fn.call()
 
-func _unhandled_input(event: InputEvent) -> void:
-	# Kontrol dialog (sama untuk semua level):
-	#   E / Spasi = lanjut dialog,  Enter = lewati cutscene.
+func _input(event: InputEvent) -> void:
 	if not (event is InputEventKey) or not event.pressed or event.echo:
 		return
 	var k: int = event.keycode
 	var is_next := k == KEY_E or k == KEY_SPACE
 	var is_skip := k == KEY_ENTER or k == KEY_KP_ENTER
 	if mode == "end" and overlay.visible:
-		# Layar hasil: E / Spasi / Enter = pilih misi, R = main lagi.
+		if has_node("/root/Audio1"):
+			Audio1.stop_fire()
 		if is_next or is_skip:
 			get_tree().change_scene_to_file("res://scenes/shared/level_select.tscn")
 		elif k == KEY_R:
 			get_tree().change_scene_to_file("res://scenes/level_1/cutscene_intro.tscn")
 		elif k == KEY_ESCAPE:
 			get_tree().change_scene_to_file("res://scenes/shared/menu.tscn")
+		get_viewport().set_input_as_handled()
 		return
-<<<<<<< HEAD:scripts/cutscene.gd
-	if mode == "intro" and (event.keycode == KEY_ENTER or event.keycode == KEY_SPACE):
-		_go_level()
-	elif mode == "end" and not overlay.visible and (event.keycode == KEY_ENTER or event.keycode == KEY_SPACE):
-		_edu()
-	elif mode == "end" and overlay.visible and (event.keycode == KEY_ENTER or event.keycode == KEY_SPACE):
-		get_tree().change_scene_to_file("res://scenes/level_select.tscn")
-	elif mode == "end" and overlay.visible and event.keycode == KEY_R:
-		get_tree().change_scene_to_file("res://scenes/cutscene_intro.tscn")
-	elif event.keycode == KEY_ESCAPE:
-		Audio1.stop_fire()
-		get_tree().change_scene_to_file("res://scenes/menu.tscn")
-=======
 	if is_next:
 		_advance()
+		get_viewport().set_input_as_handled()
 	elif is_skip:
+		get_viewport().set_input_as_handled()
 		if mode == "intro":
 			_go_level()
 		else:
 			_edu()
 	elif k == KEY_ESCAPE:
+		get_viewport().set_input_as_handled()
+		if has_node("/root/Audio1"):
+			Audio1.stop_fire()
 		get_tree().change_scene_to_file("res://scenes/shared/menu.tscn")
->>>>>>> c43a733287cf1bf1749766284a63eb484852c551:scripts/level_1/cutscene_level_1.gd

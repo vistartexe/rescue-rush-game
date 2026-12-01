@@ -4,39 +4,19 @@
 [ext_resource type="PackedScene" uid="uid://do1hmcadfmqwh" path="res://scenes/shared/block.tscn" id="2_whttb"]
 [ext_resource type="Texture2D" uid="uid://cx15xrk8psfmr" path="res://assets/background/random#U0421olor/texture_atlas.png" id="3_2cbcq"]
 [ext_resource type="Texture2D" uid="uid://vyw63d56kagt" path="res://assets/night_sky/png/night sky.png" id="3_so66j"]
-<<<<<<< HEAD:scenes/level_1.tscn
-[ext_resource type="PackedScene" uid="uid://d4h8vkrwvy15x" path="res://scenes/pohon_1.tscn" id="4_isj1j"]
-[ext_resource type="PackedScene" uid="uid://dxv8wg0fbj1pu" path="res://scenes/rak_1.tscn" id="5_k8ld0"]
-[ext_resource type="PackedScene" uid="uid://d4fgi0b0qxrjf" path="res://scenes/firetruck.tscn" id="6_wbtxt"]
-[ext_resource type="PackedScene" uid="uid://g0rkmg4up4k7" path="res://scenes/jendela.tscn" id="8_mbb35"]
-[ext_resource type="PackedScene" uid="uid://cbr0b54ist471" path="res://scenes/door.tscn" id="8_qimmj"]
-[ext_resource type="PackedScene" uid="uid://b04vwyu2bps6b" path="res://scenes/debris.tscn" id="10_vw3w6"]
-[ext_resource type="PackedScene" path="res://scenes/ladder.tscn" id="12_b7juh"]
-[ext_resource type="Script" uid="uid://cfqud8e0ca7fq" path="res://scripts/victim.gd" id="13_7nomh"]
-[ext_resource type="PackedScene" uid="uid://c7egc0kwvsexn" path="res://scenes/extinguisher.tscn" id="14_qgt56"]
-[ext_resource type="PackedScene" uid="uid://b37ncgf5r1e11" path="res://scenes/victim_ayah.tscn" id="15_1s4pk"]
-[ext_resource type="PackedScene" uid="uid://bmahkkaeai12w" path="res://scenes/axe.tscn" id="16_eqebi"]
-[ext_resource type="PackedScene" uid="uid://6u47ofrdyi2e" path="res://scenes/victim_kakak.tscn" id="16_x2xxo"]
-[ext_resource type="PackedScene" uid="uid://y1lsdrmttvy8" path="res://scenes/key.tscn" id="17_whd20"]
-[ext_resource type="PackedScene" path="res://scenes/exit_zone.tscn" id="18_7jgmx"]
-[ext_resource type="PackedScene" uid="uid://cl2pks26iehjd" path="res://scenes/fire.tscn" id="20_uyh5i"]
-[ext_resource type="PackedScene" uid="uid://br21wj27nam45" path="res://scenes/npcpemadam.tscn" id="22_d5akn"]
-[ext_resource type="PackedScene" uid="uid://dxxt1ylyuhjpo" path="res://scenes/victim_kakek.tscn" id="22_qtqsv"]
-[ext_resource type="Script" uid="uid://ditqaemd802hk" path="res://scripts/npcpemadam.gd" id="23_wbtxt"]
-[ext_resource type="PackedScene" uid="uid://bgsyvxn8yxoyg" path="res://scenes/victim_ibu.tscn" id="24_riaan"]
-[ext_resource type="PackedScene" uid="uid://bowbhfjdqo8qn" path="res://scenes/victim_anak.tscn" id="25_g08dj"]
-[ext_resource type="Script" uid="uid://c11mnbs4jweg4" path="res://scenes/leadernpc.gd" id="25_s7g0b"]
-[ext_resource type="PackedScene" uid="uid://ietllk3h80mo" path="res://scenes/player.tscn" id="26_s06ep"]
-[ext_resource type="PackedScene" uid="uid://ch0a7830vjg4p" path="res://scenes/overheat.tscn" id="27_mmfjm"]
-[ext_resource type="Script" uid="uid://bxe5m3ut45ydk" path="res://scripts/overhead_hazard.gd" id="28_k8ld0"]
-[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="28_rruc1"]
-=======
 [ext_resource type="PackedScene" uid="uid://d4h8vkrwvy15x" path="res://scenes/level_1/pohon_1.tscn" id="4_isj1j"]
+[ext_resource type="PackedScene" uid="uid://dxv8wg0fbj1pu" path="res://scenes/rak_1.tscn" id="5_k8ld0"]
+[ext_resource type="PackedScene" uid="uid://1p8flwm5svam" path="res://scenes/level_1/meja_1.tscn" id="6_fgy5t"]
 [ext_resource type="PackedScene" uid="uid://d4fgi0b0qxrjf" path="res://scenes/level_1/firetruck.tscn" id="6_wbtxt"]
+[ext_resource type="PackedScene" uid="uid://dvnbvbo7anh8j" path="res://scenes/level_1/kursi_1.tscn" id="7_ie0qw"]
+[ext_resource type="PackedScene" uid="uid://g0rkmg4up4k7" path="res://scenes/jendela.tscn" id="8_mbb35"]
 [ext_resource type="PackedScene" uid="uid://cbr0b54ist471" path="res://scenes/level_1/door.tscn" id="8_qimmj"]
+[ext_resource type="PackedScene" uid="uid://booycp3jw7em1" path="res://scenes/level_1/potbunga.tscn" id="10_qodog"]
 [ext_resource type="PackedScene" uid="uid://b04vwyu2bps6b" path="res://scenes/level_1/debris.tscn" id="10_vw3w6"]
 [ext_resource type="PackedScene" path="res://scenes/shared/ladder.tscn" id="12_b7juh"]
+[ext_resource type="PackedScene" uid="uid://dua8hp3till8e" path="res://scenes/level_1/kursi_2.tscn" id="12_iy62o"]
 [ext_resource type="Script" uid="uid://cfqud8e0ca7fq" path="res://scripts/shared/victim.gd" id="13_7nomh"]
+[ext_resource type="PackedScene" uid="uid://bomiudir61s4g" path="res://scenes/level_1/lukisan.tscn" id="13_a5k2f"]
 [ext_resource type="PackedScene" uid="uid://c7egc0kwvsexn" path="res://scenes/level_1/extinguisher.tscn" id="14_qgt56"]
 [ext_resource type="PackedScene" uid="uid://b37ncgf5r1e11" path="res://scenes/level_1/victim_ayah.tscn" id="15_1s4pk"]
 [ext_resource type="PackedScene" uid="uid://bmahkkaeai12w" path="res://scenes/level_1/axe.tscn" id="16_eqebi"]
@@ -49,20 +29,15 @@
 [ext_resource type="Script" uid="uid://ditqaemd802hk" path="res://scripts/level_1/npcpemadam.gd" id="23_wbtxt"]
 [ext_resource type="PackedScene" uid="uid://bgsyvxn8yxoyg" path="res://scenes/level_1/victim_ibu.tscn" id="24_riaan"]
 [ext_resource type="PackedScene" uid="uid://bowbhfjdqo8qn" path="res://scenes/level_1/victim_anak.tscn" id="25_g08dj"]
-[ext_resource type="Script" uid="uid://qhws8uy26f3l" path="res://scripts/level_1/leadernpc.gd" id="25_x2fux"]
+[ext_resource type="Script" uid="uid://c11mnbs4jweg4" path="res://scenes/leadernpc.gd" id="25_s7g0b"]
 [ext_resource type="PackedScene" uid="uid://ietllk3h80mo" path="res://scenes/shared/player.tscn" id="26_s06ep"]
+[ext_resource type="PackedScene" uid="uid://ch0a7830vjg4p" path="res://scenes/overheat.tscn" id="27_mmfjm"]
+[ext_resource type="Script" uid="uid://bxe5m3ut45ydk" path="res://scripts/overhead_hazard.gd" id="28_k8ld0"]
 [ext_resource type="PackedScene" path="res://scenes/shared/hud.tscn" id="28_rruc1"]
->>>>>>> c43a733287cf1bf1749766284a63eb484852c551:scenes/level_1/level_1.tscn
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5bdln"]
 atlas = ExtResource("3_2cbcq")
 region = Rect2(256.318, 384.05673, 31.16272, 32.23831)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1ve87"]
-region = Rect2(160, 64, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wwyva"]
-region = Rect2(0, 96, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dgcbh"]
 region = Rect2(160, 64, 32, 32)
@@ -78,9 +53,6 @@ region = Rect2(160, 64, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cyse8"]
 region = Rect2(0, 96, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_35bf0"]
-region = Rect2(0, 0, 64, 32)
 
 [node name="Level1" type="Node2D" unique_id=477521067]
 script = ExtResource("1_kbakr")
@@ -325,28 +297,15 @@ color = Color(0.290196, 0.2, 0.156863, 1)
 [node name="Dekorasi" type="Node2D" parent="." unique_id=458758565]
 
 [node name="Rak1" parent="Dekorasi" unique_id=1356124160 instance=ExtResource("5_k8ld0")]
-position = Vector2(78.00001, 281)
+position = Vector2(73, 280)
 scale = Vector2(0.9843753, 1.2626961)
 
-[node name="Meja1" type="Sprite2D" parent="Dekorasi" unique_id=416817861]
-z_index = -5
-position = Vector2(170, 300)
-texture = SubResource("AtlasTexture_1ve87")
-centered = false
-offset = Vector2(-16, -31)
+[node name="Meja1" parent="Dekorasi" unique_id=1300190017 instance=ExtResource("6_fgy5t")]
+position = Vector2(112, 290)
 
-[node name="Kursi1" type="Sprite2D" parent="Dekorasi" unique_id=1382649604]
-z_index = -5
-position = Vector2(205, 300)
-centered = false
-offset = Vector2(-16, -31)
-
-[node name="Gorden1" type="Sprite2D" parent="Dekorasi" unique_id=1914744566]
-z_index = -5
-position = Vector2(560, 300)
-texture = SubResource("AtlasTexture_wwyva")
-centered = false
-offset = Vector2(-16, -31)
+[node name="Kursi1" parent="Dekorasi" unique_id=1218820076 instance=ExtResource("7_ie0qw")]
+position = Vector2(94, 289)
+rotation = 6.2831855
 
 [node name="MejaDapur" type="Sprite2D" parent="Dekorasi" unique_id=1791863634]
 z_index = -5
@@ -383,14 +342,6 @@ texture = SubResource("AtlasTexture_cyse8")
 centered = false
 offset = Vector2(-16, -31)
 
-[node name="TrukDamkar" type="Sprite2D" parent="Dekorasi" unique_id=763430336]
-z_index = -4
-position = Vector2(-340, 300)
-scale = Vector2(1.3, 1.3)
-texture = SubResource("AtlasTexture_35bf0")
-centered = false
-offset = Vector2(-32, -32)
-
 [node name="Meja2" type="Sprite2D" parent="Dekorasi" unique_id=1214046298]
 
 [node name="Pohon2" parent="Dekorasi" unique_id=813316945 instance=ExtResource("4_isj1j")]
@@ -409,6 +360,15 @@ scale = Vector2(1.09375, 1.140625)
 position = Vector2(-92, 281)
 
 [node name="jendela" parent="Dekorasi" unique_id=1633190167 instance=ExtResource("8_mbb35")]
+
+[node name="potbunga" parent="Dekorasi" unique_id=2000340486 instance=ExtResource("10_qodog")]
+position = Vector2(120, 285)
+
+[node name="Kursi2" parent="Dekorasi" unique_id=859187793 instance=ExtResource("12_iy62o")]
+position = Vector2(141, 289)
+
+[node name="lukisan" parent="Dekorasi" unique_id=416305099 instance=ExtResource("13_a5k2f")]
+position = Vector2(120, 244)
 
 [node name="Objek" type="Node2D" parent="." unique_id=2031575299]
 
@@ -431,7 +391,7 @@ position = Vector2(1300, 283)
 position = Vector2(1160, 300)
 
 [node name="APAR" parent="Objek" unique_id=1219021864 instance=ExtResource("14_qgt56")]
-position = Vector2(150, 295)
+position = Vector2(168, 279)
 
 [node name="Kapak" parent="Objek" unique_id=2084709052 instance=ExtResource("16_eqebi")]
 position = Vector2(445, 296)
@@ -566,8 +526,8 @@ script = ExtResource("25_s7g0b")
 position = Vector2(503, 200)
 rotation = 3.1415927
 script = ExtResource("28_k8ld0")
-durasi_nyembur = 2
-durasi_jeda = 2
+durasi_nyembur = 2.0
+durasi_jeda = 2.0
 mulai_menyembur = true
 pesan_peringatan = "Api sedang menyembur! Tunggu berhenti lalu cepat lewat!"
 jeda_pesan = 2.5
@@ -576,8 +536,8 @@ jeda_pesan = 2.5
 position = Vector2(398, 198)
 rotation = 3.1415927
 script = ExtResource("28_k8ld0")
-durasi_nyembur = 2
-durasi_jeda = 2
+durasi_nyembur = 2.0
+durasi_jeda = 2.0
 mulai_menyembur = true
 pesan_peringatan = "Api sedang menyembur! Tunggu berhenti lalu cepat lewat!"
 jeda_pesan = 2.5

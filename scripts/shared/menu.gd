@@ -81,29 +81,6 @@ func _ready() -> void:
 	_label(self, "RESCUE RUSH", Vector2(0, 38), Vector2(960, 72), 62, Color("f5a623"))
 	_label(self, "Operasi Penyelamatan Darurat — Selamatkan Semua Korban!", Vector2(0, 112), Vector2(960, 32), 20, Color("c8d0dc"))
 
-	# Karakter Penyelamat di Tengah (pemadam idle 4 frame)
-	var idle_path := "res://assets/Firefighter/FiremanIdle.png"
-	if ResourceLoader.exists(idle_path):
-		var idle_tex := load(idle_path) as Texture2D
-		var fw := idle_tex.get_width() / 4.0
-		var fh := idle_tex.get_height()
-		var sf := SpriteFrames.new()
-		sf.add_animation("idle")
-		sf.set_animation_loop("idle", true)
-		sf.set_animation_speed("idle", 6.0)
-		for i in range(4):
-			var at := AtlasTexture.new()
-			at.atlas = idle_tex
-			at.region = Rect2(i * fw, 0, fw, fh)
-			sf.add_frame("idle", at)
-		var ff := AnimatedSprite2D.new()
-		ff.sprite_frames = sf
-		ff.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		ff.scale = Vector2(5.0, 5.0)
-		ff.position = Vector2(480, 215)
-		add_child(ff)
-		ff.play("idle")
-
 	# 3 Tombol Utama: MULAI, CREDIT, EXIT
 	var btn_start := Button.new()
 	btn_start.text = "MULAI"

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dsfhj76h68efi"]
+
+[ext_resource type="Texture2D" uid="uid://c05jwr2wyg87r" path="res://assets/sierrassets furniture pack/furniture/individual sprites/part-Slice 169.png" id="1_jxpuv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5bdln"]
+
+[node name="MejaAtas" type="Node2D" unique_id=1316742896]
+z_index = -5
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1934891979]
+texture = ExtResource("1_jxpuv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=685553168]
+shape = SubResource("RectangleShape2D_5bdln")

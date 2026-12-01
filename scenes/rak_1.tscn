@@ -2,17 +2,11 @@
 
 [ext_resource type="Texture2D" uid="uid://bytapbraafbqy" path="res://assets/sierrassets furniture pack/furniture/individual sprites/part-Slice 113.png" id="1_53eud"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_xxmta"]
-region = Rect2(128, 64, 32, 32)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5bdln"]
 size = Vector2(20, 25)
 
-[node name="Rak1" type="Sprite2D" unique_id=1356124160]
+[node name="Rak1" type="Node2D" unique_id=854892973]
 z_index = -5
-texture = SubResource("AtlasTexture_xxmta")
-centered = false
-offset = Vector2(-16, -31)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=69120074]
 texture = ExtResource("1_53eud")

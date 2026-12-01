@@ -1,5 +1,17 @@
 [gd_scene format=3 uid="uid://g0rkmg4up4k7"]
 
-[node name="jendela" type="Sprite2D" unique_id=1633190167]
+[ext_resource type="Texture2D" uid="uid://cqsslxdbgvwbh" path="res://assets/jendela_tirai.png" id="1_gxbt2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_estru"]
+size = Vector2(27.5, 25)
+
+[node name="jendela" type="Node2D" unique_id=1884382839]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1823422660]
+position = Vector2(1, -1.0000153)
+scale = Vector2(0.14141414, 0.12264151)
+texture = ExtResource("1_gxbt2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=3304756]
+position = Vector2(1, -1)
+shape = SubResource("RectangleShape2D_estru")

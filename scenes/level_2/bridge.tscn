@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/level_2/l2_bridge.gd" id="1_l2_bridg"]
+[ext_resource type="Script" path="res://scripts/shared/interact_proxy.gd" id="2_interact"]
+[ext_resource type="Texture2D" path="res://assets/level2/plank.png" id="4_plank"]
+
+[sub_resource type="RectangleShape2D" id="Rect_3_56x40"]
+size = Vector2(56, 40)
+
+[sub_resource type="RectangleShape2D" id="Rect_5_120x10"]
+size = Vector2(120, 10)
+
+[node name="Jembatan" type="Node2D"]
+script = ExtResource("1_l2_bridg")
+span = 120.0
+
+[node name="Interact" type="Area2D" parent="."]
+script = ExtResource("2_interact")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interact"]
+position = Vector2(-16, -20)
+shape = SubResource("Rect_3_56x40")
+
+[node name="Papan" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(0, -3)
+scale = Vector2(3, 1)
+texture = ExtResource("4_plank")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body"]
+position = Vector2(60, 5)
+shape = SubResource("Rect_5_120x10")

@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://bgsyvxn8yxoyg"]
+
+[ext_resource type="Script" uid="uid://cfqud8e0ca7fq" path="res://scripts/shared/victim.gd" id="1_pfy5l"]
+[ext_resource type="Texture2D" uid="uid://bxiig0cul2it8" path="res://assets/rescue_rush_npc_sheet.png" id="2_6t8qw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3y3rw"]
+atlas = ExtResource("2_6t8qw")
+region = Rect2(160, 120, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fdkpl"]
+atlas = ExtResource("2_6t8qw")
+region = Rect2(200, 120, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6t8qw"]
+atlas = ExtResource("2_6t8qw")
+region = Rect2(0, 120, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nrax4"]
+atlas = ExtResource("2_6t8qw")
+region = Rect2(40, 120, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hs778"]
+atlas = ExtResource("2_6t8qw")
+region = Rect2(240, 120, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4b1ef"]
+atlas = ExtResource("2_6t8qw")
+region = Rect2(280, 120, 40, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_q5y38"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3y3rw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fdkpl")
+}],
+"loop": 1,
+"name": &"faint",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6t8qw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nrax4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hs778")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4b1ef")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0ftyn"]
+size = Vector2(34, 16)
+
+[node name="VictimIbu" type="Area2D" unique_id=1184687897]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_pfy5l")
+victim_name = "Ibu"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=192038002]
+sprite_frames = SubResource("SpriteFrames_q5y38")
+animation = &"faint"
+autoplay = "faint"
+frame_progress = 0.3860563
+centered = false
+offset = Vector2(-20, -39)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2054365192]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_0ftyn")

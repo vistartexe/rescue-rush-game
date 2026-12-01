@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://bxee2lpa0dxvt"]
+
+[ext_resource type="PackedScene" uid="uid://ietllk3h80mo" path="res://scenes/shared/player.tscn" id="1_player"]
+[ext_resource type="Texture2D" uid="uid://d20s8w2572dyk" path="res://assets/level2/sar/SarIdle.png" id="2_SarIdle"]
+[ext_resource type="Texture2D" uid="uid://bhfw8b8mpvw3k" path="res://assets/level2/sar/SarWalk.png" id="3_SarWalk"]
+
+[sub_resource type="AtlasTexture" id="At_i0"]
+atlas = ExtResource("2_SarIdle")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="At_i1"]
+atlas = ExtResource("2_SarIdle")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="At_i2"]
+atlas = ExtResource("2_SarIdle")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="At_i3"]
+atlas = ExtResource("2_SarIdle")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="At_r0"]
+atlas = ExtResource("3_SarWalk")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="At_r1"]
+atlas = ExtResource("3_SarWalk")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="At_r2"]
+atlas = ExtResource("3_SarWalk")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="At_r3"]
+atlas = ExtResource("3_SarWalk")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="At_r4"]
+atlas = ExtResource("3_SarWalk")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="At_r5"]
+atlas = ExtResource("3_SarWalk")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="At_r6"]
+atlas = ExtResource("3_SarWalk")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="At_r7"]
+atlas = ExtResource("3_SarWalk")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SF_sar"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("At_i0")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_i1")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_i2")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_i3")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("At_r0")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_r1")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_r2")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_r3")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_r4")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_r5")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_r6")
+}, {
+"duration": 1.0,
+"texture": SubResource("At_r7")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("At_i0")
+}],
+"loop": 1,
+"name": &"spray",
+"speed": 6.0
+}]
+
+[node name="PlayerSar" unique_id=1604780442 instance=ExtResource("1_player")]
+use_nozzle_anim = false
+footsteps = true
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1724955919]
+sprite_frames = SubResource("SF_sar")
+frame_progress = 0.0
+
+[node name="Camera2D" parent="." index="2" unique_id=520095857]
+limit_smoothed = true

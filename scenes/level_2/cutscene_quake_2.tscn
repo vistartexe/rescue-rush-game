@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b7gfdtk1tn4bf"]
+
+[ext_resource type="Script" uid="uid://dkmk1bwro1syw" path="res://scripts/level_2/cutscene_level_2.gd" id="1"]
+
+[node name="CutsceneQuake2" type="Node2D" unique_id=500000803]
+script = ExtResource("1")
+mode = "sar"
+next_scene = "res://scenes/level_2/level_2.tscn"

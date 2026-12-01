@@ -1,6 +1,7 @@
 extends Area2D
 # Korban pingsan. Tekan E untuk menggendong, bawa ke pintu depan.
 
+const Sfx = preload("res://scripts/shared/sfx.gd")
 const NPC_SHEET := "res://assets/rescue_rush_npc_sheet.png"
 
 @export var victim_name := "Korban"
@@ -162,6 +163,7 @@ func _input(event: InputEvent) -> void:
 		var is_skip: bool = event.keycode == KEY_ENTER or event.keycode == KEY_KP_ENTER
 		if is_next or is_skip:
 			get_viewport().set_input_as_handled()
+			Sfx.play(self, "select", -8.0)
 			_line_idx += 1
 			if is_next and _line_idx < pickup_dialog.size():
 				_text_lbl.text = "\"%s\"" % pickup_dialog[_line_idx]

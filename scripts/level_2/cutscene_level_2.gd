@@ -7,9 +7,10 @@ extends Node2D
 
 const Util = preload("res://scripts/shared/util.gd")
 const Fx = preload("res://scripts/level_2/l2_fx.gd")
+const Sfx = preload("res://scripts/shared/sfx.gd")
 const L2 := "res://assets/level2/"
 const NPC_SHEET := "res://assets/rescue_rush_npc_sheet.png"
-const SAR_DIR := "res://assets/RESCUE_RUSH_assets/02_characters_sar_team/sprites/"
+const SAR_DIR := "res://assets/level2/sar/"
 const FLOOR_Y := 470.0
 
 @export var mode := "kelas"
@@ -51,6 +52,9 @@ var beam: Sprite2D
 var radio: Sprite2D
 var radio_ring := false
 var sar_actors: Array = []
+var quake_loop: AudioStreamPlayer
+var siren_snd: AudioStreamPlayer
+var static_snd: AudioStreamPlayer
 
 func _ready() -> void:
 	if ResourceLoader.exists(NPC_SHEET):
@@ -126,11 +130,14 @@ func _portrait(row: int, col: int = 0) -> AtlasTexture:
 	at.region = Rect2(col * 40, row * 40, 40, 40)
 	return at
 
-func _sar_tex(name: String) -> Texture2D:
-	var p := SAR_DIR + name
-	if ResourceLoader.exists(p):
-		return load(p) as Texture2D
-	return null
+func _sar_portrait(role: String) -> Texture2D:
+	var p := SAR_DIR + role + "Idle.png"
+	if not ResourceLoader.exists(p):
+		return null
+	var at := AtlasTexture.new()
+	at.atlas = load(p)
+	at.region = Rect2(2, 0, 28, 26)   # kepala + bahu
+	return at
 
 func _move(actor: AnimatedSprite2D, target: Vector2, dur: float, walk_anim := "walk", end_anim := "idle", face_after := 0) -> void:
 	if actor == null:
@@ -338,12 +345,15 @@ func _setup_kelas() -> void:
 		_talk("Bu Sari (Guru)", "\"Pertanyaan bagus, Rani. Itu terjadi karena lempeng-lempeng bumi sa...\"", Color("d8b4fe"), _portrait(3, 0)))
 
 	_at(11.6, func() -> void:
+		quake_loop = Sfx.loop(self, "rumble_loop", -8.0)
+		Sfx.play(self, "quake_big", -4.0)
 		shake = 0.9
 		_start_lamps()
 		_play_all(students, "panic")
 		_talk("Sinta", "\"Bu...! Mejanya bergoyang! Ada apa ini?!\"", Color("ffd166"), _portrait(2, 2)))
 
 	_at(14.0, func() -> void:
+		Sfx.play(self, "crash", -2.0)
 		shake = 3.2
 		_start_lamps()
 		_drop_chunk(250.0, 0)
@@ -358,6 +368,7 @@ func _setup_kelas() -> void:
 				_duck(st))
 
 	_at(18.0, func() -> void:
+		Sfx.play(self, "@victim_help_cry_kid", -6.0)
 		_talk("Dito", "\"Aku takut! Aku mau pulang! Aku mau keluar dari sini!!\"", Color("7dd3fc"), _portrait(4, 2))
 		_stand(dito)
 		_move(dito, Vector2(850, FLOOR_Y), 2.6, "walk", "walk", 1))
@@ -370,10 +381,14 @@ func _setup_kelas() -> void:
 	_at(22.6, func() -> void:
 		_drop_beam())
 
+	_at(24.5, func() -> void:
+		Sfx.stop(quake_loop, 2.0))
+
 	_at(23.3, func() -> void:
 		_talk("Bu Sari (Guru)", "\"DITOOO!!\"", Color("d8b4fe"), _portrait(3, 2)))
 
 	_at(26.0, func() -> void:
+		Sfx.play(self, "@victim_help_cry_kid", -5.0, 1.15)
 		_talk("Rani", "\"Aaaah!! Dito tertimpa reruntuhan! Tolong...! Siapa saja, tolong!\"", Color("ff8fa3"), _portrait(1, 2)))
 
 	_at(29.5, func() -> void:
@@ -414,6 +429,7 @@ func _drop_chunk(x: float, variant: int) -> void:
 	var tw := c.create_tween()
 	tw.tween_property(c, "position:y", FLOOR_Y + 8.0, 0.55).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	tw.tween_callback(func() -> void:
+		Sfx.play(self, "rock_hit", 0.0, randf_range(0.8, 1.0))
 		Fx.puff(world, Vector2(x, FLOOR_Y - 10.0), 3.0, 7)
 		shake = maxf(shake, 0.5))
 	tw.tween_interval(1.2)
@@ -427,6 +443,7 @@ func _drop_beam() -> void:
 	var tw := beam.create_tween()
 	tw.tween_property(beam, "position:y", FLOOR_Y + 12.0, 0.32).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	tw.tween_callback(func() -> void:
+		Sfx.play(self, "crash", 2.0)
 		shake = 1.6
 		_flash()
 		for px in [790.0, 850.0, 910.0]:
@@ -492,41 +509,63 @@ func _build_sar() -> void:
 		radio.region_rect = Rect2(0, 0, 16, 24)
 		radio.offset = Vector2(-8, -24)
 
-func _sar_actor(file: String, pos: Vector2) -> Sprite2D:
-	var tex := _sar_tex(file)
-	if tex == null:
+func _sar_actor(role: String, pos: Vector2) -> AnimatedSprite2D:
+	var ip := SAR_DIR + role + "Idle.png"
+	var wp := SAR_DIR + role + "Walk.png"
+	if not ResourceLoader.exists(ip) or not ResourceLoader.exists(wp):
 		return null
-	var s := Sprite2D.new()
-	s.texture = tex
+	var sf := Util.make_frames(ip, 32, 32, [["idle", 0, 0, 4, 5.0]])
+	var walk_tex := load(wp) as Texture2D
+	sf.add_animation("walk")
+	sf.set_animation_speed("walk", 10.0)
+	sf.set_animation_loop("walk", true)
+	for i in range(8):
+		var at := AtlasTexture.new()
+		at.atlas = walk_tex
+		at.region = Rect2(i * 32, 0, 32, 32)
+		sf.add_frame("walk", at)
+	var s := AnimatedSprite2D.new()
+	s.sprite_frames = sf
 	s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	s.centered = false
-	s.offset = Vector2(-16, -32)
+	s.offset = Vector2(-16, -31)
 	s.scale = Vector2(5, 5)
 	s.position = pos
 	s.z_index = 2
+	s.play("idle")
 	world.add_child(s)
 	sar_actors.append(s)
 	return s
 
-func _run_to(s: Sprite2D, x: float, dur: float) -> void:
+func _run_to(s: AnimatedSprite2D, x: float, dur: float) -> void:
 	if s == null:
 		return
 	s.flip_h = x < s.position.x
+	s.play("walk")
+	s.speed_scale = 1.4
 	var tw := s.create_tween()
 	tw.tween_property(s, "position:x", x, dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
-	var bob := s.create_tween().set_loops(maxi(1, int(dur / 0.3)))
-	bob.tween_property(s, "offset:y", -38.0, 0.15)
-	bob.tween_property(s, "offset:y", -32.0, 0.15)
+	tw.tween_callback(func() -> void:
+		s.play("idle")
+		s.speed_scale = 1.0)
+	var steps_n := int(dur / 0.28)
+	var st := s.create_tween().set_loops(steps_n)
+	st.tween_interval(0.28)
+	st.tween_callback(func() -> void: Sfx.play(self, "step", -12.0, randf_range(0.85, 1.15)))
 
 func _setup_sar() -> void:
-	var leader := _sar_actor("sar_leader_00.png", Vector2(250, FLOOR_Y))
-	var medic := _sar_actor("medic_00.png", Vector2(340, FLOOR_Y + 10))
-	var res_m := _sar_actor("sar_rescuer_male_00.png", Vector2(640, FLOOR_Y))
-	var res_f := _sar_actor("sar_rescuer_female_00.png", Vector2(740, FLOOR_Y + 10))
-	var p_leader := _sar_tex("sar_leader_00.png")
-	var p_medic := _sar_tex("medic_00.png")
-	var p_res_m := _sar_tex("sar_rescuer_male_00.png")
-	var p_res_f := _sar_tex("sar_rescuer_female_00.png")
+	var leader := _sar_actor("Leader", Vector2(250, FLOOR_Y))
+	var medic := _sar_actor("Medic", Vector2(340, FLOOR_Y + 10))
+	var res_m := _sar_actor("RescuerM", Vector2(640, FLOOR_Y))
+	if res_m != null:
+		res_m.flip_h = true
+	var res_f := _sar_actor("RescuerF", Vector2(740, FLOOR_Y + 10))
+	if res_f != null:
+		res_f.flip_h = true   # tim SAR di kanan menghadap ke kiri (ke arah komandan)
+	var p_leader := _sar_portrait("Leader")
+	var p_medic := _sar_portrait("Medic")
+	var p_res_m := _sar_portrait("RescuerM")
+	var p_res_f := _sar_portrait("RescuerF")
 	fade_rect.color.a = 1.0
 	var radio_icon: Texture2D = null
 	if _tex("radio.png") != null:
@@ -543,14 +582,19 @@ func _setup_sar() -> void:
 		_fade(0.0, 1.0)
 		siren_on = true
 		radio_ring = true
+		Sfx.play(self, "radio_ring")
+		static_snd = Sfx.loop(self, "radio_static", -14.0)
+		siren_snd = Sfx.loop(self, "@alarm_siren_loop", -22.0)
 		_talk("Radio", "\"Kriiing! Kriiing! ... Semua unit SAR, harap siaga! Panggilan darurat!\"", Color("7fd3ff"), radio_icon))
 
 	_at(6.2, func() -> void:
 		radio_ring = true
+		Sfx.play(self, "radio_ring")
 		_talk("Pusat Komando (Radio)", "\"Gempa bumi M 6,4 baru saja terjadi. SD Harapan Bangsa runtuh sebagian. Banyak siswa dan guru terjebak di dalam reruntuhan!\"", Color("7fd3ff"), radio_icon))
 
 	_at(11.2, func() -> void:
 		radio_ring = false
+		Sfx.stop(static_snd, 0.5)
 		_talk("Komandan Tim SAR", "\"Diterima, Pusat! Tim, kita berangkat sekarang! Bawa linggis, dongkrak hidrolik, dan papan penyeberangan!\"", Color("f5a623"), p_leader))
 
 	_at(15.0, func() -> void:
@@ -563,6 +607,7 @@ func _setup_sar() -> void:
 		_talk("Komandan Tim SAR", "\"Waktu sangat berharga. Semakin cepat korban dievakuasi, semakin besar peluang mereka selamat. Bergerak!\"", Color("f5a623"), p_leader))
 
 	_at(25.2, func() -> void:
+		Sfx.stop(siren_snd, 2.0)
 		shake = 0.15
 		_run_to(leader, 1100.0, 2.8)
 		_run_to(res_m, 1180.0, 3.0)
@@ -599,6 +644,7 @@ func _build_akhir() -> void:
 func _hop(a: Node2D) -> void:
 	if a == null:
 		return
+	Sfx.play(self, "freed", -8.0)
 	var y0 := a.position.y
 	var tw := a.create_tween().set_loops(2)
 	tw.tween_property(a, "position:y", y0 - 14.0, 0.14)
@@ -606,18 +652,22 @@ func _hop(a: Node2D) -> void:
 
 func _setup_akhir() -> void:
 	fade_rect.color.a = 1.0
-	var leader := _sar_actor("sar_leader_00.png", Vector2(170, FLOOR_Y))
-	var medic := _sar_actor("medic_00.png", Vector2(270, FLOOR_Y + 10))
-	var res_m := _sar_actor("sar_rescuer_male_00.png", Vector2(370, FLOOR_Y))
-	var res_f := _sar_actor("sar_rescuer_female_00.png", Vector2(460, FLOOR_Y + 10))
+	var leader := _sar_actor("Leader", Vector2(170, FLOOR_Y))
+	var medic := _sar_actor("Medic", Vector2(270, FLOOR_Y + 10))
+	var res_m := _sar_actor("RescuerM", Vector2(370, FLOOR_Y))
+	if res_m != null:
+		res_m.flip_h = true
+	var res_f := _sar_actor("RescuerF", Vector2(460, FLOOR_Y + 10))
+	if res_f != null:
+		res_f.flip_h = true   # tim SAR di kanan menghadap ke kiri (ke arah komandan)
 	var guru := _npc(3, Vector2(640, FLOOR_Y), 3.0, 2)
 	var rani := _npc(1, Vector2(720, FLOOR_Y + 6), 3.0, 2)
 	var sinta := _npc(2, Vector2(795, FLOOR_Y), 3.0, 2)
 	var ayu := _npc(6, Vector2(870, FLOOR_Y + 6), 3.0, 2)
 	var dito := _npc(4, Vector2(560, FLOOR_Y - 8), 3.0, 2)
-	var p_leader := _sar_tex("sar_leader_00.png")
-	var p_medic := _sar_tex("medic_00.png")
-	var p_res_m := _sar_tex("sar_rescuer_male_00.png")
+	var p_leader := _sar_portrait("Leader")
+	var p_medic := _sar_portrait("Medic")
+	var p_res_m := _sar_portrait("RescuerM")
 	var gold := Color("f5a623")
 
 	var lines: Array = [
@@ -634,7 +684,10 @@ func _setup_akhir() -> void:
 		[41.2, "Komandan Tim SAR", "\"Siapkan tas siaga bencana dan hafalkan nomor darurat, misalnya Basarnas 115. Persiapan kecil bisa menyelamatkan nyawa.\"", gold, p_leader],
 		[46.0, "Rani", "\"Siap! Kami akan mengingat semuanya dan mengajari teman-teman juga!\"", Color("ff8fa3"), _portrait(1, 0)],
 	]
-	_at(0.1, func() -> void: _fade(0.0, 1.2))
+	_at(0.1, func() -> void:
+		_fade(0.0, 1.2)
+		Sfx.play(self, "@win_jingle", -6.0)
+		Sfx.loop(self, "wind_loop", -26.0))
 	for ln in lines:
 		var tt: float = ln[0]
 		var sp: String = ln[1]
@@ -650,10 +703,11 @@ func _setup_akhir() -> void:
 	_at(50.5, func() -> void: _show_edu())
 
 func _show_edu() -> void:
-	if overlay.visible:
+	# Setelah cutscene penutup: layar tips keselamatan gempa (beberapa halaman).
+	if done:
 		return
-	overlay.visible = true
-	l_edu.text = "MISI SELESAI!\n\nSaat terjadi gempa bumi:\n- DROP, COVER, HOLD ON: merunduk, berlindung di bawah meja kokoh, dan berpegangan\n- Jangan berlari keluar saat tanah masih berguncang\n- Lindungi kepala dan leher; jauhi kaca, lemari, dan jendela\n- Setelah reda, keluar tertib lewat jalur evakuasi ke lapangan terbuka\n- Jangan pakai lift, dan waspadai gempa susulan\n- Siapkan tas siaga bencana dan hafalkan nomor darurat (Basarnas 115)\n\n[E / Spasi / Enter] Pilih Misi     [R] Main Tahap 2 lagi     [Esc] Menu"
+	done = true
+	get_tree().change_scene_to_file("res://scenes/level_2/tips_gempa.tscn")
 
 # ============================================================ alur
 func _go_next() -> void:
@@ -669,8 +723,11 @@ func _process(delta: float) -> void:
 		step_i += 1
 
 	if visible_chars < full_text.length():
+		var before := int(visible_chars)
 		visible_chars = minf(float(full_text.length()), visible_chars + 48.0 * delta)
 		label.text = full_text.substr(0, int(visible_chars))
+		if int(visible_chars) / 3 != before / 3 and speaker_label.text != "Narasi":
+			Sfx.play(self, "blip", -14.0, randf_range(0.9, 1.15))
 
 	if shake > 0.0:
 		shake = maxf(0.0, shake - delta)
@@ -694,6 +751,7 @@ func _advance() -> void:
 	# E / Spasi: selesaikan teks yang sedang diketik, atau langsung ke dialog berikutnya.
 	if done:
 		return
+	Sfx.play(self, "select", -8.0)
 	if visible_chars < full_text.length():
 		visible_chars = float(full_text.length())
 		label.text = full_text

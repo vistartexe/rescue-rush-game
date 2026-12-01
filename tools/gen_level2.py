@@ -204,6 +204,7 @@ def make_components():
     R.raw_sub(sf)
     root = N("PlayerSar", inst=inst)
     root.p("use_nozzle_anim", "false")
+    root.p("footsteps", "true")
     a = N("AnimatedSprite2D")
     a.override = True
     a.p("sprite_frames", 'SubResource("SF_sar")')
@@ -378,9 +379,12 @@ def make_level():
 
     # ---------------- Struktur
     st = root.add(N("Struktur", "Node2D"))
-    st.add(crect(R, "Fondasi", -160, FL1, 1420, 120, DARK, -8))
+    st.add(crect(R, "Fondasi", -700, FL1, 2500, 200, DARK, -8))
     st.add(body(R, "BatasKiri", -170, -200, 10, 600))
     st.add(body(R, "Halaman", -160, FL1, 220, 32, A2 + "ground_tile.png", 32))
+    # tanah di luar batas kamera (supaya tidak ada "jurang" / ruang kosong di kiri dan kanan)
+    st.add(trect(R, "TanahKiri", A2 + "ground_tile.png", -700, FL1, 540, 32, 0))
+    st.add(trect(R, "TanahKanan", A2 + "ground_tile.png", 1260, FL1, 540, 32, 0))
     # lantai 2 / atap lantai 1: dua segmen dengan lubang tangga
     LX = 330   # posisi tangga
     sl = st.add(N("PelatLantai2", "Node2D"))

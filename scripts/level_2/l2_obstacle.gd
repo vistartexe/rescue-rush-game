@@ -4,6 +4,7 @@ extends Node2D
 # Sub-node (diatur di scene): Sprite2D (gambar), Body (StaticBody2D, opsional = penghalang padat), Interact (Area2D).
 
 const Fx = preload("res://scripts/level_2/l2_fx.gd")
+const Sfx = preload("res://scripts/shared/sfx.gd")
 
 signal cleared
 
@@ -31,6 +32,7 @@ func interact(player: Node) -> void:
 		player.message.emit("Butuh %s untuk ini! Cari alatnya di sekitar sekolah." % tool_name, 3.0)
 		return
 	hits += 1
+	Sfx.play(self, "clank", -3.0, randf_range(0.9, 1.1))
 	var tw := create_tween()
 	tw.tween_property(self, "rotation", 0.04, 0.04)
 	tw.tween_property(self, "rotation", -0.04, 0.04)
@@ -43,6 +45,7 @@ func interact(player: Node) -> void:
 			for c in body.get_children():
 				if c is CollisionShape2D:
 					(c as CollisionShape2D).set_deferred("disabled", true)
+		Sfx.play(self, "door_creak" if open_frame >= 0 else "crumble", -2.0)
 		cleared.emit()
 		if open_frame >= 0 and sprite != null:
 			sprite.frame = open_frame

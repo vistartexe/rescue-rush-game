@@ -18,6 +18,10 @@ const MAX_LIVES := 3
 
 # false = jangan ganti animasi "spray" dengan sprite nozzle pemadam (dipakai pemain Tim SAR di Level 2).
 @export var use_nozzle_anim := true
+# true = bunyi langkah & lompat (dipakai Level 2).
+@export var footsteps := false
+const Sfx = preload("res://scripts/shared/sfx.gd")
+var _step_t := 0.0
 # true = pemain tidak menerima input gerak/aksi (misalnya saat dialog NPC berlangsung).
 var input_locked := false
 
@@ -183,6 +187,7 @@ func pick_victim(v: Node) -> void:
 		return
 	carrying = v
 	v.set_carried(self)
+	Sfx.play(self, "carry", -4.0)
 	message.emit("%s digendong. Bawa keluar ke area aman / pintu keluar di sebelah kiri!" % v.victim_name, 3.5)
 
 func drop_victim() -> Node:
@@ -244,6 +249,8 @@ func _physics_process(delta: float) -> void:
 		velocity.y += GRAVITY * delta
 		if is_on_floor() and jump_edge:
 			velocity.y = JUMP
+			if footsteps:
+				Sfx.play(self, "jump", -6.0)
 		crouching = is_on_floor() and ((controls_on and Input.is_key_pressed(KEY_SHIFT)) or (down and ladder == null))
 		var spd := SPEED
 		if crouching:
@@ -252,6 +259,16 @@ func _physics_process(delta: float) -> void:
 			spd *= 0.85
 		velocity.x = dirx * spd
 	move_and_slide()
+
+	if footsteps:
+		_step_t -= delta
+		if _step_t <= 0.0:
+			if climbing and absf(velocity.y) > 5.0:
+				Sfx.play(self, "ladder", -8.0, randf_range(0.9, 1.1))
+				_step_t = 0.24
+			elif is_on_floor() and absf(velocity.x) > 5.0:
+				Sfx.play(self, "step", -10.0, randf_range(0.85, 1.15))
+				_step_t = 0.28 if not crouching else 0.4
 
 	# semprot
 	var spraying := false

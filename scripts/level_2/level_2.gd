@@ -6,9 +6,10 @@ extends Node2D
 # Tujuan: masuk ke gedung sekolah yang runtuh, cari semua korban, evakuasi ke posko (kiri).
 
 const Fx = preload("res://scripts/level_2/l2_fx.gd")
+const Sfx = preload("res://scripts/shared/sfx.gd")
 
 const L2 := "res://assets/level2/"
-const LEVEL_RECT := Rect2(-165, 20, 1432, 320)
+const LEVEL_RECT := Rect2(-160, 20, 1422, 320)
 const SAVE_PATH := "user://rescue_rush.cfg"
 const GY := 300.0
 const KILL_Y := 372.0
@@ -25,6 +26,7 @@ const RESCUE_X := -140.0   # posisi korban pertama setelah diselamatkan (di depa
 @onready var world: Node2D = self
 var cam: Camera2D
 var result_layer: CanvasLayer
+var ambience: AudioStreamPlayer
 
 var delivered := 0
 var total := 0
@@ -50,6 +52,11 @@ func _ready() -> void:
 	var icon := load(L2 + "sar/sar_icon.png") as Texture2D
 	if icon != null:
 		hud.set_life_icon(icon)
+	# Penghalang -> korban yang tertimpa: korban baru bisa digendong setelah penghalangnya disingkirkan.
+	$Rintangan/BetonBuSari.cleared.connect($Korban/BuSari.free_up)
+	$Rintangan/BalokDito.cleared.connect($Korban/Dito.free_up)
+	ambience = Sfx.loop(self, "wind_loop", -16.0)
+	Sfx.play(self, "quake_big", -6.0)
 	_status()
 	hud.set_lives(player.lives)
 	hud.set_items(player.items)
@@ -106,6 +113,7 @@ func _process(delta: float) -> void:
 
 func _on_life_lost(lives_left: int, reason: String) -> void:
 	hud.set_lives(lives_left)
+	Sfx.play(self, "hurt")
 	if lives_left > 0:
 		hud.say("%s Nyawa tersisa: %d. Kembali ke titik pulih terakhir." % [reason, lives_left], 3.5)
 
@@ -123,6 +131,8 @@ func _wall_between(x: float, y: float) -> bool:
 
 func _aftershock() -> void:
 	shake = 1.6
+	Sfx.play(self, "aftershock_alert", -6.0)
+	Sfx.play(self, "quake_big", -2.0)
 	hud.say("GEMPA SUSULAN! Hindari tanda peringatan merah!", 3.0)
 	var base := player.global_position.x
 	var fy := player.global_position.y - 60.0
@@ -140,6 +150,7 @@ func _aftershock() -> void:
 func _drop_rock(x: float, land_y: float) -> void:
 	var marker: Sprite2D = null
 	var wtex := _tex("warning.png")
+	Sfx.play(self, "warning_beep", -6.0)
 	if wtex != null and land_y < 9000.0:
 		marker = Sprite2D.new()
 		marker.texture = wtex
@@ -167,6 +178,7 @@ func _drop_rock(x: float, land_y: float) -> void:
 			marker.queue_free()
 		if land_y < 9000.0:
 			Fx.puff(world, Vector2(x, land_y - 6.0), 0.9)
+			Sfx.play(self, "rock_hit", 0.0, randf_range(0.85, 1.1))
 			shake = maxf(shake, 0.35)
 			if not player.dead and absf(player.global_position.x - x) < 14.0 and absf(player.global_position.y - land_y) < 34.0:
 				player.kill("Tertimpa batu!"))
@@ -175,10 +187,13 @@ func _drop_rock(x: float, land_y: float) -> void:
 
 # ============================================================ menang / kalah
 func on_victim_freed(v: Node) -> void:
+	Sfx.play(self, "freed")
+	Sfx.play(self, "@victim_help_cry_woman" if v.victim_name == "Bu Sari" else "@victim_help_cry_kid", -6.0)
 	hud.say("%s berhasil dibebaskan! Tekan E untuk menggendong." % v.victim_name, 3.0)
 
 func on_delivered(v: Node) -> void:
 	v.deliver(Vector2(RESCUE_X + 24.0 * delivered, GY))
+	Sfx.play(self, "@rescue_success", -4.0)
 	delivered += 1
 	_status()
 	hud.say("%s selamat! (%d/%d)" % [v.victim_name, delivered, total], 3.0)
@@ -208,6 +223,8 @@ func _save_result(s: int) -> void:
 
 func _show_results() -> void:
 	results_shown = true
+	Sfx.stop(ambience, 1.0)
+	Sfx.play(self, "@win_jingle", -2.0)
 	stars = _stars_for(elapsed)
 	_save_result(stars)
 	player.set_physics_process(false)
@@ -262,6 +279,8 @@ func _result_label(text: String, pos: Vector2, sz: Vector2, font_sz: int, col: C
 
 func _on_died() -> void:
 	running = false
+	Sfx.stop(ambience, 0.5)
+	Sfx.play(self, "@lose_jingle")
 	hud.show_end("GAME OVER\n\nNyawa kamu habis.\nTim SAR harus menjaga diri: hindari batu jatuh saat gempa susulan\ndan jangan jatuh ke retakan lantai.\n\n[R] Coba lagi    [Esc] Menu")
 
 func _unhandled_input(event: InputEvent) -> void:

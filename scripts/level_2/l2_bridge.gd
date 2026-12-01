@@ -4,6 +4,7 @@ extends Node2D
 # Sub-node: Interact (Area2D), Papan (Sprite2D, tersembunyi), Body (StaticBody2D, nonaktif sampai dipasang).
 
 const Fx = preload("res://scripts/level_2/l2_fx.gd")
+const Sfx = preload("res://scripts/shared/sfx.gd")
 
 signal built
 
@@ -30,6 +31,7 @@ func interact(player: Node) -> void:
 		return
 	player.use_item("papan")
 	done = true
+	Sfx.play(self, "plank_place")
 	papan.visible = true
 	shape.set_deferred("disabled", false)
 	Fx.puff(get_parent(), position + Vector2(span * 0.5, -6), 1.2)

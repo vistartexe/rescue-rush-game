@@ -1,6 +1,8 @@
 extends Area2D
 # Barang yang diambil otomatis saat disentuh: kunci, kapak, APAR.
 
+const Sfx = preload("res://scripts/shared/sfx.gd")
+
 @export var item := "kunci"
 @export var label := "Kunci"
 
@@ -12,4 +14,5 @@ func _ready() -> void:
 func _on_body(b: Node) -> void:
 	if b.is_in_group("player"):
 		b.add_item(item, label)
+		Sfx.play(b, "pickup", -4.0)
 		queue_free()

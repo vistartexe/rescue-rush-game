@@ -24,7 +24,10 @@
 [ext_resource type="Texture2D" uid="uid://d4ng6cy2mp0sb" path="res://assets/RESCUE_RUSH_assets/07_vfx/sprites/lightning_strike_01.png" id="24_k8yan"]
 [ext_resource type="Texture2D" uid="uid://64rpejry7vvh" path="res://assets/RESCUE_RUSH_assets/07_vfx/sprites/lightning_strike_02.png" id="25_3xg2x"]
 [ext_resource type="Texture2D" uid="uid://cnh8xcjvpbemv" path="res://assets/RESCUE_RUSH_assets/07_vfx/sprites/lightning_strike_03.png" id="26_sgm17"]
+[ext_resource type="Script" path="res://scripts/level_3/jebakan_spawner.gd" id="27_l6qa4"]
 [ext_resource type="Script" uid="uid://clof2hxubvgee" path="res://assets/RESCUE_RUSH_assets/traplvl3/godot/mud_trap.gd" id="27_xnk72"]
+[ext_resource type="Script" uid="uid://8jft50xx765v" path="res://assets/RESCUE_RUSH_assets/RESCUE_RUSH_water_brown/godot/water_lanes.gd" id="28_anqgw"]
+[ext_resource type="Script" uid="uid://dm7r61vw5c40k" path="res://scripts/level_3/air_efek.gd" id="29_0y6fe"]
 [ext_resource type="Texture2D" uid="uid://mmxek6np7iw3" path="res://assets/RESCUE_RUSH_assets/pix_v2/house_roof_B.png" id="40_roofb"]
 [ext_resource type="Texture2D" uid="uid://ll4ap776lx54" path="res://assets/RESCUE_RUSH_assets/pix_v2/house_roof_C.png" id="41_roofc"]
 
@@ -299,17 +302,90 @@ script = ExtResource("22_t7g7i")
 script = ExtResource("23_7b70c")
 
 [node name="Jebakan" type="Node2D" parent="." unique_id=1738584093]
+script = ExtResource("27_l6qa4")
 
 [node name="JebakanA" type="Node2D" parent="Jebakan" unique_id=2031809975]
 position = Vector2(900, 0)
 script = ExtResource("27_xnk72")
 lane = 0
 
+[node name="JebakanA3" type="Node2D" parent="Jebakan" unique_id=703923518]
+position = Vector2(850, 0)
+script = ExtResource("27_xnk72")
+
+[node name="JebakanA4" type="Node2D" parent="Jebakan" unique_id=886217601]
+position = Vector2(790, 0)
+script = ExtResource("27_xnk72")
+lane = 2
+
+[node name="JebakanA5" type="Node2D" parent="Jebakan" unique_id=2088081611]
+position = Vector2(800, 0)
+script = ExtResource("27_xnk72")
+lane = 0
+
+[node name="JebakanA2" type="Node2D" parent="Jebakan" unique_id=978141848]
+position = Vector2(1200, 0)
+script = ExtResource("27_xnk72")
+
+[node name="JebakanA6" type="Node2D" parent="Jebakan" unique_id=410836340]
+position = Vector2(500, 0)
+script = ExtResource("27_xnk72")
+lane = 0
+
+[node name="JebakanA7" type="Node2D" parent="Jebakan" unique_id=1803924031]
+position = Vector2(450, 0)
+script = ExtResource("27_xnk72")
+
+[node name="JebakanA8" type="Node2D" parent="Jebakan" unique_id=1661117468]
+position = Vector2(420, 0)
+script = ExtResource("27_xnk72")
+lane = 2
+
+[node name="JebakanA9" type="Node2D" parent="Jebakan" unique_id=685215412]
+position = Vector2(370, 0)
+script = ExtResource("27_xnk72")
+lane = 0
+
+[node name="JebakanA10" type="Node2D" parent="Jebakan" unique_id=507097295]
+position = Vector2(240, 0)
+script = ExtResource("27_xnk72")
+
+[node name="JebakanA11" type="Node2D" parent="Jebakan" unique_id=1257769415]
+position = Vector2(260, 0)
+script = ExtResource("27_xnk72")
+lane = 2
+
+[node name="JebakanA12" type="Node2D" parent="Jebakan" unique_id=754505336]
+position = Vector2(290, 0)
+script = ExtResource("27_xnk72")
+lane = 0
+
+[node name="JebakanA13" type="Node2D" parent="Jebakan" unique_id=1887308286]
+position = Vector2(190, 0)
+script = ExtResource("27_xnk72")
+
 [node name="JebakanB" type="Node2D" parent="Jebakan" unique_id=2109624405]
+position = Vector2(1600, 0)
+script = ExtResource("27_xnk72")
+
+[node name="JebakanB2" type="Node2D" parent="Jebakan" unique_id=1657382931]
 position = Vector2(1500, 0)
 script = ExtResource("27_xnk72")
+lane = 0
 
 [node name="JebakanC" type="Node2D" parent="Jebakan" unique_id=1031047147]
 position = Vector2(1800, 0)
 script = ExtResource("27_xnk72")
 lane = 2
+
+[node name="JebakanC2" type="Node2D" parent="Jebakan" unique_id=1630235781]
+position = Vector2(1650, 0)
+script = ExtResource("27_xnk72")
+lane = 2
+
+[node name="AirAliran" type="Node2D" parent="." unique_id=175445489]
+position = Vector2(-1400, 1)
+script = ExtResource("28_anqgw")
+
+[node name="AirEfek" type="Node2D" parent="." unique_id=2080644100]
+script = ExtResource("29_0y6fe")

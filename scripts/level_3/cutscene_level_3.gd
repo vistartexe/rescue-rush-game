@@ -41,7 +41,6 @@ var _steps: Array = []
 var _step_index: int = -1
 var _typing: Tween
 var _busy: bool = true
-var _base: String = ""   # folder aset yang ditemukan otomatis
 var _rain_sprites: Array = []
 
 # Objek yang diubah selama cutscene berjalan.
@@ -330,6 +329,7 @@ func _add_house_on_water(rel: String, x: float, water_y: float, sc: float) -> Sp
 	_world.add_child(s)
 	return s
 
+const WATER_DIR := "res://assets/RESCUE_RUSH_assets/RESCUE_RUSH_water_brown/"
 const AP := "res://assets/RESCUE_RUSH_assets/pix_v2/"
 
 func _ptex(file: String) -> Texture2D:
@@ -375,24 +375,26 @@ func _make_water(x: float, surface_y: float, w: float) -> Node2D:
 	var holder := Node2D.new()
 	holder.position = Vector2(x, surface_y)
 	if _flood_frames.is_empty():
-		for i in range(4):
-			_flood_frames.append(_ptex("flood_water_%d.png" % i))
-	# Badan air: cokelat keruh polos, supaya tidak terlihat seperti tembok bata.
-	var body := ColorRect.new()
-	body.color = Color8(102, 94, 68)
-	body.position = Vector2(0.0, 10.0)
-	body.size = Vector2(w, 420.0)
-	body.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		for i in range(8):
+			_flood_frames.append(load(WATER_DIR + "sprites/edge_crest_loop_%02d.png" % i))
+	# Badan air: tile arus cokelat yang diulang.
+	var body := Sprite2D.new()
+	body.texture = load(WATER_DIR + "tiles_static/water_flow_static.png")
+	body.centered = false
+	body.position = Vector2(0.0, 11.0)
+	body.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	body.region_enabled = true
+	body.region_rect = Rect2(0.0, 0.0, w, 420.0)
 	holder.add_child(body)
-	# Permukaan: hanya 6 baris teratas tile air (busa + gelombang), dibuat bergelombang di _process.
+	# Permukaan: garis ombak (crest) yang beranimasi.
 	var tile := Sprite2D.new()
 	tile.texture = _flood_frames[0]
 	_water_tiles.append(tile)
 	tile.centered = false
-	tile.scale = Vector2(2.0, 2.0)
+	tile.position = Vector2(0.0, -5.0)
 	tile.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	tile.region_enabled = true
-	tile.region_rect = Rect2(0.0, 0.0, w / 2.0, 6.0)
+	tile.region_rect = Rect2(0.0, 0.0, w, 16.0)
 	holder.add_child(tile)
 	_world.add_child(holder)
 	return holder

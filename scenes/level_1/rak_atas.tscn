@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dvf005bjgyr2e"]
+
+[ext_resource type="Texture2D" uid="uid://ca8s1m05egn73" path="res://assets/sierrassets furniture pack/furniture/individual sprites/part-Slice 271.png" id="1_tit6q"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5bdln"]
+size = Vector2(25, 15)
+
+[node name="RakAtas" type="Node2D" unique_id=1434710341]
+z_index = -5
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1752848385]
+position = Vector2(3, 3)
+texture = ExtResource("1_tit6q")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1265947938]
+position = Vector2(2.5, 2.5)
+shape = SubResource("RectangleShape2D_5bdln")

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://biv4d82m68fxu"]
+
+[ext_resource type="Script" uid="uid://drp7j8n2kh1c" path="res://scripts/trap_zone.gd" id="1_svk5y"]
+[ext_resource type="Texture2D" uid="uid://dybbk3owuwpub" path="res://assets/level2/slab.png" id="2_nhxoo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5bdln"]
+size = Vector2(31, 29)
+
+[node name="trap_zone" type="Area2D" unique_id=947079658]
+script = ExtResource("1_svk5y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=283015878]
+shape = SubResource("RectangleShape2D_5bdln")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1094665265]
+position = Vector2(-1.4444449, -1.392857)
+scale = Vector2(0.6076389, 0.5392857)
+texture = ExtResource("2_nhxoo")

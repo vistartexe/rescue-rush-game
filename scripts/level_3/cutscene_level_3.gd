@@ -21,7 +21,7 @@ const P_OBJ := "10_interactive_objects/sprites/"
 const P_UI := "11_ui_hud/sprites/"
 
 @export_enum("intro", "edukasi") var mode: String = "intro"
-@export_file("*.tscn") var next_scene_after_intro: String = "res://scenes/level_3/level_3_flood.tscn"
+@export_file("*.tscn") var next_scene_after_intro: String = "res://scenes/level_3_flood/level_3_flood.tscn"
 @export_file("*.tscn") var next_scene_after_edukasi: String = "res://scenes/shared/menu.tscn"
 
 var _world: Node2D
@@ -128,7 +128,7 @@ func _build_ui() -> void:
 	_hint_label.position = Vector2(470.0, 110.0)
 	_hint_label.size = Vector2(390.0, 20.0)
 	_hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_hint_label.text = "[E / Spasi / klik] lanjut    [Enter] lewati"
+	_hint_label.text = "[Spasi / klik] lanjut    [Esc] lewati"
 	_hint_label.add_theme_font_size_override("font_size", 12)
 	_hint_label.add_theme_color_override("font_color", Color("a8a08c"))
 	_panel.add_child(_hint_label)
@@ -218,14 +218,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	var advance: bool = false
 
-	# Kontrol dialog (sama untuk semua level):
-	#   E / Spasi / klik = lanjut dialog,  Enter = lewati cutscene.
 	var key := event as InputEventKey
 	if key != null and key.pressed and not key.echo:
-		if key.keycode == KEY_ENTER or key.keycode == KEY_KP_ENTER or key.keycode == KEY_ESCAPE:
+		if key.keycode == KEY_ESCAPE:
 			_finish()
 			return
-		if key.keycode == KEY_E or key.keycode == KEY_SPACE:
+		if key.keycode == KEY_SPACE or key.keycode == KEY_ENTER or key.keycode == KEY_KP_ENTER:
 			advance = true
 
 	var click := event as InputEventMouseButton
@@ -712,7 +710,7 @@ func _build_edukasi() -> Array:
 		 "text": "Kenakan pelampung, tetap tenang di perahu, dan ikuti arahan petugas SAR. Keselamatan bersama dimulai dari kepatuhan pada petunjuk yang benar.",
 		 "do": _edu_icon.bind(5)},
 		{"title": "Misi Selesai",
-		 "text": "Terima kasih sudah menjadi bagian dari tim SAR! Tekan E / Spasi untuk kembali ke menu.",
+		 "text": "Terima kasih sudah menjadi bagian dari tim SAR! Tekan Spasi untuk kembali ke menu.",
 		 "do": _edu_icon.bind(-1)},
 	]
 

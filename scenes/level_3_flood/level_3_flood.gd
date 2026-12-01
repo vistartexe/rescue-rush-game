@@ -6,9 +6,9 @@ extends Node2D
 @export var star_time: float = 120.0      # semua selamat sebelum detik ini = bintang "Cepat"
 @export var star_on_texture: Texture2D   # gambar bintang menyala (star_rating_00)
 @export var star_off_texture: Texture2D  # gambar bintang mati (star_rating_01)
-@export_file("*.tscn") var edukasi_scene: String = "res://scenes/level_3/edukasi_level_3.tscn"
-@export_file("*.tscn") var intro_scene: String = "res://scenes/level_3/cutscene_level_3.tscn"
-@export_file("*.tscn") var menu_scene: String = "res://scenes/shared/menu.tscn"
+@export_file("*.tscn") var edukasi_scene: String = "res://scenes/level_3_flood/edukasi_level_3.tscn"
+@export_file("*.tscn") var intro_scene: String = "res://scenes/level_3_flood/cutscene_level_3.tscn"
+@export_file("*.tscn") var menu_scene: String = "res://scenes/menu.tscn"
 @export var play_intro_first: bool = true   # matikan kalau mau langsung tes gameplay
 
 @onready var boat = $Boat

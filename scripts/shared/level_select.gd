@@ -269,7 +269,7 @@ func _ready() -> void:
 		for meta_name in ["level3_result", "level3_intro_done"]:
 			if Engine.has_meta(meta_name):
 				Engine.remove_meta(meta_name)
-		get_tree().change_scene_to_file("res://scenes/level_3/cutscene_level_3.tscn")
+		get_tree().change_scene_to_file("res://scenes/level_3_flood/cutscene_level_3.tscn")
 	)
 	add_child(btn_lvl3)
 

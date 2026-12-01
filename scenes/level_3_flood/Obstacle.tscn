@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://jneilq2afybs"]
 
-[ext_resource type="Script" uid="uid://lokf3fkfsxls" path="res://scripts/level_3/obstacle.gd" id="1_3xxge"]
+[ext_resource type="Script" uid="uid://lokf3fkfsxls" path="res://scenes/level_3_flood/obstacle.gd" id="1_3xxge"]
 
 [node name="Obstacle" type="Node2D" unique_id=2073836255]
 script = ExtResource("1_3xxge")

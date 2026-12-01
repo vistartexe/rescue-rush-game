@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b76cypyjq0krp"]
 
-[ext_resource type="Script" uid="uid://cgihfd1vl6a3e" path="res://scripts/level_3/boat.gd" id="1_lul5x"]
+[ext_resource type="Script" uid="uid://cgihfd1vl6a3e" path="res://scenes/level_3_flood/boat.gd" id="1_lul5x"]
 [ext_resource type="Texture2D" uid="uid://b13omgk3a0b3g" path="res://assets/RESCUE_RUSH_assets/08_vehicles_equipment/sprites/boat_with_sar_00.png" id="2_w4oal"]
 [ext_resource type="Texture2D" uid="uid://dyjv3nu5lcl75" path="res://assets/RESCUE_RUSH_assets/08_vehicles_equipment/sprites/boat_with_sar_01.png" id="3_c517f"]
 [ext_resource type="Texture2D" uid="uid://wjvwidoepfu2" path="res://assets/RESCUE_RUSH_assets/08_vehicles_equipment/sprites/boat_with_sar_02.png" id="4_ux8hd"]

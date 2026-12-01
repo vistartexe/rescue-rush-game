@@ -8,7 +8,7 @@ const LANE_Y = [2.0, 38.0, 74.0]
 
 @export var texture: Texture2D                       # gambar rintangan
 @export_enum("Atas", "Tengah", "Bawah") var lane: int = 1   # jalur tempat rintangan berada
-@export var drift_speed: float = 25.0                # kecepatan hanyut ke kanan
+@export var drift_speed: float = 65.0                # kecepatan hanyut ke kanan (makin besar makin cepat)
 @export var hit_half_width: float = 20.0             # setengah lebar area tabrakan
 @export var damage: int = 1
 @export var wrap_min_x: float = -500.0               # titik muncul lagi (kiri)

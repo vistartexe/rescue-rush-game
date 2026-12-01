@@ -55,6 +55,32 @@ var _boat6: AnimatedSprite2D
 var _eq_items: Array = []
 var _team5: Array = []
 
+# Percakapan (gelembung ucapan)
+var _chat_node: Node2D = null          # pemilik timer percakapan (ikut hilang saat scene diganti)
+var _chat_lines: Array = []
+var _chat_i: int = 0
+var _chat_loop: bool = true
+var _chat_actors: Array = []           # tokoh yang saling menoleh saat ada yang bicara
+var _bubble: Node2D = null
+var _cast: Dictionary = {}             # nama tokoh -> node
+var _car: Sprite2D = null
+var _leader: AnimatedSprite2D = null
+
+# Kuis
+var _quiz_active: bool = false
+var _quiz_done: bool = false
+var _quiz_layer: Control
+var _quiz_header: Label
+var _quiz_question: Label
+var _quiz_feedback: Label
+var _quiz_hint: Label
+var _quiz_next_btn: Button
+var _quiz_buttons: Array = []
+var _quiz_i: int = 0
+var _quiz_score: int = 0
+var _quiz_answered: bool = false
+var _quiz_map: Array = []
+
 
 func _ready() -> void:
 	_world = Node2D.new()
@@ -214,6 +240,9 @@ func _finish() -> void:
 		_text_label.visible_ratio = 1.0
 		
 func _unhandled_input(event: InputEvent) -> void:
+	if _quiz_active:
+		_quiz_input(event)
+		return
 	if _busy:
 		return
 	var advance: bool = false
@@ -241,6 +270,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _clear_world() -> void:
+	_stop_chat()
+	_chat_actors.clear()
+	_cast.clear()
+	_car = null
+	_leader = null
 	for child in _world.get_children():
 		child.queue_free()
 	_rain_sprites.clear()
@@ -471,36 +505,221 @@ func _shake(strength: float, seconds: float) -> void:
 	tw.tween_property(_world, "position", Vector2.ZERO, 0.05)
 
 
+# ------------------------------------------------ Percakapan: gelembung ucapan
+
+# Tokoh warga yang ikut percakapan (saling menoleh, melompat kecil saat bicara).
+func _actor(prefix: String, first: int, count: int, fps: float, x: float, ground_y: float, sc: float = 3.0) -> AnimatedSprite2D:
+	var a := _add_anim(P_VILL + prefix, first, count, fps, x, ground_y, sc)
+	a.set_meta("prefix", prefix)
+	a.set_meta("base_y", a.position.y)
+	_chat_actors.append(a)
+	return a
+
+
+# Ganti animasi tokoh (mis. panik = frame 12-15).
+func _set_frames(node: AnimatedSprite2D, first: int, count: int, fps: float) -> void:
+	var prefix: String = node.get_meta("prefix", "")
+	var frames := SpriteFrames.new()
+	frames.set_animation_loop("default", true)
+	frames.set_animation_speed("default", fps)
+	for i in range(count):
+		var tex := _tex("%s%s_%02d.png" % [P_VILL, prefix, first + i])
+		if tex != null:
+			frames.add_frame("default", tex)
+	node.sprite_frames = frames
+	node.play("default")
+
+
+# lines: [{"who": node, "text": "...", "do": Callable (opsional)}]
+func _start_chat(lines: Array, loop: bool = true, delay: float = 0.6) -> void:
+	_stop_chat()
+	_chat_lines = lines
+	_chat_i = 0
+	_chat_loop = loop
+	_chat_node = Node2D.new()
+	_world.add_child(_chat_node)
+	var tw := _chat_node.create_tween()
+	tw.tween_interval(delay)
+	tw.tween_callback(_chat_tick)
+
+
+func _stop_chat() -> void:
+	if _chat_node != null and is_instance_valid(_chat_node):
+		_chat_node.queue_free()
+	_chat_node = null
+	if _bubble != null and is_instance_valid(_bubble):
+		_bubble.queue_free()
+	_bubble = null
+
+
+func _chat_tick() -> void:
+	if _chat_node == null or not is_instance_valid(_chat_node):
+		return
+	if _chat_i >= _chat_lines.size():
+		if not _chat_loop:
+			return
+		_chat_i = 0
+	var line: Dictionary = _chat_lines[_chat_i]
+	_chat_i += 1
+	var text: String = line["text"]
+	var dur: float = maxf(3.0, text.length() * 0.075)
+	if line.has("do"):
+		var action: Callable = line["do"]
+		action.call()
+	var who = line["who"]
+	if is_instance_valid(who):
+		_say(who, text, dur)
+	var tw := _chat_node.create_tween()
+	tw.tween_interval(dur + 0.5)
+	tw.tween_callback(_chat_tick)
+
+
+func _say(who: AnimatedSprite2D, text: String, seconds: float) -> void:
+	if _bubble != null and is_instance_valid(_bubble):
+		_bubble.queue_free()
+	for other in _chat_actors:
+		if is_instance_valid(other) and other != who:
+			other.flip_h = other.position.x > who.position.x    # lawan bicara menoleh
+	_hop(who)
+	var frame_h: float = 32.0
+	if who.sprite_frames != null and who.sprite_frames.get_frame_count("default") > 0:
+		var tex: Texture2D = who.sprite_frames.get_frame_texture("default", 0)
+		if tex != null:
+			frame_h = tex.get_height()
+	var top_y: float = who.position.y - frame_h * who.scale.y * 0.5 - 4.0
+	_bubble = _make_bubble(text, Vector2(who.position.x, top_y), seconds)
+
+
+# Loncat kecil (tanda sedang bicara / bereaksi).
+func _hop(node: Node2D) -> void:
+	var base: float = node.get_meta("base_y", node.position.y)
+	var tw := node.create_tween()
+	tw.tween_property(node, "position:y", base - 8.0, 0.09).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(node, "position:y", base, 0.09).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_property(node, "position:y", base - 4.0, 0.08)
+	tw.tween_property(node, "position:y", base, 0.08)
+
+
+# Gelembung ucapan; ujung ekornya (tip) menunjuk kepala pembicara.
+func _make_bubble(text: String, tip: Vector2, seconds: float) -> Node2D:
+	var width: float = 240.0
+	var lines: int = maxi(1, int(ceil(text.length() / 27.0)))
+	var height: float = 20.0 + 19.0 * lines
+	var root := Node2D.new()
+	root.position = tip
+	root.z_index = 50
+	var left: float = clampf(tip.x - width * 0.5, 8.0, SCREEN.x - width - 8.0) - tip.x
+	var top: float = maxf(-height - 10.0, 8.0 - tip.y)
+	var panel := Panel.new()
+	panel.position = Vector2(left, top)
+	panel.size = Vector2(width, height)
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var st := StyleBoxFlat.new()
+	st.bg_color = Color(1.0, 0.99, 0.95)
+	st.border_color = Color(0.1, 0.09, 0.16)
+	st.set_border_width_all(3)
+	st.set_corner_radius_all(8)
+	panel.add_theme_stylebox_override("panel", st)
+	root.add_child(panel)
+	var label := Label.new()
+	label.position = Vector2(10.0, 7.0)
+	label.size = Vector2(width - 20.0, height - 12.0)
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.text = text
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.add_theme_font_size_override("font_size", 14)
+	label.add_theme_color_override("font_color", Color(0.1, 0.09, 0.16))
+	panel.add_child(label)
+	# ekor gelembung
+	var tail := Polygon2D.new()
+	tail.polygon = PackedVector2Array([Vector2(-6.0, top + height - 3.0), Vector2(6.0, top + height - 3.0), Vector2(0.0, 0.0)])
+	tail.color = Color(1.0, 0.99, 0.95)
+	root.add_child(tail)
+	var edge := Line2D.new()
+	edge.points = PackedVector2Array([Vector2(-6.0, top + height - 1.0), Vector2(0.0, 0.0), Vector2(6.0, top + height - 1.0)])
+	edge.width = 3.0
+	edge.default_color = Color(0.1, 0.09, 0.16)
+	root.add_child(edge)
+	_world.add_child(root)
+	root.scale = Vector2(0.4, 0.4)
+	var tw := root.create_tween()
+	tw.tween_property(root, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(maxf(0.2, seconds))
+	tw.tween_property(root, "modulate:a", 0.0, 0.25)
+	tw.tween_callback(root.queue_free)
+	return root
+
+
 # ------------------------------------------------------------ Scene 1 sampai 6
 
 func _build_s1() -> Array:
-	_scene_title = "Scene 1 - Kehidupan Normal"
+	_scene_title = "Scene 1 - Pagi di Desa A"
 	_rect(Color("8fd3ff"), 0, 0, 960, 380)    # langit
 	_rect(Color("6dbb4f"), 0, 230, 960, 150)  # rumput
-	_add_sprite(P_ENV + "houses_wood_00.png", 150, 280, 3.0)
-	_add_sprite(P_ENV + "houses_concrete_00.png", 400, 280, 3.0)
-	_add_sprite(P_ENV + "houses_wood_01.png", 650, 280, 3.0)
-	_add_sprite(P_ENV + "houses_concrete_01.png", 880, 280, 3.0)
+	_add_sprite(P_ENV + "houses_wood_00.png", 120, 280, 3.0)
+	_add_sprite(P_ENV + "houses_wood_01.png", 690, 280, 3.0)
+	_add_sprite(P_ENV + "houses_concrete_01.png", 900, 280, 3.0)
 	_add_sprite(P_ENV + "trees_00.png", 40, 290, 3.0)
-	_add_sprite(P_ENV + "trees_01.png", 525, 290, 3.0)
-	_add_sprite(P_ENV + "street_lamps_00.png", 275, 300, 3.0)
+	_add_sprite(P_ENV + "trees_01.png", 595, 290, 3.0)
+	_add_sprite(P_ENV + "street_lamps_00.png", 250, 300, 3.0)
 	for i in range(11):
 		_add_sprite(P_ENV + "roads_00.png", 48.0 + 96.0 * i, 335, 3.0)
 
-	# Warga yang berjalan (frame 4-7) dan yang berdiri/bermain (frame 0-3).
-	var walker := _add_anim(P_VILL + "adult_male", 4, 4, 6.0, 120, 340, 3.0)
-	_patrol(walker, 120.0, 760.0, 8.0)
-	var walker2 := _add_anim(P_VILL + "farmer", 4, 4, 6.0, 300, 340, 3.0)
-	_patrol(walker2, 300.0, 880.0, 10.0)
-	_add_anim(P_VILL + "adult_female", 0, 4, 4.0, 360, 345, 3.0)
-	_add_anim(P_VILL + "village_worker", 0, 4, 4.0, 480, 345, 3.0)
-	_add_anim(P_VILL + "young_boy", 0, 4, 4.0, 560, 345, 3.0)
-	_add_anim(P_VILL + "young_girl", 0, 4, 4.0, 620, 345, 3.0)
-	_add_anim(P_VILL + "elderly_woman", 0, 4, 4.0, 760, 345, 3.0)
+	# Warung Mbah Tini. Urutan gambar: bagian belakang -> Mbah Tini -> meja depan
+	# (supaya Mbah Tini terlihat berdiri di belakang meja).
+	var wx: float = 420.0
+	_add_px("warung_back.png", wx, 318.0, 2.0)
+	_cast["mbah"] = _actor("elderly_woman", 0, 4, 4.0, wx, 300.0, 3.0)
+	_add_px("warung_front.png", wx, 318.0, 2.0)
+
+	# Pembeli yang ngobrol di depan warung.
+	_cast["dedi"] = _actor("adult_male", 0, 4, 4.0, 335, 346, 3.0)
+	_cast["sri"] = _actor("adult_female", 0, 4, 4.0, 485, 350, 3.0)
+	_cast["joko"] = _actor("farmer", 0, 4, 4.0, 575, 346, 3.0)
+	_cast["dedi"].flip_h = false
+	_cast["joko"].flip_h = true
+
+	# Anak-anak berlarian, warga lain berjalan.
+	var boy := _add_anim(P_VILL + "young_boy", 4, 4, 8.0, 650, 352, 3.0)
+	_patrol(boy, 640.0, 900.0, 4.0)
+	_cast["boy"] = boy
+	var girl := _add_anim(P_VILL + "young_girl", 4, 4, 8.0, 880, 356, 3.0)
+	_patrol(girl, 700.0, 880.0, 3.5)
+	var walker := _add_anim(P_VILL + "village_worker", 4, 4, 6.0, 90, 372, 3.0)
+	_patrol(walker, 90.0, 800.0, 9.0)
+
+	# Mobil lewat (aset mobil yang nanti jadi rintangan hanyut), muncul di tengah percakapan.
+	_car = _add_sprite(P_OBS + "obstacles_07.png", -150, 384, 3.0)
+	_car.z_index = 5
+	_bob(_car, 1.5, 0.12)
 	return [
-		{"text": "Desa A, pagi hari. Warga beraktivitas seperti biasa: berjalan, bekerja, dan anak-anak bermain di jalan desa."},
-		{"text": "Suasana desa terasa damai. Di hulu sungai, sebuah bendungan menahan air untuk kebutuhan desa ini."},
+		{"text": "Pagi di Desa A. Di warung Mbah Tini, warga sarapan sambil ngobrol santai. Ada yang cerita soal lomba, ada yang bahas panen.", "do": _s1_chat},
+		{"text": "Anak-anak berlarian di jalan, sesekali mobil lewat. Desa terasa damai. Di hulu sungai, sebuah bendungan menahan air untuk kebutuhan warga."},
 	]
+
+
+func _s1_chat() -> void:
+	var c: Dictionary = _cast
+	_start_chat([
+		{"who": c["mbah"], "text": "Pagi, Pak Dedi! Kopi hitam seperti biasa?"},
+		{"who": c["dedi"], "text": "Iya, Mbah. Sama pisang goreng dua ya. Dingin-dingin begini enaknya yang hangat."},
+		{"who": c["sri"], "text": "Pak Joko, kemarin anak saya juara dua lomba lari, lho!"},
+		{"who": c["joko"], "text": "Wah, hebat, Bu! Anak saya cuma juara makan kerupuk, hahaha."},
+		{"who": c["dedi"], "text": "Hahaha! Tapi serius, padi sudah mulai menguning. Panen kali ini pasti bagus."},
+		{"who": c["mbah"], "text": "Alhamdulillah. Air bendungan juga lancar, semua sawah kebagian."},
+		{"who": c["boy"], "text": "Ibu, lihat! Ada mobil lewat, kencang banget!", "do": _s1_car_pass},
+		{"who": c["sri"], "text": "Hati-hati, Nak! Jangan main di tengah jalan!"},
+		{"who": c["joko"], "text": "Mbah, tambah teh manis satu ya. Gorengannya enak betul."},
+		{"who": c["mbah"], "text": "Sebentar, Pak. Hati-hati, masih panas."},
+	])
+
+
+func _s1_car_pass() -> void:
+	if _car == null or not is_instance_valid(_car):
+		return
+	_car.position.x = -150.0
+	var tw := _car.create_tween()
+	tw.tween_property(_car, "position:x", 1120.0, 6.0)
 
 
 func _build_s2() -> Array:
@@ -508,16 +727,44 @@ func _build_s2() -> Array:
 	_add_storm_background()
 	_add_ground()
 	_dam = _add_px("dam_intact.png", 316.0, 346.0, 4.0)   # mentok kiri: tepi kiri bendungan di luar layar
+	# Warga dan petugas yang cemas melihat bendungan.
+	_cast["joko"] = _actor("farmer", 0, 4, 4.0, 690, 374, 3.0)
+	_cast["anton"] = _actor("village_worker", 0, 4, 4.0, 795, 374, 3.0)
+	_cast["sri"] = _actor("adult_female", 0, 4, 4.0, 895, 374, 3.0)
+	for key in _cast:
+		_cast[key].flip_h = true      # menghadap ke bendungan
 	_add_rain(0.6)
 	return [
-		{"text": "Langit berubah mendung. Hujan deras turun terus-menerus, dan permukaan air di bendungan semakin naik."},
-		{"text": "Dinding bendungan tidak kuat menahan tekanan air. Retakan mulai muncul dan air merembes keluar.", "do": _s2_crack},
+		{"text": "Hujan deras tak kunjung berhenti. Di dekat bendungan, warga dan petugas mulai cemas melihat air waduk yang terus naik.", "do": _s2_chat},
+		{"text": "Tiba-tiba, retakan muncul di dinding bendungan dan air merembes keluar!", "do": _s2_crack},
 	]
+
+
+func _s2_chat() -> void:
+	var c: Dictionary = _cast
+	_start_chat([
+		{"who": c["joko"], "text": "Hujannya nggak berhenti-berhenti dari semalam, Pak Anton."},
+		{"who": c["anton"], "text": "Iya, Pak. Semua pintu air sudah dibuka, tapi air waduk masih naik terus."},
+		{"who": c["sri"], "text": "Aduh, semoga tembok bendungannya kuat ya. Rumah saya persis di bawah sana."},
+		{"who": c["anton"], "text": "Tenang, Bu. Biar saya periksa tembok bendungan sekali lagi."},
+		{"who": c["joko"], "text": "Saya ikut, Pak. Perasaan saya nggak enak dari tadi."},
+	])
 
 
 func _s2_crack() -> void:
 	_dam.texture = _ptex("dam_cracked.png")
 	_flash_screen()
+	_shake(3.0, 0.5)
+	var c: Dictionary = _cast
+	for key in c:
+		if is_instance_valid(c[key]):
+			_set_frames(c[key], 12, 4, 6.0)     # panik, tangan di atas kepala
+			_hop(c[key])
+	_start_chat([
+		{"who": c["anton"], "text": "Astaga! Ada retakan di tembok bendungan, dan airnya merembes!"},
+		{"who": c["sri"], "text": "Cepat kabari warga! Suruh semuanya mengungsi sekarang juga!"},
+		{"who": c["joko"], "text": "Saya lari ke desa dulu! Bunyikan sirene, Pak Anton!"},
+	], false, 0.4)
 
 
 func _build_s3() -> Array:
@@ -685,39 +932,47 @@ func _s6_boat_in() -> void:
 # ------------------------------------------------------------------ Scene 8
 
 func _build_edukasi() -> Array:
-	_scene_title = "Scene 8 - Pelajaran dari Misi"
+	_scene_title = "Pelajaran dari Misi"
 	_rect(Color("1d2b53"), 0, 0, 960, 540)
 	_rect(Color("26397a"), 0, 0, 960, 60)
 	_icon_holder = Node2D.new()
 	_world.add_child(_icon_holder)
+	# Kapten Raka, pemandu edukasi: melompat kecil tiap ganti halaman.
+	_leader = _add_anim(P_SAR + "sar_leader", 0, 4, 4.0, 140, 366, 5.0)
+	_leader.set_meta("base_y", _leader.position.y)
 	return [
-		{"title": "Pentingnya Peringatan Dini",
-		 "text": "Peringatan dini memberi waktu untuk bersiap. Saat sirene atau pengumuman resmi terdengar, segera ikuti arahan dan jangan menunggu air datang.",
+		{"title": "Kapten Raka: Sirene Bunyi? Jangan Nunggu!",
+		 "text": "Dengar ya, sirene atau pengumuman resmi itu bukan basa-basi. Artinya kita punya waktu buat siap-siap. Begitu bunyi, langsung ikuti arahan petugas. Jangan nunggu air datang dulu, nanti keburu terlambat!",
 		 "do": _edu_icon.bind(0)},
-		{"title": "Kenali Tanda Bahaya Bendungan",
-		 "text": "Retakan pada tubuh bendungan, rembesan air, dan debit sungai yang naik mendadak adalah tanda bahaya. Segera laporkan kepada petugas atau pihak berwenang.",
+		{"title": "Kapten Raka: Bendungan Juga Kasih Kode",
+		 "text": "Bendungan bisa 'ngasih kode' lho: ada retakan di tembok, air merembes keluar, atau sungai tiba-tiba meluap. Kalau lihat tanda itu, jangan cuma difoto. Langsung lapor ke petugas, ya!",
 		 "do": _edu_icon.bind(1)},
-		{"title": "Segera Evakuasi",
-		 "text": "Jika ada peringatan, segera menuju posko atau titik evakuasi lewat jalur yang aman. Siapkan tas siaga bencana berisi dokumen penting, obat, dan air minum.",
+		{"title": "Kapten Raka: Kabur ke Posko, Bawa Tas Siaga",
+		 "text": "Kalau disuruh mengungsi, langsung menuju posko lewat jalur yang aman. Dari sekarang siapkan tas siaga bencana: dokumen penting, obat, senter, dan air minum. Taruh dekat pintu biar gampang disambar.",
 		 "do": _edu_icon.bind(2)},
-		{"title": "Cari Tempat Tinggi dan Aman",
-		 "text": "Jika belum sempat dievakuasi, naiklah ke tempat yang tinggi dan kokoh, seperti lantai atas atau atap rumah, lalu beri tanda agar terlihat oleh tim SAR.",
+		{"title": "Kapten Raka: Belum Sempat Kabur? Naik ke Atas!",
+		 "text": "Kalau air sudah naik dan kamu belum sempat pergi, naiklah ke tempat tinggi yang kokoh, seperti lantai atas atau atap. Lambaikan kain terang biar tim SAR cepat menemukanmu.",
 		 "do": _edu_icon.bind(3)},
-		{"title": "Jangan Menerobos Arus Banjir",
-		 "text": "Arus banjir bisa menyeret orang dewasa dan kendaraan. Hindari berjalan atau berkendara menerobos arus, meskipun air terlihat dangkal.",
+		{"title": "Kapten Raka: Air Dangkal Pun Bisa Berbahaya",
+		 "text": "Kelihatannya cuma semata kaki? Jangan salah. Arus banjir bisa menyeret orang dewasa sampai mobil. Jadi jangan nekat jalan atau nyetir menerobos arus, ya.",
 		 "do": _edu_icon.bind(4)},
-		{"title": "Gunakan Alat Keselamatan dan Ikuti Arahan SAR",
-		 "text": "Kenakan pelampung, tetap tenang di perahu, dan ikuti arahan petugas SAR. Keselamatan bersama dimulai dari kepatuhan pada petunjuk yang benar.",
+		{"title": "Kapten Raka: Di Perahu SAR, Tetap Tenang",
+		 "text": "Pakai pelampung, duduk yang tenang, dan dengarkan arahan petugas. Jangan panik atau berdiri tiba-tiba, karena perahu bisa oleng. Kita selamat bareng-bareng.",
 		 "do": _edu_icon.bind(5)},
-		{"title": "Misi Selesai",
-		 "text": "Terima kasih sudah menjadi bagian dari tim SAR! Tekan Spasi untuk kembali ke menu.",
+		{"title": "Kapten Raka: Siap Uji Ingatan?",
+		 "text": "Nah, itu tadi bekal penting dari tim SAR. Yuk uji ingatanmu lewat 3 soal singkat. Santai aja, ini bukan ujian sekolah!",
 		 "do": _edu_icon.bind(-1)},
+		{"title": "Kuis Kilat",
+		 "text": "Pilih jawaban dengan klik atau tekan angka 1-4.",
+		 "do": _start_quiz},
 	]
 
 
 func _edu_icon(page: int) -> void:
 	for child in _icon_holder.get_children():
 		child.queue_free()
+	if _leader != null and is_instance_valid(_leader):
+		_hop(_leader)
 	match page:
 		0:
 			_add_anim(P_UI + "flood_danger_indicator", 0, 3, 3.0, 480, 350, 8.0, _icon_holder)
@@ -735,3 +990,231 @@ func _edu_icon(page: int) -> void:
 			_add_sprite(P_EQ + "equipment_04.png", 600, 330, 6.0, _icon_holder)
 		_:
 			pass
+
+
+# ------------------------------------------------------------------ Kuis
+
+const QUIZ := [
+	{
+		"q": "Sirene peringatan dini dari bendungan berbunyi. Apa yang paling tepat kamu lakukan?",
+		"options": [
+			"Menunggu sampai air benar-benar masuk rumah",
+			"Mengikuti arahan petugas dan segera menuju posko lewat jalur aman",
+			"Pergi ke bendungan untuk melihat keadaan",
+			"Menganggap itu cuma latihan lalu tidur lagi",
+		],
+		"correct": 1,
+		"why": "Peringatan dini memberi kita waktu untuk bersiap. Jangan menunggu air datang dulu.",
+	},
+	{
+		"q": "Mana yang termasuk tanda bahaya pada bendungan?",
+		"options": [
+			"Cuaca cerah sepanjang hari",
+			"Retakan di dinding, air merembes, dan debit sungai naik mendadak",
+			"Burung beterbangan di sekitar bendungan",
+			"Suara kendaraan lewat di dekat bendungan",
+		],
+		"correct": 1,
+		"why": "Retakan, rembesan, dan debit sungai yang naik tiba-tiba harus segera dilaporkan ke petugas.",
+	},
+	{
+		"q": "Rumahmu sudah dikepung air dan kamu belum sempat mengungsi. Sebaiknya kamu...",
+		"options": [
+			"Naik ke lantai atas atau atap, lalu beri tanda agar terlihat tim SAR",
+			"Berenang menyeberangi arus menuju posko",
+			"Menyetir mobil menerobos banjir",
+			"Bersembunyi di kolong tempat tidur",
+		],
+		"correct": 0,
+		"why": "Tempat tinggi yang kokoh lebih aman. Beri tanda supaya tim SAR cepat menemukanmu.",
+	},
+]
+
+
+func _quiz_style(bg: Color, border: Color) -> StyleBoxFlat:
+	var st := StyleBoxFlat.new()
+	st.bg_color = bg
+	st.border_color = border
+	st.set_border_width_all(3)
+	st.set_corner_radius_all(6)
+	st.content_margin_left = 16.0
+	st.content_margin_right = 16.0
+	return st
+
+
+func _quiz_paint(btn: Button, bg: Color, border: Color) -> void:
+	btn.add_theme_stylebox_override("normal", _quiz_style(bg, border))
+	btn.add_theme_stylebox_override("hover", _quiz_style(bg.lightened(0.12), border))
+	btn.add_theme_stylebox_override("pressed", _quiz_style(bg.darkened(0.1), border))
+	btn.add_theme_stylebox_override("disabled", _quiz_style(bg, border))
+
+
+func _quiz_label(x: float, y: float, w: float, h: float, size: int, color: Color) -> Label:
+	var l := Label.new()
+	l.position = Vector2(x, y)
+	l.size = Vector2(w, h)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_color_override("font_color", color)
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_quiz_layer.add_child(l)
+	return l
+
+
+func _start_quiz() -> void:
+	_quiz_active = true
+	_quiz_done = false
+	_quiz_i = 0
+	_quiz_score = 0
+	_panel.visible = false
+	_quiz_layer = Control.new()
+	_quiz_layer.size = SCREEN
+	_quiz_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_ui.add_child(_quiz_layer)
+	_ui.move_child(_quiz_layer, _flash.get_index())      # di bawah kilat dan layar transisi
+	var bg := ColorRect.new()
+	bg.color = Color(0.07, 0.10, 0.22, 1.0)
+	bg.size = SCREEN
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_quiz_layer.add_child(bg)
+	var frame := Panel.new()
+	frame.position = Vector2(30.0, 24.0)
+	frame.size = Vector2(900.0, 492.0)
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var fst := StyleBoxFlat.new()
+	fst.bg_color = Color(0.11, 0.16, 0.33, 1.0)
+	fst.border_color = Color(0.97, 0.91, 0.79)
+	fst.set_border_width_all(4)
+	frame.add_theme_stylebox_override("panel", fst)
+	_quiz_layer.add_child(frame)
+	_quiz_header = _quiz_label(60.0, 40.0, 840.0, 30.0, 20, Color("ffb55a"))
+	_quiz_question = _quiz_label(60.0, 84.0, 840.0, 90.0, 22, Color("f7e9c9"))
+	_quiz_buttons.clear()
+	for b in range(4):
+		var btn := Button.new()
+		btn.position = Vector2(60.0, 180.0 + b * 60.0)
+		btn.size = Vector2(840.0, 52.0)
+		btn.focus_mode = Control.FOCUS_NONE
+		btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		btn.clip_text = true
+		btn.add_theme_font_size_override("font_size", 17)
+		btn.add_theme_color_override("font_color", Color("f7e9c9"))
+		btn.add_theme_color_override("font_hover_color", Color.WHITE)
+		btn.pressed.connect(_quiz_pick.bind(b))
+		_quiz_layer.add_child(btn)
+		_quiz_buttons.append(btn)
+	_quiz_feedback = _quiz_label(60.0, 428.0, 700.0, 70.0, 16, Color.WHITE)
+	_quiz_hint = _quiz_label(60.0, 492.0, 840.0, 20.0, 12, Color("a8a08c"))
+	_quiz_next_btn = Button.new()
+	_quiz_next_btn.position = Vector2(780.0, 440.0)
+	_quiz_next_btn.size = Vector2(120.0, 44.0)
+	_quiz_next_btn.focus_mode = Control.FOCUS_NONE
+	_quiz_next_btn.text = "Lanjut"
+	_quiz_next_btn.add_theme_font_size_override("font_size", 17)
+	_quiz_paint(_quiz_next_btn, Color(0.85, 0.45, 0.12), Color(0.97, 0.91, 0.79))
+	_quiz_next_btn.pressed.connect(_quiz_advance)
+	_quiz_next_btn.visible = false
+	_quiz_layer.add_child(_quiz_next_btn)
+	_quiz_show()
+
+
+func _quiz_show() -> void:
+	var item: Dictionary = QUIZ[_quiz_i]
+	_quiz_answered = false
+	_quiz_header.text = "KUIS KILAT  -  Soal %d dari %d" % [_quiz_i + 1, QUIZ.size()]
+	_quiz_question.text = item["q"]
+	_quiz_feedback.text = ""
+	_quiz_next_btn.visible = false
+	_quiz_map = [0, 1, 2, 3]
+	_quiz_map.shuffle()                  # urutan pilihan diacak tiap kali main
+	var options: Array = item["options"]
+	for b in range(4):
+		var btn: Button = _quiz_buttons[b]
+		btn.visible = true
+		btn.text = "%d.  %s" % [b + 1, options[_quiz_map[b]]]
+		_quiz_paint(btn, Color(0.16, 0.22, 0.46), Color(0.97, 0.91, 0.79))
+	_quiz_hint.text = "[1-4] atau klik untuk memilih jawaban    [Esc] lewati"
+
+
+func _quiz_pick(b: int) -> void:
+	if _quiz_answered or _quiz_done:
+		return
+	_quiz_answered = true
+	var item: Dictionary = QUIZ[_quiz_i]
+	var correct_btn: int = _quiz_map.find(item["correct"])
+	for k in range(4):
+		var btn: Button = _quiz_buttons[k]
+		if k == correct_btn:
+			_quiz_paint(btn, Color(0.15, 0.50, 0.25), Color("9be39b"))
+		elif k == b:
+			_quiz_paint(btn, Color(0.60, 0.18, 0.16), Color("ffb3a0"))
+		else:
+			_quiz_paint(btn, Color(0.12, 0.15, 0.28), Color(0.45, 0.45, 0.5))
+	if b == correct_btn:
+		_quiz_score += 1
+		_quiz_feedback.text = "Benar! " + String(item["why"])
+		_quiz_feedback.add_theme_color_override("font_color", Color("9be39b"))
+	else:
+		_quiz_feedback.text = "Kurang tepat. " + String(item["why"])
+		_quiz_feedback.add_theme_color_override("font_color", Color("ffb3a0"))
+	_quiz_next_btn.text = "Lanjut" if _quiz_i < QUIZ.size() - 1 else "Lihat hasil"
+	_quiz_next_btn.visible = true
+	_quiz_hint.text = "[Spasi / Enter] lanjut"
+
+
+func _quiz_advance() -> void:
+	if _quiz_done:
+		_quiz_active = false
+		_finish()
+		return
+	if not _quiz_answered:
+		return
+	_quiz_i += 1
+	if _quiz_i >= QUIZ.size():
+		_quiz_result()
+	else:
+		_quiz_show()
+
+
+func _quiz_result() -> void:
+	_quiz_done = true
+	for btn in _quiz_buttons:
+		btn.visible = false
+	_quiz_header.text = "HASIL KUIS"
+	_quiz_question.text = "Skor kamu: %d dari %d" % [_quiz_score, QUIZ.size()]
+	var msg: String = ""
+	if _quiz_score >= QUIZ.size():
+		msg = "Sempurna! Kamu siap jadi relawan tanggap bencana. Terima kasih sudah menjadi bagian dari tim SAR!"
+	elif _quiz_score == QUIZ.size() - 1:
+		msg = "Bagus sekali! Tinggal sedikit lagi. Terima kasih sudah menjadi bagian dari tim SAR!"
+	else:
+		msg = "Tidak apa-apa, belajar itu proses. Baca ulang materinya, lalu coba lagi di misi berikutnya, ya!"
+	_quiz_feedback.text = msg
+	_quiz_feedback.add_theme_color_override("font_color", Color("f7e9c9"))
+	_quiz_feedback.position = Vector2(60.0, 200.0)
+	_quiz_feedback.size = Vector2(840.0, 120.0)
+	_quiz_feedback.add_theme_font_size_override("font_size", 22)
+	_quiz_next_btn.text = "Selesai"
+	_quiz_next_btn.position = Vector2(780.0, 440.0)
+	_quiz_next_btn.visible = true
+	_quiz_hint.text = "[Spasi / Enter] kembali ke menu"
+
+
+func _quiz_input(event: InputEvent) -> void:
+	var key := event as InputEventKey
+	if key == null or not key.pressed or key.echo:
+		return
+	if key.keycode == KEY_ESCAPE:
+		_quiz_active = false
+		_finish()
+		return
+	if key.keycode == KEY_SPACE or key.keycode == KEY_ENTER or key.keycode == KEY_KP_ENTER:
+		_quiz_advance()
+		return
+	var idx: int = -1
+	if key.keycode >= KEY_1 and key.keycode <= KEY_4:
+		idx = key.keycode - KEY_1
+	elif key.keycode >= KEY_KP_1 and key.keycode <= KEY_KP_4:
+		idx = key.keycode - KEY_KP_1
+	if idx >= 0:
+		_quiz_pick(idx)

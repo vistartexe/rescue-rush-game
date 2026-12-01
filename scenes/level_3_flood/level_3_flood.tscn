@@ -29,6 +29,10 @@
 [ext_resource type="Script" uid="uid://dm7r61vw5c40k" path="res://scripts/level_3/air_efek.gd" id="29_0y6fe"]
 [ext_resource type="Texture2D" uid="uid://mmxek6np7iw3" path="res://assets/RESCUE_RUSH_assets/pix_v2/house_roof_B.png" id="40_roofb"]
 [ext_resource type="Texture2D" uid="uid://ll4ap776lx54" path="res://assets/RESCUE_RUSH_assets/pix_v2/house_roof_C.png" id="41_roofc"]
+[ext_resource type="Texture2D" path="res://assets/RESCUE_RUSH_assets/09_obstacles/sprites/obstacles_06.png" id="12_obs06"]
+[ext_resource type="Texture2D" path="res://assets/RESCUE_RUSH_assets/09_obstacles/sprites/obstacles_03.png" id="13_obs03"]
+[ext_resource type="Texture2D" path="res://assets/RESCUE_RUSH_assets/09_obstacles/sprites/obstacles_04.png" id="14_obs04"]
+[ext_resource type="Texture2D" path="res://assets/RESCUE_RUSH_assets/09_obstacles/sprites/obstacles_11.png" id="15_obs11"]
 
 [node name="Level3Flood_tscn" type="Node2D" unique_id=2096654452]
 script = ExtResource("1_0kaxi")
@@ -195,34 +199,67 @@ cry_kind = "woman"
 position = Vector2(450, 0)
 texture = ExtResource("6_36nck")
 hit_half_width = 26.0
+drift_speed = 70.0
 
 [node name="Obstacle2" parent="Rintangan" unique_id=1103069609 instance=ExtResource("5_4v2b5")]
 position = Vector2(750, 0)
 texture = ExtResource("7_khyii")
 lane = 2
 hit_half_width = 28.0
+drift_speed = 55.0
 
 [node name="Obstacle3" parent="Rintangan" unique_id=404287252 instance=ExtResource("5_4v2b5")]
 position = Vector2(1050, 0)
 texture = ExtResource("8_kdoko")
 lane = 0
 hit_half_width = 17.0
+drift_speed = 85.0
 
 [node name="Obstacle4" parent="Rintangan" unique_id=1458371687 instance=ExtResource("5_4v2b5")]
 position = Vector2(1350, 0)
 texture = ExtResource("9_qvevp")
 hit_half_width = 18.0
+drift_speed = 65.0
 
 [node name="Obstacle5" parent="Rintangan" unique_id=271677309 instance=ExtResource("5_4v2b5")]
 position = Vector2(1650, 0)
 texture = ExtResource("10_l2mkp")
 lane = 2
 hit_half_width = 22.0
+drift_speed = 75.0
 
 [node name="Obstacle6" parent="Rintangan" unique_id=292646295 instance=ExtResource("5_4v2b5")]
 position = Vector2(1950, 0)
 texture = ExtResource("11_3oie6")
 hit_half_width = 10.0
+drift_speed = 60.0
+
+[node name="Obstacle7" parent="Rintangan" instance=ExtResource("5_4v2b5")]
+position = Vector2(600, 0)
+texture = ExtResource("12_obs06")
+lane = 0
+hit_half_width = 12.0
+drift_speed = 70.0
+
+[node name="Obstacle8" parent="Rintangan" instance=ExtResource("5_4v2b5")]
+position = Vector2(900, 0)
+texture = ExtResource("13_obs03")
+hit_half_width = 10.0
+drift_speed = 85.0
+
+[node name="Obstacle9" parent="Rintangan" instance=ExtResource("5_4v2b5")]
+position = Vector2(1200, 0)
+texture = ExtResource("14_obs04")
+lane = 2
+hit_half_width = 10.0
+drift_speed = 80.0
+
+[node name="Obstacle10" parent="Rintangan" instance=ExtResource("5_4v2b5")]
+position = Vector2(1500, 0)
+texture = ExtResource("15_obs11")
+lane = 0
+hit_half_width = 24.0
+drift_speed = 65.0
 
 [node name="Cuaca" type="CanvasLayer" parent="." unique_id=1492547628]
 script = ExtResource("20_xnk72")

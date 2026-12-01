@@ -106,7 +106,7 @@ func _make_ff_frames() -> SpriteFrames:
 	if ResourceLoader.exists(FF_IDLE_SHEET):
 		var idle_tex := load(FF_IDLE_SHEET) as Texture2D
 		var fw := idle_tex.get_width() / 4.0
-		var fh := idle_tex.get_height()
+		var fh := float(idle_tex.get_height())
 		sf.add_animation("idle")
 		sf.set_animation_loop("idle", true)
 		sf.set_animation_speed("idle", 6.0)
@@ -119,7 +119,7 @@ func _make_ff_frames() -> SpriteFrames:
 	if ResourceLoader.exists(FF_WALK_SHEET):
 		var walk_tex := load(FF_WALK_SHEET) as Texture2D
 		var wfw := walk_tex.get_width() / 8.0
-		var wfh := walk_tex.get_height()
+		var wfh := float(walk_tex.get_height())
 		sf.add_animation("run")
 		sf.set_animation_loop("run", true)
 		sf.set_animation_speed("run", 10.0)
@@ -134,7 +134,7 @@ func _make_fire_frames() -> SpriteFrames:
 	var sf := SpriteFrames.new()
 	if firetex == null:
 		return sf
-	var count := maxi(1, int(firetex.get_width() / 64))
+	var count := maxi(1, int(float(firetex.get_width()) / 64.0))
 	sf.add_animation("burn")
 	sf.set_animation_loop("burn", true)
 	sf.set_animation_speed("burn", 10.0)
@@ -165,23 +165,23 @@ func _make_tree_frames() -> SpriteFrames:
 func _spawn_tree(parent: Node, pos: Vector2, sc: float, z_idx: int = 0, flip: bool = false, start_frame: int = 0) -> AnimatedSprite2D:
 	if treetex == null:
 		return null
-	var tr := AnimatedSprite2D.new()
-	tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	tr.sprite_frames = _make_tree_frames()
-	tr.centered = false
+	var tree_node := AnimatedSprite2D.new()
+	tree_node.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	tree_node.sprite_frames = _make_tree_frames()
+	tree_node.centered = false
 	var fh := float(treetex.get_height())
-	tr.offset = Vector2(-fh * 0.5, -fh)
-	tr.scale = Vector2(sc, sc)
-	tr.position = pos
-	tr.flip_h = flip
-	tr.z_index = z_idx
-	parent.add_child(tr)
-	if tr.sprite_frames.has_animation("sway"):
-		tr.play("sway")
-		var fcount := tr.sprite_frames.get_frame_count("sway")
+	tree_node.offset = Vector2(-fh * 0.5, -fh)
+	tree_node.scale = Vector2(sc, sc)
+	tree_node.position = pos
+	tree_node.flip_h = flip
+	tree_node.z_index = z_idx
+	parent.add_child(tree_node)
+	if tree_node.sprite_frames.has_animation("sway"):
+		tree_node.play("sway")
+		var fcount := tree_node.sprite_frames.get_frame_count("sway")
 		if fcount > 0:
-			tr.frame = start_frame % fcount
-	return tr
+			tree_node.frame = start_frame % fcount
+	return tree_node
 
 func _spawn_trees_around_house(parent: Node) -> void:
 	# Deretan pohon di sisi kiri & kanan rumah (sekitar HX = 572, lebar rumah = 384)
@@ -415,7 +415,10 @@ func _build_intro_exterior_pov() -> void:
 	tetangga.visible = false
 	tetangga.flip_h = false
 	tetangga.z_index = 3
-	exterior_bg.add_child(tetangga)
+	if tetangga.get_parent() != null:
+		tetangga.reparent(exterior_bg)
+	else:
+		exterior_bg.add_child(tetangga)
 
 	tetangga_2 = _anim(NPC_SHEET, 40, [
 		["idle", 4, 0, 2, 2.0],
@@ -425,7 +428,10 @@ func _build_intro_exterior_pov() -> void:
 	tetangga_2.visible = false
 	tetangga_2.flip_h = false
 	tetangga_2.z_index = 3
-	exterior_bg.add_child(tetangga_2)
+	if tetangga_2.get_parent() != null:
+		tetangga_2.reparent(exterior_bg)
+	else:
+		exterior_bg.add_child(tetangga_2)
 
 func _build_station_bg() -> void:
 	station_bg = Node2D.new()
@@ -717,7 +723,7 @@ func _ff_portrait() -> AtlasTexture:
 	var at := AtlasTexture.new()
 	at.atlas = fftex
 	var fw := fftex.get_width() / 4.0
-	var fh := fftex.get_height()
+	var fh := float(fftex.get_height())
 	at.region = Rect2(0, 0, fw, fh)
 	return at
 
@@ -943,7 +949,8 @@ func _setup_intro() -> void:
 		_talk("Kakak", "\"Hei Adik! Jangan main korek api di dekat gorden, nanti bahaya!\"", Color("ff8fa3"), _npc_portrait(1, 0), kakak, true))
 
 	_at(5.8, func() -> void:
-		# Api awal menyambar gorden kanan jendela
+		# Api awal menyambar gorden kanan jendela + bunyi api kecil dari autoload Audio
+		Audio1.fire_start("small", -4.0)
 		_add_fire_at(Vector2(650, 235), 3.2)
 		_drop_newspaper()
 		shake = 0.3
@@ -987,7 +994,8 @@ func _setup_intro() -> void:
 		_talk("Kakak", "\"Ayah! Ibu! Kakek! Bangun!! Tolong, ada kebakaran!!\"", Color("ff8fa3"), _npc_portrait(1, 2), kakak, true))
 
 	_at(20.8, func() -> void:
-		# Pindah POV ke luar rumah; 2 tetangga masuk berjalan lalu kaget melihat kebakaran
+		# Pindah POV ke luar rumah; hentikan suara api ruangan dan tampilkan 2 tetangga
+		Audio1.stop_fire()
 		_set_intro_exterior_pov(true)
 		tetangga.position = Vector2(-40, GROUND - 6)
 		tetangga_2.position = Vector2(-95, GROUND - 6)
@@ -1025,6 +1033,7 @@ func _go_level() -> void:
 	if done:
 		return
 	done = true
+	Audio1.stop_fire()
 	get_tree().change_scene_to_file("res://scenes/level_1.tscn")
 
 func _setup_end() -> void:
@@ -1180,4 +1189,5 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif mode == "end" and overlay.visible and event.keycode == KEY_R:
 		get_tree().change_scene_to_file("res://scenes/cutscene_intro.tscn")
 	elif event.keycode == KEY_ESCAPE:
+		Audio1.stop_fire()
 		get_tree().change_scene_to_file("res://scenes/menu.tscn")

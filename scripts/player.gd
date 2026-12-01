@@ -183,7 +183,7 @@ func drop_victim() -> Node:
 	var v := carrying
 	carrying = null
 	return v
-
+ 
 # ------------------------------------------------------------ input
 func _edge(key: Key) -> bool:
 	var now := Input.is_key_pressed(key)

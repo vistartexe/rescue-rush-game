@@ -5,7 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://cx15xrk8psfmr" path="res://assets/background/random#U0421olor/texture_atlas.png" id="3_2cbcq"]
 [ext_resource type="Texture2D" uid="uid://vyw63d56kagt" path="res://assets/night_sky/png/night sky.png" id="3_so66j"]
 [ext_resource type="PackedScene" uid="uid://d4h8vkrwvy15x" path="res://scenes/pohon_1.tscn" id="4_isj1j"]
+[ext_resource type="PackedScene" uid="uid://dxv8wg0fbj1pu" path="res://scenes/rak_1.tscn" id="5_k8ld0"]
 [ext_resource type="PackedScene" uid="uid://d4fgi0b0qxrjf" path="res://scenes/firetruck.tscn" id="6_wbtxt"]
+[ext_resource type="PackedScene" uid="uid://g0rkmg4up4k7" path="res://scenes/jendela.tscn" id="8_mbb35"]
 [ext_resource type="PackedScene" uid="uid://cbr0b54ist471" path="res://scenes/door.tscn" id="8_qimmj"]
 [ext_resource type="PackedScene" uid="uid://b04vwyu2bps6b" path="res://scenes/debris.tscn" id="10_vw3w6"]
 [ext_resource type="PackedScene" path="res://scenes/ladder.tscn" id="12_b7juh"]
@@ -22,16 +24,15 @@
 [ext_resource type="Script" uid="uid://ditqaemd802hk" path="res://scripts/npcpemadam.gd" id="23_wbtxt"]
 [ext_resource type="PackedScene" uid="uid://bgsyvxn8yxoyg" path="res://scenes/victim_ibu.tscn" id="24_riaan"]
 [ext_resource type="PackedScene" uid="uid://bowbhfjdqo8qn" path="res://scenes/victim_anak.tscn" id="25_g08dj"]
-[ext_resource type="Script" uid="uid://qhws8uy26f3l" path="res://scripts/leadernpc.gd" id="25_x2fux"]
+[ext_resource type="Script" uid="uid://c11mnbs4jweg4" path="res://scenes/leadernpc.gd" id="25_s7g0b"]
 [ext_resource type="PackedScene" uid="uid://ietllk3h80mo" path="res://scenes/player.tscn" id="26_s06ep"]
+[ext_resource type="PackedScene" uid="uid://ch0a7830vjg4p" path="res://scenes/overheat.tscn" id="27_mmfjm"]
+[ext_resource type="Script" uid="uid://bxe5m3ut45ydk" path="res://scripts/overhead_hazard.gd" id="28_k8ld0"]
 [ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="28_rruc1"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5bdln"]
 atlas = ExtResource("3_2cbcq")
 region = Rect2(256.318, 384.05673, 31.16272, 32.23831)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_xxmta"]
-region = Rect2(128, 64, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1ve87"]
 region = Rect2(160, 64, 32, 32)
@@ -299,12 +300,9 @@ color = Color(0.290196, 0.2, 0.156863, 1)
 
 [node name="Dekorasi" type="Node2D" parent="." unique_id=458758565]
 
-[node name="Rak1" type="Sprite2D" parent="Dekorasi" unique_id=1796589725]
-z_index = -5
-position = Vector2(120, 300)
-texture = SubResource("AtlasTexture_xxmta")
-centered = false
-offset = Vector2(-16, -31)
+[node name="Rak1" parent="Dekorasi" unique_id=1356124160 instance=ExtResource("5_k8ld0")]
+position = Vector2(78.00001, 281)
+scale = Vector2(0.9843753, 1.2626961)
 
 [node name="Meja1" type="Sprite2D" parent="Dekorasi" unique_id=416817861]
 z_index = -5
@@ -386,6 +384,8 @@ scale = Vector2(1.09375, 1.140625)
 [node name="firetruck" parent="Dekorasi" unique_id=101732531 instance=ExtResource("6_wbtxt")]
 position = Vector2(-92, 281)
 
+[node name="jendela" parent="Dekorasi" unique_id=1633190167 instance=ExtResource("8_mbb35")]
+
 [node name="Objek" type="Node2D" parent="." unique_id=2031575299]
 
 [node name="PintuDepan" parent="Objek" unique_id=663206876 instance=ExtResource("8_qimmj")]
@@ -410,7 +410,7 @@ position = Vector2(1160, 300)
 position = Vector2(150, 295)
 
 [node name="Kapak" parent="Objek" unique_id=2084709052 instance=ExtResource("16_eqebi")]
-position = Vector2(471, 299)
+position = Vector2(445, 296)
 rotation = -2.1979897
 
 [node name="Kunci" parent="Objek" unique_id=1607570742 instance=ExtResource("17_whd20")]
@@ -423,7 +423,17 @@ size = Vector2(60, 100)
 [node name="Api" type="Node2D" parent="." unique_id=1741242242]
 
 [node name="Api560_192" parent="Api" unique_id=491748604 instance=ExtResource("20_uyh5i")]
-position = Vector2(279, 291)
+position = Vector2(257, 288)
+
+[node name="Api560_192" parent="Api/Api560_192" unique_id=326061920 instance=ExtResource("20_uyh5i")]
+position = Vector2(-14, 0)
+
+[node name="Api560_207" parent="Api" unique_id=2133956793 instance=ExtResource("20_uyh5i")]
+position = Vector2(384, 282)
+
+[node name="Api560_192" parent="Api/Api560_207" unique_id=1465907275 instance=ExtResource("20_uyh5i")]
+position = Vector2(-280, -68)
+rotation = -3.1415927
 
 [node name="Api560_197" parent="Api" unique_id=795121498 instance=ExtResource("20_uyh5i")]
 position = Vector2(3.9999924, 228)
@@ -502,7 +512,7 @@ position = Vector2(1500, 190)
 position = Vector2(260, 190)
 
 [node name="Ayah" parent="Korban" unique_id=1825058450 instance=ExtResource("15_1s4pk")]
-position = Vector2(332, 287)
+position = Vector2(327, 288)
 script = ExtResource("13_7nomh")
 victim_name = "Ayah"
 
@@ -518,11 +528,32 @@ position = Vector2(-356, 326)
 
 [node name="npcpemadam" parent="npc_pemadam" unique_id=769657476 instance=ExtResource("22_d5akn")]
 position = Vector2(-68, 268)
+collision_layer = 4294967295
+collision_mask = 4294967295
 script = ExtResource("23_wbtxt")
 
 [node name="leader" parent="npc_pemadam" unique_id=1573363089 instance=ExtResource("22_d5akn")]
 position = Vector2(-151, 304)
 collision_layer = 4294967295
 collision_mask = 4294967295
-script = ExtResource("25_x2fux")
-dialog_lines = Array[String](["Situasi darurat! Api di dalam sudah membesar dan satu keluarga masih terjebak!", "Anggota saya sedang menahan api dari luar supaya tidak merembet ke rumah sebelah.", "Kamu masuk sekarang! Dobrak pintu depannya, ambil APAR di dalam, dan bawa semua korban keluar!"])
+script = ExtResource("25_s7g0b")
+
+[node name="Overheat" parent="." unique_id=869179361 instance=ExtResource("27_mmfjm")]
+position = Vector2(503, 200)
+rotation = 3.1415927
+script = ExtResource("28_k8ld0")
+durasi_nyembur = 2
+durasi_jeda = 2
+mulai_menyembur = true
+pesan_peringatan = "Api sedang menyembur! Tunggu berhenti lalu cepat lewat!"
+jeda_pesan = 2.5
+
+[node name="Overheat2" parent="." unique_id=1026141267 instance=ExtResource("27_mmfjm")]
+position = Vector2(398, 198)
+rotation = 3.1415927
+script = ExtResource("28_k8ld0")
+durasi_nyembur = 2
+durasi_jeda = 2
+mulai_menyembur = true
+pesan_peringatan = "Api sedang menyembur! Tunggu berhenti lalu cepat lewat!"
+jeda_pesan = 2.5

@@ -20,6 +20,7 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [autoload]
 
+Audio1="*uid://etco2h4a7xg"
 Audio="*uid://bva4epym16rb6"
 
 [display]

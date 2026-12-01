@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://ch0a7830vjg4p"]
+
+[ext_resource type="Texture2D" uid="uid://hbwjqbfgjsb1" path="res://assets/pack_effect_fire_column/fire_column_medium/fire_column_medium_1.png" id="1_wk7tt"]
+[ext_resource type="Texture2D" uid="uid://cspg8frwguc7g" path="res://assets/pack_effect_fire_column/fire_column_medium/fire_column_medium_2.png" id="2_eimb6"]
+[ext_resource type="Texture2D" uid="uid://cle0pqrrea4oe" path="res://assets/pack_effect_fire_column/fire_column_medium/fire_column_medium_3.png" id="3_tdnxl"]
+[ext_resource type="Texture2D" uid="uid://blsxfyxa6gyrs" path="res://assets/pack_effect_fire_column/fire_column_medium/fire_column_medium_4.png" id="4_rpyn4"]
+[ext_resource type="Texture2D" uid="uid://cjwdweh5larq8" path="res://assets/pack_effect_fire_column/fire_column_medium/fire_column_medium_5.png" id="5_fybtr"]
+[ext_resource type="Texture2D" uid="uid://dgutawavldx21" path="res://assets/pack_effect_fire_column/fire_column_medium/fire_column_medium_6.png" id="6_6woqg"]
+[ext_resource type="Texture2D" uid="uid://blm5sgwx3fa4s" path="res://assets/pack_effect_fire_column/fire_column_medium/fire_column_medium_7.png" id="7_qo80y"]
+[ext_resource type="Texture2D" uid="uid://bvxbtlhb3a4mf" path="res://assets/pack_effect_fire_column/fire_column_medium/fire_column_medium_8.png" id="8_coj2v"]
+[ext_resource type="Texture2D" uid="uid://deuhbjpb63y4e" path="res://assets/pack_effect_fire_column/fire_column_medium/fire_column_medium_9.png" id="9_y0qkc"]
+[ext_resource type="Texture2D" uid="uid://caxbpdgkqlw0w" path="res://assets/pack_effect_fire_column/fire_column_medium/fire_column_medium_10.png" id="10_njbv5"]
+[ext_resource type="Texture2D" uid="uid://dxnebamgulmw" path="res://assets/pack_effect_fire_column/fire_column_medium/fire_column_medium_11.png" id="11_i1o3y"]
+[ext_resource type="Texture2D" uid="uid://ccmu1ulmdupca" path="res://assets/pack_effect_fire_column/fire_column_medium/fire_column_medium_12.png" id="12_1savr"]
+[ext_resource type="Texture2D" uid="uid://b6wkvf2n17or2" path="res://assets/pack_effect_fire_column/fire_column_medium/fire_column_medium_13.png" id="13_gdwvs"]
+[ext_resource type="Texture2D" uid="uid://dqby32pqo2ohd" path="res://assets/pack_effect_fire_column/fire_column_medium/fire_column_medium_14.png" id="14_4hlnv"]
+
+[sub_resource type="GDScript" id="GDScript_7cll8"]
+script/source = "extends Area2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nmd57"]
+size = Vector2(23, 107)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xdynk"]
+atlas = ExtResource("1_wk7tt")
+region = Rect2(0, 0, 45, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t2b1q"]
+atlas = ExtResource("2_eimb6")
+region = Rect2(0, 0, 45, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bdnkw"]
+atlas = ExtResource("3_tdnxl")
+region = Rect2(0, 0, 45, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_452h3"]
+atlas = ExtResource("4_rpyn4")
+region = Rect2(0, 0, 45, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eavrj"]
+atlas = ExtResource("5_fybtr")
+region = Rect2(0, 0, 45, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ggnuy"]
+atlas = ExtResource("6_6woqg")
+region = Rect2(0, 0, 45, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i0c33"]
+atlas = ExtResource("7_qo80y")
+region = Rect2(0, 0, 45, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xcq0j"]
+atlas = ExtResource("8_coj2v")
+region = Rect2(0, 0, 45, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2g07u"]
+atlas = ExtResource("9_y0qkc")
+region = Rect2(0, 0, 45, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t36gu"]
+atlas = ExtResource("10_njbv5")
+region = Rect2(0, 0, 45, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h7b4f"]
+atlas = ExtResource("11_i1o3y")
+region = Rect2(0, 0, 45, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icupw"]
+atlas = ExtResource("12_1savr")
+region = Rect2(0, 0, 45, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_30xsy"]
+atlas = ExtResource("13_gdwvs")
+region = Rect2(0, 0, 45, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dla4d"]
+atlas = ExtResource("14_4hlnv")
+region = Rect2(0, 0, 45, 90)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5bdln"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xdynk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t2b1q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bdnkw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_452h3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eavrj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ggnuy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i0c33")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xcq0j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2g07u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t36gu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h7b4f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_icupw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_30xsy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dla4d")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 9.0
+}]
+
+[node name="Overheat" type="Area2D" unique_id=869179361]
+script = SubResource("GDScript_7cll8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1338749716]
+position = Vector2(4.5, -35.5)
+shape = SubResource("RectangleShape2D_nmd57")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=88466737]
+position = Vector2(5.250001, -80.00001)
+scale = Vector2(1.1888889, 2.4444444)
+sprite_frames = SubResource("SpriteFrames_5bdln")
+autoplay = "default"
+frame_progress = 0.8599379

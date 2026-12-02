@@ -20,6 +20,8 @@ const MAX_LIVES := 3
 @export var use_nozzle_anim := true
 # true = bunyi langkah & lompat (dipakai Level 2).
 @export var footsteps := false
+# Pengali ukuran gambar karakter (collision tidak berubah).
+@export var sprite_scale := 1.0
 const Sfx = preload("res://scripts/shared/sfx.gd")
 var _step_t := 0.0
 # true = pemain tidak menerima input gerak/aksi (misalnya saat dialog NPC berlangsung).
@@ -294,7 +296,7 @@ func _physics_process(delta: float) -> void:
 		want = "run"
 	if anim.animation != want:
 		anim.play(want)
-	anim.scale.y = 0.82 if crouching else 1.0
+	anim.scale = Vector2(sprite_scale, sprite_scale * (0.82 if crouching else 1.0))
 	_update_interact()
 
 func _update_interact() -> void:

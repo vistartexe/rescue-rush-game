@@ -655,11 +655,7 @@ func _setup_akhir() -> void:
 	var leader := _sar_actor("Leader", Vector2(170, FLOOR_Y))
 	var medic := _sar_actor("Medic", Vector2(270, FLOOR_Y + 10))
 	var res_m := _sar_actor("RescuerM", Vector2(370, FLOOR_Y))
-	if res_m != null:
-		res_m.flip_h = true
 	var res_f := _sar_actor("RescuerF", Vector2(460, FLOOR_Y + 10))
-	if res_f != null:
-		res_f.flip_h = true   # tim SAR di kanan menghadap ke kiri (ke arah komandan)
 	var guru := _npc(3, Vector2(640, FLOOR_Y), 3.0, 2)
 	var rani := _npc(1, Vector2(720, FLOOR_Y + 6), 3.0, 2)
 	var sinta := _npc(2, Vector2(795, FLOOR_Y), 3.0, 2)

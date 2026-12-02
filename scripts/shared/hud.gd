@@ -11,7 +11,7 @@ const ICON_PATHS := {
 	"apar": "res://assets/ui/icon_apar.png",
 	"linggis": "res://assets/level2/crowbar.png",
 	"dongkrak": "res://assets/level2/jack.png",
-	"papan": "res://assets/ui/icon_papan.png",
+	"papan": "res://assets/level2/plank_icon.png",
 }
 const STAR_FULL := "res://assets/level2/star_full.png"
 const STAR_EMPTY := "res://assets/level2/star_empty.png"

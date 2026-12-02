@@ -19,6 +19,8 @@ func _make_style(bg_col: Color, border_col: Color, border_w: int = 3, shadow_col
 		sb.shadow_size = shadow_size
 	return sb
 
+var _confirm: ColorRect
+
 func _add_star_row(card: Control, section: String) -> void:
 	# Tiga ikon bintang terbaik untuk satu tahap (diisi setelah misi selesai).
 	var best := 0
@@ -306,7 +308,74 @@ func _ready() -> void:
 		get_tree().change_scene_to_file("res://scenes/shared/menu.tscn")
 	)
 	add_child(btn_back)
+	_build_reset_ui()
+
+func _reset_stars() -> void:
+	# Hapus bintang, waktu terbaik, dan catatan hasil semua tahap.
+	var cfg := ConfigFile.new()
+	if cfg.load("user://rescue_rush.cfg") == OK:
+		for section in cfg.get_sections():
+			cfg.erase_section(section)
+		cfg.save("user://rescue_rush.cfg")
+	get_tree().reload_current_scene()
+
+func _build_reset_ui() -> void:
+	var btn := Button.new()
+	btn.text = "RESET BINTANG"
+	btn.position = Vector2(730, 438)
+	btn.size = Vector2(200, 44)
+	btn.add_theme_font_size_override("font_size", 17)
+	var n := _make_style(Color("5c2018"), Color("b85442"), 3)
+	var h := _make_style(Color("7d2c21"), Color("e87a66"), 3)
+	btn.add_theme_stylebox_override("normal", n)
+	btn.add_theme_stylebox_override("hover", h)
+	btn.add_theme_stylebox_override("focus", h)
+	btn.add_theme_stylebox_override("pressed", n)
+	add_child(btn)
+
+	_confirm = ColorRect.new()
+	_confirm.color = Color(0.03, 0.05, 0.08, 0.88)
+	_confirm.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_confirm.visible = false
+	add_child(_confirm)
+	var panel := Panel.new()
+	panel.position = Vector2(230, 170)
+	panel.size = Vector2(500, 200)
+	panel.add_theme_stylebox_override("panel", _make_style(Color(0.08, 0.11, 0.16, 1.0), Color("f5a623"), 4, Color(0, 0, 0, 0.85), 24))
+	_confirm.add_child(panel)
+	_label(panel, "Reset semua bintang?", Vector2(0, 20), Vector2(500, 40), 28, Color("f5a623"))
+	_label(panel, "Bintang dan waktu terbaik semua tahap akan dihapus.", Vector2(0, 66), Vector2(500, 30), 17, Color("c8d0dc"))
+	var yes := Button.new()
+	yes.text = "YA, RESET"
+	yes.position = Vector2(60, 124)
+	yes.size = Vector2(180, 46)
+	yes.add_theme_font_size_override("font_size", 19)
+	yes.add_theme_stylebox_override("normal", n)
+	yes.add_theme_stylebox_override("hover", h)
+	yes.add_theme_stylebox_override("focus", h)
+	yes.pressed.connect(_reset_stars)
+	panel.add_child(yes)
+	var no := Button.new()
+	no.text = "BATAL"
+	no.position = Vector2(260, 124)
+	no.size = Vector2(180, 46)
+	no.add_theme_font_size_override("font_size", 19)
+	var bn := _make_style(Color("2b3547"), Color("6c7a94"), 3)
+	var bh := _make_style(Color("3a475e"), Color("9eb0cf"), 3)
+	no.add_theme_stylebox_override("normal", bn)
+	no.add_theme_stylebox_override("hover", bh)
+	no.add_theme_stylebox_override("focus", bh)
+	no.pressed.connect(func() -> void:
+		_confirm.visible = false
+		btn.grab_focus())
+	panel.add_child(no)
+	btn.pressed.connect(func() -> void:
+		_confirm.visible = true
+		no.grab_focus())
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+		if _confirm != null and _confirm.visible:
+			_confirm.visible = false
+			return
 		get_tree().change_scene_to_file("res://scenes/shared/menu.tscn")

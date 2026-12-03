@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c7egc0kwvsexn"]
 
 [ext_resource type="Script" uid="uid://bbmlo75dp07iq" path="res://scripts/shared/pickup.gd" id="1_wbugh"]
-[ext_resource type="Texture2D" uid="uid://dspaqcfcilouw" path="res://assets/ui/icon_apar.png" id="2_apar"]
+[ext_resource type="Texture2D" uid="uid://b4vgqrgdakqfc" path="res://assets/apar_native.png" id="2_vcb3r"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8ew1l"]
 size = Vector2(17, 19)
@@ -14,11 +14,12 @@ item = "apar"
 label = "APAR"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1021360277]
-position = Vector2(-9.536743e-07, 6.9999995)
-scale = Vector2(0.6875, 0.625)
-texture = ExtResource("2_apar")
+position = Vector2(-2.3841858e-07, 8.000001)
+scale = Vector2(0.57692313, 0.5106383)
+texture = ExtResource("2_vcb3r")
 centered = false
 offset = Vector2(-16, -31)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1183070648]
+position = Vector2(-1, 6)
 shape = SubResource("RectangleShape2D_8ew1l")

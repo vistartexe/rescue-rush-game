@@ -59,7 +59,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0ftyn"]
-size = Vector2(34, 16)
+size = Vector2(24, 11)
 
 [node name="VictimIbu" type="Area2D" unique_id=1184687897]
 collision_layer = 4
@@ -68,6 +68,7 @@ script = ExtResource("1_pfy5l")
 victim_name = "Ibu"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=192038002]
+scale = Vector2(0.625, 0.625)
 sprite_frames = SubResource("SpriteFrames_q5y38")
 animation = &"faint"
 autoplay = "faint"
@@ -76,5 +77,5 @@ centered = false
 offset = Vector2(-20, -39)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2054365192]
-position = Vector2(0, -8)
+position = Vector2(-1, -8)
 shape = SubResource("RectangleShape2D_0ftyn")

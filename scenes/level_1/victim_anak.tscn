@@ -75,6 +75,7 @@ script = ExtResource("1_e0s3e")
 victim_name = "Anak"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1974666324]
+scale = Vector2(0.72, 0.625)
 sprite_frames = SubResource("SpriteFrames_y2e1t")
 animation = &"faint"
 autoplay = "faint"

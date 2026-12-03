@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://g0rkmg4up4k7"]
 
-[ext_resource type="Texture2D" uid="uid://cqsslxdbgvwbh" path="res://assets/jendela_tirai.png" id="1_gxbt2"]
+[ext_resource type="Texture2D" uid="uid://cxs8fjk8gpk67" path="res://assets/jendela_tirai_malam.png" id="1_gxbt2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_estru"]
 size = Vector2(27.5, 25)

@@ -30,7 +30,7 @@ func _process(delta: float) -> void:
 "
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nmd57"]
-size = Vector2(23, 107)
+size = Vector2(23, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xdynk"]
 atlas = ExtResource("1_wk7tt")
@@ -142,7 +142,7 @@ animations = [{
 script = SubResource("GDScript_7cll8")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1338749716]
-position = Vector2(4.5, -35.5)
+position = Vector2(4.5, -41)
 shape = SubResource("RectangleShape2D_nmd57")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=88466737]

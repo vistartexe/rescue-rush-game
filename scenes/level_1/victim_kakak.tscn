@@ -59,17 +59,18 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nmd57"]
-size = Vector2(37, 30)
+size = Vector2(19.5, 11)
 
 [node name="Kakak" type="Area2D" unique_id=1540817544]
 script = ExtResource("1_62ve0")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=194347215]
+scale = Vector2(0.72, 0.625)
 sprite_frames = SubResource("SpriteFrames_5bdln")
 animation = &"faint"
 autoplay = "faint"
 frame_progress = 0.30538288
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1309768275]
-position = Vector2(0, 8)
+position = Vector2(1, 5)
 shape = SubResource("RectangleShape2D_nmd57")

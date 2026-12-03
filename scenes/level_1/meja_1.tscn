@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://1p8flwm5svam"]
+
+[ext_resource type="Texture2D" uid="uid://cdxyicx5w3m3f" path="res://assets/sierrassets furniture pack/furniture/individual sprites/part-Slice 301.png" id="1_7tcoy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5bdln"]
+size = Vector2(32.5, 18.5)
+
+[node name="Meja1" type="Node2D" unique_id=1382791714]
+z_index = -5
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1396135398]
+position = Vector2(7.25, 2.5)
+scale = Vector2(0.984375, 0.9375)
+texture = ExtResource("1_7tcoy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1236572640]
+position = Vector2(7.75, 0.75)
+shape = SubResource("RectangleShape2D_5bdln")

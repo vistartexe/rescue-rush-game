@@ -109,13 +109,21 @@ animations = [{
 "speed": 6.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gpuxb"]
+size = Vector2(13, 26)
+
 [node name="PlayerSar" unique_id=1604780442 instance=ExtResource("1_player")]
+sprite_scale = 1.25
 use_nozzle_anim = false
 footsteps = true
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=1724955919]
 sprite_frames = SubResource("SF_sar")
 frame_progress = 0.0
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=2113504757]
+position = Vector2(0, -17)
+shape = SubResource("RectangleShape2D_gpuxb")
 
 [node name="Camera2D" parent="." index="2" unique_id=520095857]
 limit_smoothed = true

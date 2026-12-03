@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cpjfwneu5vhku"]
+
+[ext_resource type="Texture2D" uid="uid://c1yrb3jfq8rr" path="res://assets/sierrassets furniture pack/furniture/individual sprites coloured outlines/Slice 243.png" id="1_6l0oq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5bdln"]
+size = Vector2(20, 14)
+
+[node name="TV" type="Node2D" unique_id=1879200773]
+z_index = -5
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=408574807]
+texture = ExtResource("1_6l0oq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=673285210]
+shape = SubResource("RectangleShape2D_5bdln")

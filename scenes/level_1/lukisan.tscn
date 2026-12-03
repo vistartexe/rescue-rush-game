@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bomiudir61s4g"]
+
+[ext_resource type="Texture2D" uid="uid://bore81oylf5d1" path="res://assets/sierrassets furniture pack/furniture/individual sprites/part-Slice 367.png" id="1_kb68u"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5bdln"]
+size = Vector2(31, 31)
+
+[node name="lukisan" type="Node2D" unique_id=1174134597]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=777222746]
+texture = ExtResource("1_kb68u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=427979676]
+position = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_5bdln")

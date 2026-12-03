@@ -37,14 +37,6 @@ const PAGES := [
 			["Matikan listrik dan kompor / gas", "Cegah kebakaran. Jangan menyalakan api jika tercium bau gas."],
 			["Waspada gempa susulan", "Jangan masuk gedung yang retak. Ikuti arahan BPBD, BNPB dan petugas SAR."],
 		],
-		"foot": "Jangan menyebarkan kabar yang belum jelas. Gunakan informasi resmi dari BMKG dan BNPB.",
-	},
-	{
-		"title": "SIAPKAN DIRI SEBELUM BENCANA",
-		"sub": "Tas siaga bencana dan nomor darurat",
-		"bag": ["Air minum & makanan tahan lama", "Senter, baterai & peluit", "Obat pribadi & P3K", "Salinan dokumen penting", "Radio / power bank", "Pakaian & selimut"],
-		"numbers": [["115", "Basarnas (SAR)"], ["112", "Darurat nasional"], ["117", "BNPB"], ["119", "Ambulans"]],
-		"foot": "Tentukan jalur dan titik kumpul keluarga, lalu berlatih simulasi gempa secara berkala.",
 	},
 ]
 
@@ -128,9 +120,8 @@ func _show(i: int) -> void:
 		_cards(pg["cards"])
 	elif pg.has("list"):
 		_list(pg["list"])
-	else:
-		_prep(pg)
-	_footer(pg["foot"])
+	if pg.has("foot"):
+		_footer(pg["foot"])
 	for k in range(dots.size()):
 		(dots[k] as ColorRect).color = Color("f5a623") if k == page else Color("475569")
 	var last := page == PAGES.size() - 1
@@ -168,29 +159,6 @@ func _list(items: Array) -> void:
 		_label(badge, str(i + 1), Vector2(0, 2), Vector2(40, 34), 24, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
 		_label(p, it[0], Vector2(64, 2), Vector2(800, 26), 20, Color("ffd166"))
 		_label(p, it[1], Vector2(64, 28), Vector2(800, 26), 15, Color("d7dde8"))
-
-func _prep(pg: Dictionary) -> void:
-	var bag: Array = pg["bag"]
-	var left := _panel(holder, Vector2(40, 106), Vector2(520, 304), Color("7dd3fc"))
-	left.name = "TasSiaga"
-	_label(left, "Isi Tas Siaga Bencana", Vector2(0, 8), Vector2(520, 32), 24, Color("7dd3fc"), HORIZONTAL_ALIGNMENT_CENTER)
-	for i in range(bag.size()):
-		var col := i % 2
-		var row := i / 2
-		var x := 18.0 + col * 250.0
-		var y := 52.0 + row * 82.0
-		var chip := _panel(left, Vector2(x, y), Vector2(236, 70), Color("334155"), Color("1e293b"))
-		_label(chip, "+", Vector2(8, 14), Vector2(28, 40), 30, Color("86efac"))
-		_label(chip, bag[i], Vector2(40, 10), Vector2(190, 52), 16, Color("e5e9f2"))
-	var right := _panel(holder, Vector2(580, 106), Vector2(340, 304), Color("f87171"))
-	right.name = "NomorDarurat"
-	_label(right, "Nomor Darurat", Vector2(0, 8), Vector2(340, 32), 24, Color("f87171"), HORIZONTAL_ALIGNMENT_CENTER)
-	var nums: Array = pg["numbers"]
-	for i in range(nums.size()):
-		var y := 52.0 + i * 61.0
-		var row := _panel(right, Vector2(16, y), Vector2(308, 54), Color("475569"), Color("1e293b"))
-		_label(row, nums[i][0], Vector2(10, 4), Vector2(90, 46), 34, Color("ffd166"))
-		_label(row, nums[i][1], Vector2(104, 12), Vector2(196, 32), 18, Color("e5e9f2"))
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not (event is InputEventKey) or not event.pressed or event.echo:

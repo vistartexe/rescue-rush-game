@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dua8hp3till8e"]
+
+[ext_resource type="Texture2D" uid="uid://d1q6nryl00xsy" path="res://assets/sierrassets furniture pack/furniture/individual sprites/part-Slice 3.png" id="1_1m6j8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5bdln"]
+size = Vector2(17, 18)
+
+[node name="Kursi2" type="Node2D" unique_id=758650136]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2084042654]
+position = Vector2(1.75, 1.75)
+scale = Vector2(1.233, 1.233)
+texture = ExtResource("1_1m6j8")
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2065070860]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_5bdln")

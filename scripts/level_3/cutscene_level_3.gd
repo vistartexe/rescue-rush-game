@@ -22,7 +22,7 @@ const P_UI := "11_ui_hud/sprites/"
 
 @export_enum("intro", "edukasi") var mode: String = "intro"
 @export_file("*.tscn") var next_scene_after_intro: String = "res://scenes/level_3_flood/level_3_flood.tscn"
-@export_file("*.tscn") var next_scene_after_edukasi: String = "res://scenes/shared/menu.tscn"
+@export_file("*.tscn") var next_scene_after_edukasi: String = "res://scenes/menu.tscn"
 
 var _world: Node2D
 var _icon_holder: Node2D
@@ -665,17 +665,18 @@ func _build_s1() -> Array:
 	for i in range(11):
 		_add_sprite(P_ENV + "roads_00.png", 48.0 + 96.0 * i, 335, 3.0)
 
-	# Warung Mbah Tini. Urutan gambar: bagian belakang -> Mbah Tini -> meja depan
-	# (supaya Mbah Tini terlihat berdiri di belakang meja).
+	# Warung Mbah Tini berdiri di rumput di tepi jalan (sejajar dengan rumah), bukan di tengah jalan.
+	# Urutan gambar: bagian belakang -> Mbah Tini -> meja depan (Mbah Tini terlihat di belakang meja).
 	var wx: float = 420.0
-	_add_px("warung_back.png", wx, 318.0, 2.0)
-	_cast["mbah"] = _actor("elderly_woman", 0, 4, 4.0, wx, 300.0, 3.0)
-	_add_px("warung_front.png", wx, 318.0, 2.0)
+	var wy: float = 284.0
+	_add_px("warung_back.png", wx, wy, 2.0)
+	_cast["mbah"] = _actor("elderly_woman", 0, 4, 4.0, wx, wy - 18.0, 3.0)
+	_add_px("warung_front.png", wx, wy, 2.0)
 
-	# Pembeli yang ngobrol di depan warung.
-	_cast["dedi"] = _actor("adult_male", 0, 4, 4.0, 335, 346, 3.0)
-	_cast["sri"] = _actor("adult_female", 0, 4, 4.0, 485, 350, 3.0)
-	_cast["joko"] = _actor("farmer", 0, 4, 4.0, 575, 346, 3.0)
+	# Pembeli ngobrol di pinggir jalan, tepat di depan warung (bukan di badan jalan).
+	_cast["dedi"] = _actor("adult_male", 0, 4, 4.0, 335, 300, 3.0)
+	_cast["sri"] = _actor("adult_female", 0, 4, 4.0, 480, 304, 3.0)
+	_cast["joko"] = _actor("farmer", 0, 4, 4.0, 568, 300, 3.0)
 	_cast["dedi"].flip_h = false
 	_cast["joko"].flip_h = true
 

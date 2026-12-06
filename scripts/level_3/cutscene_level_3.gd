@@ -48,6 +48,7 @@ var _rain_sprites: Array = []
 
 # Loop Audio
 var _ambient_snd: AudioStreamPlayer
+var _rain_snd: AudioStreamPlayer
 var _siren_snd: AudioStreamPlayer
 var _static_snd: AudioStreamPlayer
 
@@ -103,11 +104,47 @@ func _ready() -> void:
 
 func _stop_all_audio(fade_dur: float = 0.25) -> void:
 	Sfx.stop(_ambient_snd, fade_dur)
+	Sfx.stop(_rain_snd, fade_dur)
 	Sfx.stop(_siren_snd, fade_dur)
 	Sfx.stop(_static_snd, fade_dur)
 	_ambient_snd = null
+	_rain_snd = null
 	_siren_snd = null
 	_static_snd = null
+
+
+func _start_rain_audio(db: float) -> void:
+	Sfx.stop(_rain_snd, 0.15)
+	_rain_snd = Sfx.loop(self, "rain_loop", db)
+	if _rain_snd != null:
+		return
+	# Cadangan suara hujan otomatis jika kunci "rain_loop" belum ada di sfx.gd
+	var rate := 22050
+	var samples := rate * 2
+	var data := PackedByteArray()
+	data.resize(samples * 2)
+	var prev := 0.0
+	var lp := 0.0
+	for i in range(samples):
+		var white := randf_range(-1.0, 1.0)
+		lp = lp * 0.65 + white * 0.35
+		var drop := white * 0.45 if randf() < 0.035 else 0.0
+		var sample := clampf((lp - prev * 0.45) * 0.55 + drop, -1.0, 1.0)
+		prev = lp
+		data.encode_s16(i * 2, int(sample * 32767.0))
+	var wav := AudioStreamWAV.new()
+	wav.format = AudioStreamWAV.FORMAT_16_BITS
+	wav.mix_rate = rate
+	wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	wav.loop_begin = 0
+	wav.loop_end = samples
+	wav.data = data
+	var p := AudioStreamPlayer.new()
+	p.stream = wav
+	p.volume_db = db
+	add_child(p)
+	p.play()
+	_rain_snd = p
 
 
 func _process(delta: float) -> void:
@@ -499,6 +536,8 @@ func _add_rain(alpha: float = 0.55) -> void:
 		s.z_index = 2   # hujan selalu di depan air dan bendungan
 		_world.add_child(s)
 		_rain_sprites.append(s)
+	var rain_db: float = lerpf(-18.0, -9.0, clampf(alpha, 0.0, 1.0))
+	_start_rain_audio(rain_db)
 
 
 # Karakter berjalan bolak-balik. Awali dengan x_to > x_from.
@@ -523,6 +562,7 @@ func _bob(node: Node2D, amount: float, seconds: float) -> void:
 
 
 func _flash_screen() -> void:
+	Sfx.play(self, "crash", -11.0, 0.45)
 	var tw := create_tween()
 	tw.tween_property(_flash, "color:a", 0.7, 0.05)
 	tw.tween_property(_flash, "color:a", 0.0, 0.4)
@@ -758,7 +798,7 @@ func _s1_car_pass() -> void:
 
 func _build_s2() -> Array:
 	_scene_title = "Scene 2 - Hujan Deras"
-	_ambient_snd = Sfx.loop(self, "wind_loop", -16.0)
+	_ambient_snd = Sfx.loop(self, "wind_loop", -18.0)
 	_add_storm_background()
 	_add_ground()
 	_dam = _add_px("dam_intact.png", 316.0, 346.0, 4.0)   # mentok kiri: tepi kiri bendungan di luar layar
@@ -808,7 +848,7 @@ func _s2_crack() -> void:
 
 func _build_s3() -> Array:
 	_scene_title = "Scene 3 - Bendungan Jebol"
-	_ambient_snd = Sfx.loop(self, "wind_loop", -14.0)
+	_ambient_snd = Sfx.loop(self, "wind_loop", -16.0)
 	_add_storm_background()
 	_add_ground()
 	_dam = _add_px("dam_cracked.png", 240.0, 346.0, 3.0)
@@ -955,7 +995,7 @@ func _s5_depart() -> void:
 
 func _build_s6() -> Array:
 	_scene_title = "Scene 6 - Tim SAR di Atas Perahu"
-	_ambient_snd = Sfx.loop(self, "wind_loop", -18.0)
+	_ambient_snd = Sfx.loop(self, "wind_loop", -20.0)
 	var water_y: float = 250.0
 	_add_storm_background(-90.0)
 	_make_water(0.0, water_y, 960.0)

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://ey728hw8moaw"]
+
+[ext_resource type="Script" uid="uid://qc2xkmustgto" path="res://scripts/level_1/heart_pickup.gd" id="1_7ssna"]
+[ext_resource type="Texture2D" uid="uid://d1fle520k1ean" path="res://assets/health-potion-bottle.png" id="2_cnt4r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5bdln"]
+size = Vector2(10, 9)
+
+[node name="hearth" type="Area2D" unique_id=678418304]
+script = ExtResource("1_7ssna")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=303022501]
+position = Vector2(-1, -2)
+scale = Vector2(0.59375, 0.5625)
+texture = ExtResource("2_cnt4r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1150984242]
+position = Vector2(-1, 0)
+shape = SubResource("RectangleShape2D_5bdln")

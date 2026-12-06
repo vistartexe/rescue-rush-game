@@ -1066,13 +1066,439 @@ func _setup_end() -> void:
 
 	_at(16.0, func() -> void: _edu())
 
+# ------------------------------------------------------------------ Edukasi + Kuis (akhir level 1)
+
+const SCREEN := Vector2(960.0, 540.0)
+const APAR_TEX := "res://assets/apar_native.png"
+
+const EDU_PAGES := [
+	{"title": "Komandan: Api Cepat Membesar!",
+	 "text": "Kebakaran bisa membesar hanya dalam hitungan menit. Begitu kamu lihat api atau cium bau asap, jangan ditunda: teriak minta tolong, bangunkan semua orang, dan segera menjauh dari sumber api.",
+	 "icon": 0},
+	{"title": "Komandan: Asap Lebih Bahaya dari Api",
+	 "text": "Asap bikin sesak dan pusing, dan sering jadi penyebab korban jatuh lebih dulu. Asap naik ke atas, jadi merunduklah atau merayap, tutup hidung dengan kain basah, lalu cari jalan keluar.",
+	 "icon": 1},
+	{"title": "Komandan: Keluar, Jangan Balik Lagi",
+	 "text": "Keluar lewat jalan teraman dan jangan pakai lift. Sebelum membuka pintu, sentuh dengan punggung tangan; kalau panas, jangan dibuka. Sudah di luar? Tunggu di titik kumpul dan jangan kembali mengambil barang.",
+	 "icon": 2},
+	{"title": "Komandan: Telepon 113!",
+	 "text": "Hubungi pemadam kebakaran di 113 dari tempat yang aman. Sebutkan alamat dengan jelas, apa yang terbakar, dan apakah ada orang yang terjebak. Jangan tutup telepon sebelum petugas selesai bertanya.",
+	 "icon": 3},
+	{"title": "Komandan: Kenali APAR",
+	 "text": "APAR hanya untuk api kecil. Ingat Tarik, Arahkan, Tekan, Sapu: tarik pin pengaman, arahkan ke pangkal api, tekan tuasnya, lalu sapukan dari sisi ke sisi. Kalau api sudah besar, jangan melawan, langsung kabur!",
+	 "icon": 4},
+	{"title": "Komandan: Cegah dari Rumah",
+	 "text": "Jangan bermain korek api atau lilin, matikan kompor dan cabut colokan yang tidak dipakai, dan jauhkan benda mudah terbakar dari api. Sepakati jalur keluar dan titik kumpul bersama keluarga.",
+	 "icon": 5},
+	{"title": "Komandan: Siap Uji Ingatan?",
+	 "text": "Itu tadi bekal penting dari tim damkar. Yuk uji ingatanmu lewat 4 soal singkat. Santai aja, ini bukan ujian sekolah!",
+	 "icon": 6},
+]
+
+const QUIZ := [
+	{
+		"q": "Rumahmu penuh asap tebal dan kamu harus keluar. Apa yang paling tepat?",
+		"options": [
+			"Berdiri tegak lalu berlari secepat mungkin",
+			"Merunduk atau merayap, tutup hidung dengan kain basah, lalu menuju pintu keluar",
+			"Bersembunyi di bawah tempat tidur",
+			"Membuka semua pintu dan jendela lalu menunggu",
+		],
+		"correct": 1,
+		"why": "Asap panas naik ke atas, jadi udara dekat lantai lebih bersih. Merunduklah dan tutup hidung dengan kain basah.",
+	},
+	{
+		"q": "Nomor telepon yang dihubungi untuk melaporkan kebakaran adalah...",
+		"options": ["110", "113", "118", "119"],
+		"correct": 1,
+		"why": "113 adalah nomor pemadam kebakaran. Sebutkan alamat dan apakah ada orang yang terjebak.",
+	},
+	{
+		"q": "Kamu sudah berhasil keluar, tapi dompet dan ponselmu masih di dalam rumah. Sebaiknya...",
+		"options": [
+			"Masuk lagi sebentar untuk mengambilnya",
+			"Menunggu di titik kumpul dan biarkan petugas bekerja",
+			"Naik ke lantai atas lewat tangga",
+			"Masuk lewat jendela belakang",
+		],
+		"correct": 1,
+		"why": "Nyawa jauh lebih berharga daripada barang. Setelah keluar, jangan kembali ke dalam.",
+	},
+	{
+		"q": "Bagaimana cara memakai APAR yang benar?",
+		"options": [
+			"Tarik pin, arahkan ke pangkal api, tekan tuas, lalu sapu dari sisi ke sisi",
+			"Tekan tuas dulu, tarik pin, lalu lempar APAR ke api",
+			"Arahkan ke puncak api, tekan tuas, lalu tarik pin",
+			"Goyangkan APAR lalu semprotkan ke asap",
+		],
+		"correct": 0,
+		"why": "Ingat: Tarik, Arahkan, Tekan, Sapu. Arahkan ke pangkal api, bukan ke asapnya.",
+	},
+]
+
+var _edu_active := false
+var _edu_phase := "pages"          # "pages" | "quiz" | "result"
+var _edu_cl: CanvasLayer
+var _edu_root: Control
+var _edu_guide: AnimatedSprite2D
+var _edu_icons: Node2D
+var _edu_title: Label
+var _edu_text: Label
+var _edu_foot: Label
+var _edu_btn: Button
+var _edu_i := 0
+var _quiz_header: Label
+var _quiz_question: Label
+var _quiz_feedback: Label
+var _quiz_hint: Label
+var _quiz_buttons: Array = []
+var _quiz_map: Array = []
+var _quiz_i := 0
+var _quiz_score := 0
+var _quiz_answered := false
+var _quiz_taken := false
+
 func _edu() -> void:
+	if _edu_active or overlay.visible:
+		return
+	done = true
+	speech_bubble.visible = false
+	_edu_active = true
+	_edu_phase = "pages"
+	_edu_i = 0
+	_edu_build()
+	_edu_show_page()
+
+func _edu_style(bg: Color, border: Color) -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = bg
+	sb.border_color = border
+	sb.set_border_width_all(3)
+	sb.set_corner_radius_all(8)
+	sb.content_margin_left = 14.0
+	sb.content_margin_right = 14.0
+	return sb
+
+func _edu_paint(btn: Button, bg: Color, border: Color) -> void:
+	btn.add_theme_stylebox_override("normal", _edu_style(bg, border))
+	btn.add_theme_stylebox_override("hover", _edu_style(bg.lightened(0.12), border))
+	btn.add_theme_stylebox_override("pressed", _edu_style(bg.darkened(0.1), border))
+	btn.add_theme_stylebox_override("disabled", _edu_style(bg, border))
+
+func _edu_label(x: float, y: float, w: float, h: float, fsize: int, col: Color) -> Label:
+	var l := Label.new()
+	l.position = Vector2(x, y)
+	l.size = Vector2(w, h)
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.add_theme_font_size_override("font_size", fsize)
+	l.add_theme_color_override("font_color", col)
+	_edu_root.add_child(l)
+	return l
+
+func _edu_build() -> void:
+	_edu_cl = CanvasLayer.new()
+	_edu_cl.layer = 20
+	add_child(_edu_cl)
+	_edu_root = Control.new()
+	_edu_root.size = SCREEN
+	_edu_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_edu_cl.add_child(_edu_root)
+	var bg := ColorRect.new()
+	bg.color = Color(0.07, 0.10, 0.22, 1.0)
+	bg.size = SCREEN
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_edu_root.add_child(bg)
+	var frame := Panel.new()
+	frame.position = Vector2(30.0, 24.0)
+	frame.size = Vector2(900.0, 492.0)
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var fst := StyleBoxFlat.new()
+	fst.bg_color = Color(0.11, 0.16, 0.33, 1.0)
+	fst.border_color = Color(0.97, 0.91, 0.79)
+	fst.set_border_width_all(4)
+	frame.add_theme_stylebox_override("panel", fst)
+	_edu_root.add_child(frame)
+
+	# Pemandu: petugas pemadam (loncat kecil tiap ganti halaman)
+	_edu_guide = AnimatedSprite2D.new()
+	_edu_guide.sprite_frames = _make_ff_frames()
+	_edu_guide.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_edu_guide.centered = false
+	_edu_guide.offset = Vector2(-16, -31)
+	_edu_guide.scale = Vector2(5.0, 5.0)
+	_edu_guide.position = Vector2(150.0, 440.0)
+	_edu_root.add_child(_edu_guide)
+	if _edu_guide.sprite_frames.has_animation("idle"):
+		_edu_guide.play("idle")
+
+	_edu_icons = Node2D.new()
+	_edu_icons.position = Vector2(740.0, 440.0)
+	_edu_root.add_child(_edu_icons)
+
+	_edu_title = _edu_label(290.0, 44.0, 610.0, 70.0, 26, Color("ffb55a"))
+	_edu_text = _edu_label(290.0, 120.0, 610.0, 190.0, 21, Color("f7e9c9"))
+	_edu_foot = _edu_label(60.0, 492.0, 840.0, 20.0, 12, Color("a8a08c"))
+	_edu_btn = Button.new()
+	_edu_btn.position = Vector2(780.0, 440.0)
+	_edu_btn.size = Vector2(120.0, 44.0)
+	_edu_btn.focus_mode = Control.FOCUS_NONE
+	_edu_btn.add_theme_font_size_override("font_size", 17)
+	_edu_paint(_edu_btn, Color(0.85, 0.45, 0.12), Color(0.97, 0.91, 0.79))
+	_edu_btn.pressed.connect(_edu_next)
+	_edu_root.add_child(_edu_btn)
+
+func _edu_show_page() -> void:
+	var p: Dictionary = EDU_PAGES[_edu_i]
+	_edu_title.text = String(p["title"])
+	_edu_text.text = String(p["text"])
+	_edu_foot.text = "Halaman %d dari %d     [Spasi / E / Enter] lanjut     [Kiri] kembali     [Esc] lewati" % [_edu_i + 1, EDU_PAGES.size()]
+	_edu_btn.text = "Lanjut" if _edu_i < EDU_PAGES.size() - 1 else "Mulai Kuis"
+	_edu_make_icon(int(p["icon"]))
+	_edu_hop()
+
+func _edu_hop() -> void:
+	if _edu_guide == null:
+		return
+	var tw := _edu_guide.create_tween()
+	tw.tween_property(_edu_guide, "position:y", 424.0, 0.10)
+	tw.tween_property(_edu_guide, "position:y", 440.0, 0.14)
+
+func _edu_npc_icon(row: int, start_col: int, count: int, sc: float, pos: Vector2) -> void:
+	if not ResourceLoader.exists(NPC_SHEET):
+		return
+	var a := AnimatedSprite2D.new()
+	a.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	a.sprite_frames = Util.make_frames(NPC_SHEET, 40, 40, [["a", row, start_col, count, 5.0]])
+	a.centered = false
+	a.offset = Vector2(-20, -39)
+	a.scale = Vector2(sc, sc)
+	a.position = pos
+	_edu_icons.add_child(a)
+	a.play("a")
+
+func _edu_badge(txt: String, col: Color, fsize: int) -> void:
+	var pn := Panel.new()
+	pn.size = Vector2(130.0, 130.0)
+	pn.position = Vector2(-65.0, -190.0)
+	pn.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = col
+	sb.border_color = Color.WHITE
+	sb.set_border_width_all(5)
+	sb.set_corner_radius_all(65)
+	pn.add_theme_stylebox_override("panel", sb)
+	_edu_icons.add_child(pn)
+	var lb := Label.new()
+	lb.text = txt
+	lb.size = pn.size
+	lb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lb.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	lb.add_theme_font_size_override("font_size", fsize)
+	lb.add_theme_color_override("font_color", Color.WHITE)
+	pn.add_child(lb)
+	var tw := pn.create_tween().set_loops()
+	tw.tween_property(pn, "position:y", -200.0, 0.45)
+	tw.tween_property(pn, "position:y", -190.0, 0.45)
+
+func _edu_make_icon(id: int) -> void:
+	for c in _edu_icons.get_children():
+		c.queue_free()
+	match id:
+		0:
+			if firetex != null:
+				var f := AnimatedSprite2D.new()
+				f.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+				f.sprite_frames = _make_fire_frames()
+				f.scale = Vector2(3.4, 3.4)
+				f.position = Vector2(0.0, -90.0)
+				_edu_icons.add_child(f)
+				if f.sprite_frames.has_animation("burn"):
+					f.play("burn")
+		1:
+			_edu_npc_icon(6, 2, 2, 4.0, Vector2(0.0, 0.0))
+		2:
+			var dp := _find_asset_path(SLICE_DOOR)
+			if dp != "" and ResourceLoader.exists(dp):
+				var d := Sprite2D.new()
+				d.texture = load(dp) as Texture2D
+				d.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+				d.centered = false
+				d.scale = Vector2(5.0, 5.0)
+				d.position = Vector2(-40.0, -160.0)
+				_edu_icons.add_child(d)
+		3:
+			_edu_badge("113", Color(0.75, 0.15, 0.15), 44)
+		4:
+			if ResourceLoader.exists(APAR_TEX):
+				var ap := Sprite2D.new()
+				ap.texture = load(APAR_TEX) as Texture2D
+				ap.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+				ap.centered = false
+				ap.scale = Vector2(4.0, 4.0)
+				ap.position = Vector2(-52.0, -190.0)
+				_edu_icons.add_child(ap)
+		5:
+			_edu_npc_icon(6, 0, 2, 4.0, Vector2(0.0, 0.0))
+		6:
+			_edu_badge("?", Color(0.85, 0.45, 0.12), 72)
+
+func _edu_next() -> void:
+	match _edu_phase:
+		"pages":
+			_edu_i += 1
+			if _edu_i >= EDU_PAGES.size():
+				_edu_start_quiz()
+			else:
+				_edu_show_page()
+		"quiz":
+			if not _quiz_answered:
+				return
+			_quiz_i += 1
+			if _quiz_i >= QUIZ.size():
+				_quiz_result()
+			else:
+				_quiz_show()
+		"result":
+			_edu_close()
+
+func _edu_close() -> void:
+	if not _edu_active:
+		return
+	_edu_active = false
+	if _edu_cl != null and is_instance_valid(_edu_cl):
+		_edu_cl.queue_free()
+	_edu_final()
+
+func _edu_start_quiz() -> void:
+	_edu_phase = "quiz"
+	_quiz_i = 0
+	_quiz_score = 0
+	_quiz_taken = true
+	_edu_guide.visible = false
+	_edu_icons.visible = false
+	_edu_title.visible = false
+	_edu_text.visible = false
+	_quiz_header = _edu_label(60.0, 40.0, 840.0, 30.0, 20, Color("ffb55a"))
+	_quiz_question = _edu_label(60.0, 84.0, 840.0, 90.0, 22, Color("f7e9c9"))
+	_quiz_buttons.clear()
+	for b in range(4):
+		var btn := Button.new()
+		btn.position = Vector2(60.0, 180.0 + b * 60.0)
+		btn.size = Vector2(840.0, 52.0)
+		btn.focus_mode = Control.FOCUS_NONE
+		btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		btn.clip_text = true
+		btn.add_theme_font_size_override("font_size", 17)
+		btn.add_theme_color_override("font_color", Color("f7e9c9"))
+		btn.add_theme_color_override("font_hover_color", Color.WHITE)
+		btn.pressed.connect(_quiz_pick.bind(b))
+		_edu_root.add_child(btn)
+		_quiz_buttons.append(btn)
+	_quiz_feedback = _edu_label(60.0, 428.0, 700.0, 70.0, 16, Color.WHITE)
+	_edu_btn.visible = false
+	_quiz_show()
+
+func _quiz_show() -> void:
+	var item: Dictionary = QUIZ[_quiz_i]
+	_quiz_answered = false
+	_quiz_header.text = "KUIS KILAT  -  Soal %d dari %d" % [_quiz_i + 1, QUIZ.size()]
+	_quiz_question.text = String(item["q"])
+	_quiz_feedback.text = ""
+	_edu_btn.visible = false
+	_quiz_map = [0, 1, 2, 3]
+	_quiz_map.shuffle()                  # urutan pilihan diacak tiap kali main
+	var options: Array = item["options"]
+	for b in range(4):
+		var btn: Button = _quiz_buttons[b]
+		btn.visible = b < options.size()
+		if b < options.size():
+			btn.text = "%d.  %s" % [b + 1, options[_quiz_map[b]]]
+			_edu_paint(btn, Color(0.16, 0.22, 0.46), Color(0.97, 0.91, 0.79))
+	_edu_foot.text = "[1-4] atau klik untuk memilih jawaban     [Esc] lewati"
+
+func _quiz_pick(b: int) -> void:
+	if _edu_phase != "quiz" or _quiz_answered:
+		return
+	_quiz_answered = true
+	var item: Dictionary = QUIZ[_quiz_i]
+	var correct_btn: int = _quiz_map.find(item["correct"])
+	for k in range(4):
+		var btn: Button = _quiz_buttons[k]
+		if k == correct_btn:
+			_edu_paint(btn, Color(0.15, 0.50, 0.25), Color("9be39b"))
+		elif k == b:
+			_edu_paint(btn, Color(0.60, 0.18, 0.16), Color("ffb3a0"))
+		else:
+			_edu_paint(btn, Color(0.12, 0.15, 0.28), Color(0.45, 0.45, 0.5))
+	if b == correct_btn:
+		_quiz_score += 1
+		_quiz_feedback.text = "Benar! " + String(item["why"])
+		_quiz_feedback.add_theme_color_override("font_color", Color("9be39b"))
+	else:
+		_quiz_feedback.text = "Kurang tepat. " + String(item["why"])
+		_quiz_feedback.add_theme_color_override("font_color", Color("ffb3a0"))
+	_edu_btn.text = "Lanjut" if _quiz_i < QUIZ.size() - 1 else "Lihat hasil"
+	_edu_btn.visible = true
+	_edu_foot.text = "[Spasi / Enter] lanjut"
+
+func _quiz_result() -> void:
+	_edu_phase = "result"
+	for btn in _quiz_buttons:
+		btn.visible = false
+	_quiz_header.text = "HASIL KUIS"
+	_quiz_question.text = "Skor kamu: %d dari %d" % [_quiz_score, QUIZ.size()]
+	var msg: String = ""
+	if _quiz_score >= QUIZ.size():
+		msg = "Sempurna! Kamu siap jadi pahlawan keselamatan keluarga. Terima kasih sudah membantu tim damkar!"
+	elif _quiz_score >= QUIZ.size() - 1:
+		msg = "Bagus sekali! Tinggal sedikit lagi. Terima kasih sudah membantu tim damkar!"
+	else:
+		msg = "Tidak apa-apa, belajar itu proses. Baca ulang materinya, lalu coba lagi di misi berikutnya, ya!"
+	_quiz_feedback.text = msg
+	_quiz_feedback.add_theme_color_override("font_color", Color("f7e9c9"))
+	_quiz_feedback.add_theme_font_size_override("font_size", 22)
+	_quiz_feedback.position = Vector2(60.0, 200.0)
+	_quiz_feedback.size = Vector2(840.0, 120.0)
+	_edu_btn.text = "Lanjut"
+	_edu_btn.visible = true
+	_edu_foot.text = "[Spasi / Enter] lihat hasil misi"
+
+func _edu_input(event: InputEvent) -> void:
+	var key := event as InputEventKey
+	if key == null or not key.pressed or key.echo:
+		return
+	if key.keycode == KEY_ESCAPE:
+		_edu_close()
+		return
+	if _edu_phase == "quiz" and not _quiz_answered:
+		var idx: int = -1
+		if key.keycode >= KEY_1 and key.keycode <= KEY_4:
+			idx = key.keycode - KEY_1
+		elif key.keycode >= KEY_KP_1 and key.keycode <= KEY_KP_4:
+			idx = key.keycode - KEY_KP_1
+		if idx >= 0:
+			_quiz_pick(idx)
+			return
+	if key.keycode == KEY_SPACE or key.keycode == KEY_E or key.keycode == KEY_ENTER or key.keycode == KEY_KP_ENTER:
+		_edu_next()
+	elif key.keycode == KEY_LEFT and _edu_phase == "pages" and _edu_i > 0:
+		_edu_i -= 1
+		_edu_show_page()
+
+func _edu_final() -> void:
 	if overlay.visible:
 		return
 	done = true
 	overlay.visible = true
 	_show_result_stars()
-	l_edu.text = "MISI SELESAI!\n\nIngat saat terjadi kebakaran:\n- Tetap tenang, merunduk, dan hindari asap\n- Keluar lewat jalan teraman, jangan kembali ke dalam\n- Segera telepon pemadam kebakaran: 113\n- Jangan bermain korek api dan lilin\n\n[E / Spasi / Enter] Pilih Misi     [R] Main lagi     [Esc] Menu"
+	var skor := ""
+	if _quiz_taken:
+		skor = "\nSkor kuis: %d dari %d\n" % [_quiz_score, QUIZ.size()]
+	l_edu.text = "MISI SELESAI!\n\nIngat saat terjadi kebakaran:\n- Tetap tenang, merunduk, dan hindari asap\n- Keluar lewat jalan teraman, jangan kembali ke dalam\n- Segera telepon pemadam kebakaran: 113\n- Jangan bermain korek api dan lilin\n" + skor + "\n[E / Spasi / Enter] Pilih Misi     [R] Main lagi     [Esc] Menu"
+
 
 func _show_result_stars() -> void:
 	var cfg := ConfigFile.new()
@@ -1151,6 +1577,10 @@ func _advance() -> void:
 
 func _input(event: InputEvent) -> void:
 	if not (event is InputEventKey) or not event.pressed or event.echo:
+		return
+	if _edu_active:
+		get_viewport().set_input_as_handled()
+		_edu_input(event)
 		return
 	var k: int = event.keycode
 	var is_next := k == KEY_E or k == KEY_SPACE

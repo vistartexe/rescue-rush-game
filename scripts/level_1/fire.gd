@@ -2,6 +2,8 @@ extends Area2D
 # Api: melukai pemain bila disentuh. Padamkan dengan APAR (tahan F).
 
 signal extinguished
+
+const Sfx = preload("res://scripts/shared/sfx.gd")
 @export var health := 2.5
 var out := false
 
@@ -19,6 +21,7 @@ func spray(delta: float) -> void:
 	$AnimatedSprite2D.scale = Vector2.ONE * clampf(health / 2.5, 0.3, 1.0)
 	if health <= 0.0:
 		out = true
+		Sfx.play(self, "@splash_small", -5.0, randf_range(0.9, 1.1))
 		extinguished.emit()
 		var tw := create_tween()
 		tw.tween_property(self, "modulate:a", 0.0, 0.4)

@@ -1831,12 +1831,171 @@ position = Vector2(559, 287)
 position = Vector2(794, 213)
 rotation = 3.1415927
 
+[node name="Api560_240" parent="Api" unique_id=1906221631 instance=ExtResource("20_uyh5i")]
+position = Vector2(777, 214)
+rotation = 3.1415927
+
+[node name="Api560_258" parent="Api" unique_id=1333428572 instance=ExtResource("20_uyh5i")]
+position = Vector2(1020, 211)
+rotation = 3.1415927
+
+[node name="Api560_257" parent="Api" unique_id=117819509 instance=ExtResource("20_uyh5i")]
+position = Vector2(1036, 215)
+rotation = 3.1415927
+
+[node name="Api560_255" parent="Api" unique_id=413363935 instance=ExtResource("20_uyh5i")]
+position = Vector2(972, 213)
+rotation = 3.1415927
+
+[node name="Api560_256" parent="Api" unique_id=815723437 instance=ExtResource("20_uyh5i")]
+position = Vector2(972, 213)
+rotation = 3.1415927
+
+[node name="Api560_253" parent="Api" unique_id=1424549551 instance=ExtResource("20_uyh5i")]
+position = Vector2(987, 213)
+rotation = 3.1415927
+
+[node name="Api560_254" parent="Api" unique_id=807337709 instance=ExtResource("20_uyh5i")]
+position = Vector2(987, 213)
+rotation = 3.1415927
+
+[node name="Api560_252" parent="Api" unique_id=1071287549 instance=ExtResource("20_uyh5i")]
+position = Vector2(936, 120)
+rotation = 3.1415927
+
+[node name="Api560_251" parent="Api" unique_id=1601176609 instance=ExtResource("20_uyh5i")]
+position = Vector2(873, 217)
+rotation = 3.1415927
+
+[node name="Api560_250" parent="Api" unique_id=1843684853 instance=ExtResource("20_uyh5i")]
+position = Vector2(858, 216)
+rotation = 3.1415927
+
+[node name="Api560_246" parent="Api" unique_id=1354302675 instance=ExtResource("20_uyh5i")]
+position = Vector2(929, 108)
+rotation = 3.1415927
+
+[node name="Api560_248" parent="Api" unique_id=1915709803 instance=ExtResource("20_uyh5i")]
+position = Vector2(941, 108)
+rotation = 3.1415927
+
+[node name="Api560_261" parent="Api" unique_id=1159536257 instance=ExtResource("20_uyh5i")]
+position = Vector2(1330, 112)
+rotation = 3.1415927
+
+[node name="Api560_262" parent="Api" unique_id=50207706 instance=ExtResource("20_uyh5i")]
+position = Vector2(1344, 114)
+rotation = 3.1415927
+
+[node name="Api560_264" parent="Api" unique_id=2029541049 instance=ExtResource("20_uyh5i")]
+position = Vector2(1358, 107)
+rotation = 3.1415927
+
+[node name="Api560_270" parent="Api" unique_id=643220 instance=ExtResource("20_uyh5i")]
+position = Vector2(1694, 217)
+rotation = 3.1415927
+
+[node name="Api560_271" parent="Api" unique_id=2053508157 instance=ExtResource("20_uyh5i")]
+position = Vector2(1679, 216)
+rotation = 3.1415927
+
+[node name="Api560_272" parent="Api" unique_id=705769591 instance=ExtResource("20_uyh5i")]
+position = Vector2(1718, 112)
+rotation = 3.1415927
+
+[node name="Api560_273" parent="Api" unique_id=1515066404 instance=ExtResource("20_uyh5i")]
+position = Vector2(1701, 113)
+rotation = 3.1415927
+
+[node name="Api560_268" parent="Api" unique_id=2034361824 instance=ExtResource("20_uyh5i")]
+position = Vector2(1426, 217)
+rotation = 3.1415927
+
+[node name="Api560_269" parent="Api" unique_id=307924031 instance=ExtResource("20_uyh5i")]
+position = Vector2(1447, 217)
+rotation = 3.1415927
+
+[node name="Api560_267" parent="Api" unique_id=1566364 instance=ExtResource("20_uyh5i")]
+position = Vector2(1544, 215)
+rotation = 3.1415927
+
+[node name="Api560_266" parent="Api" unique_id=1965509704 instance=ExtResource("20_uyh5i")]
+position = Vector2(1527, 213)
+rotation = 3.1415927
+
+[node name="Api560_265" parent="Api" unique_id=1530805901 instance=ExtResource("20_uyh5i")]
+position = Vector2(1545, 113)
+rotation = 3.1415927
+
+[node name="Api560_263" parent="Api" unique_id=13173662 instance=ExtResource("20_uyh5i")]
+position = Vector2(1525, 111)
+rotation = 3.1415927
+
+[node name="Api560_260" parent="Api" unique_id=346502636 instance=ExtResource("20_uyh5i")]
+position = Vector2(1240, 108)
+rotation = 3.1415927
+
+[node name="Api560_259" parent="Api" unique_id=62869551 instance=ExtResource("20_uyh5i")]
+position = Vector2(1226, 107)
+rotation = 3.1415927
+
+[node name="Api560_249" parent="Api" unique_id=221208948 instance=ExtResource("20_uyh5i")]
+position = Vector2(1000, 107)
+rotation = 3.1415927
+
+[node name="Api560_247" parent="Api" unique_id=974733564 instance=ExtResource("20_uyh5i")]
+position = Vector2(983, 104)
+rotation = 3.1415927
+
+[node name="Api560_245" parent="Api" unique_id=2038602876 instance=ExtResource("20_uyh5i")]
+position = Vector2(855, 111)
+rotation = 3.1415927
+
+[node name="Api560_244" parent="Api" unique_id=519608009 instance=ExtResource("20_uyh5i")]
+position = Vector2(837, 107)
+rotation = 3.1415927
+
+[node name="Api560_241" parent="Api" unique_id=1837966045 instance=ExtResource("20_uyh5i")]
+position = Vector2(692, 107)
+rotation = 3.1415927
+
+[node name="Api560_242" parent="Api" unique_id=735140677 instance=ExtResource("20_uyh5i")]
+position = Vector2(708, 109)
+rotation = 3.1415927
+
+[node name="Api560_243" parent="Api" unique_id=1888767300 instance=ExtResource("20_uyh5i")]
+position = Vector2(700, 117)
+rotation = 3.1415927
+
+[node name="Api560_239" parent="Api" unique_id=115029156 instance=ExtResource("20_uyh5i")]
+position = Vector2(614, 112)
+rotation = 3.1415927
+
+[node name="Api560_238" parent="Api" unique_id=1250044272 instance=ExtResource("20_uyh5i")]
+position = Vector2(592, 111)
+rotation = 3.1415927
+
 [node name="Api560_211" parent="Api" unique_id=1465907275 instance=ExtResource("20_uyh5i")]
 position = Vector2(103, 215)
 rotation = 3.1415925
 
 [node name="Api560_192" parent="Api" unique_id=605251773 instance=ExtResource("20_uyh5i")]
 position = Vector2(308, 287)
+
+[node name="Api560_232" parent="Api" unique_id=1467356870 instance=ExtResource("20_uyh5i")]
+position = Vector2(295, 177)
+
+[node name="Api560_233" parent="Api" unique_id=1359493408 instance=ExtResource("20_uyh5i")]
+position = Vector2(272, 134)
+
+[node name="Api560_234" parent="Api" unique_id=1504175257 instance=ExtResource("20_uyh5i")]
+position = Vector2(221, 137)
+
+[node name="Api560_235" parent="Api" unique_id=652910086 instance=ExtResource("20_uyh5i")]
+position = Vector2(383, 178)
+
+[node name="Api560_236" parent="Api" unique_id=574101773 instance=ExtResource("20_uyh5i")]
+position = Vector2(82, 177)
 
 [node name="Api560_207" parent="Api" unique_id=2133956793 instance=ExtResource("20_uyh5i")]
 position = Vector2(384, 282)
@@ -1904,7 +2063,61 @@ rotation = -3.1415927
 position = Vector2(662, 283)
 
 [node name="Api560_196" parent="Api" unique_id=574964908 instance=ExtResource("20_uyh5i")]
-position = Vector2(661, 295)
+position = Vector2(774, 288)
+
+[node name="Api560_217" parent="Api" unique_id=2026482605 instance=ExtResource("20_uyh5i")]
+position = Vector2(966, 239)
+
+[node name="Api560_218" parent="Api" unique_id=779980421 instance=ExtResource("20_uyh5i")]
+position = Vector2(1084, 246)
+
+[node name="Api560_225" parent="Api" unique_id=2045221674 instance=ExtResource("20_uyh5i")]
+position = Vector2(974, 176)
+
+[node name="Api560_226" parent="Api" unique_id=501684043 instance=ExtResource("20_uyh5i")]
+position = Vector2(1114, 122)
+
+[node name="Api560_228" parent="Api" unique_id=1734077500 instance=ExtResource("20_uyh5i")]
+position = Vector2(906, 130)
+
+[node name="Api560_229" parent="Api" unique_id=453366339 instance=ExtResource("20_uyh5i")]
+position = Vector2(813, 179)
+
+[node name="Api560_230" parent="Api" unique_id=151514063 instance=ExtResource("20_uyh5i")]
+position = Vector2(672, 177)
+
+[node name="Api560_231" parent="Api" unique_id=1743395547 instance=ExtResource("20_uyh5i")]
+position = Vector2(672, 177)
+
+[node name="Api560_227" parent="Api" unique_id=1611657159 instance=ExtResource("20_uyh5i")]
+position = Vector2(1072, 178)
+
+[node name="Api560_219" parent="Api" unique_id=485798228 instance=ExtResource("20_uyh5i")]
+position = Vector2(1222, 284)
+
+[node name="Api560_214" parent="Api" unique_id=1970479825 instance=ExtResource("20_uyh5i")]
+position = Vector2(979, 287)
+
+[node name="Api560_215" parent="Api" unique_id=1578834622 instance=ExtResource("20_uyh5i")]
+position = Vector2(1449, 243)
+
+[node name="Api560_220" parent="Api" unique_id=1756901729 instance=ExtResource("20_uyh5i")]
+position = Vector2(1643, 287)
+
+[node name="Api560_221" parent="Api" unique_id=2118346394 instance=ExtResource("20_uyh5i")]
+position = Vector2(1637, 237)
+
+[node name="Api560_222" parent="Api" unique_id=864782251 instance=ExtResource("20_uyh5i")]
+position = Vector2(1671, 130)
+
+[node name="Api560_224" parent="Api" unique_id=849170223 instance=ExtResource("20_uyh5i")]
+position = Vector2(1628, 180)
+
+[node name="Api560_223" parent="Api" unique_id=162592226 instance=ExtResource("20_uyh5i")]
+position = Vector2(1468, 177)
+
+[node name="Api560_216" parent="Api" unique_id=1037768036 instance=ExtResource("20_uyh5i")]
+position = Vector2(1363, 289)
 
 [node name="Api560_194" parent="Api" unique_id=1218728573 instance=ExtResource("20_uyh5i")]
 position = Vector2(374, 212)
@@ -1917,13 +2130,56 @@ rotation = -6.2831855
 [node name="Api560_191" parent="Api/Api560_194" unique_id=1780584538 instance=ExtResource("20_uyh5i")]
 position = Vector2(-125, 0.99998474)
 
+[node name="Api560_237" parent="Api" unique_id=1807753603 instance=ExtResource("20_uyh5i")]
+position = Vector2(374, 212)
+rotation = -3.1415927
+
+[node name="Api560_194" parent="Api/Api560_237" unique_id=2058534972 instance=ExtResource("20_uyh5i")]
+position = Vector2(90.999985, 103.00001)
+rotation = -6.2831855
+
+[node name="Api560_195" parent="Api/Api560_237" unique_id=1336814625 instance=ExtResource("20_uyh5i")]
+position = Vector2(78.999985, 103.00001)
+rotation = -6.2831855
+
+[node name="Api560_196" parent="Api/Api560_237" unique_id=1082851054 instance=ExtResource("20_uyh5i")]
+position = Vector2(78.999985, 103.00001)
+rotation = -6.2831855
+
+[node name="Api560_202" parent="Api/Api560_237" unique_id=2057758861 instance=ExtResource("20_uyh5i")]
+position = Vector2(-54, -1.0000076)
+rotation = -6.2831855
+
+[node name="Api560_201" parent="Api/Api560_237" unique_id=1419716075 instance=ExtResource("20_uyh5i")]
+position = Vector2(-68, -3.0000076)
+rotation = -6.2831855
+
+[node name="Api560_200" parent="Api/Api560_237" unique_id=1403740368 instance=ExtResource("20_uyh5i")]
+position = Vector2(225.99998, 100.00002)
+rotation = -6.2831855
+
+[node name="Api560_199" parent="Api/Api560_237" unique_id=166069592 instance=ExtResource("20_uyh5i")]
+position = Vector2(213.99998, 100.00002)
+rotation = -6.2831855
+
+[node name="Api560_198" parent="Api/Api560_237" unique_id=867273304 instance=ExtResource("20_uyh5i")]
+position = Vector2(-48.000015, 103)
+rotation = -6.2831855
+
+[node name="Api560_197" parent="Api/Api560_237" unique_id=161218299 instance=ExtResource("20_uyh5i")]
+position = Vector2(-27.000015, 104)
+rotation = -6.2831855
+
+[node name="Api560_191" parent="Api/Api560_237" unique_id=402247052 instance=ExtResource("20_uyh5i")]
+position = Vector2(-125, 0.99998474)
+
 [node name="Korban" type="Node2D" parent="." unique_id=1910065367]
 
 [node name="Kakek" parent="Korban" unique_id=52761845 instance=ExtResource("22_qtqsv")]
 position = Vector2(1600, 300)
 
 [node name="Ibu" parent="Korban" unique_id=1480605555 instance=ExtResource("24_riaan")]
-position = Vector2(1500, 190)
+position = Vector2(1694, 190)
 
 [node name="Anak" parent="Korban" unique_id=913562759 instance=ExtResource("25_g08dj")]
 position = Vector2(265, 192)
@@ -2026,7 +2282,7 @@ pesan_peringatan = "Api sedang menyembur! Tunggu berhenti lalu cepat lewat!"
 jeda_pesan = 2.5
 
 [node name="Overheat11" parent="." unique_id=1839765507 instance=ExtResource("27_mmfjm")]
-position = Vector2(432, 99)
+position = Vector2(427, 99)
 rotation = 3.1415927
 script = ExtResource("28_k8ld0")
 durasi_nyembur = 2.0

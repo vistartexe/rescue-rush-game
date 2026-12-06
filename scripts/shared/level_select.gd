@@ -195,32 +195,9 @@ func _ready() -> void:
 	dust.color = Color(0.96, 0.75, 0.3, 0.4)
 	add_child(dust)
 
-	# Judul & Karakter Penyelamat
+	# Judul & subjudul
 	_label(self, "PILIH MISI", Vector2(0, 48), Vector2(960, 65), 50, Color("f5a623"))
 	_label(self, "Pilih operasi penyelamatan yang ingin dijalankan", Vector2(0, 112), Vector2(960, 32), 19, Color("c8d0dc"))
-
-	var idle_path := "res://assets/Firefighter/FiremanIdle.png"
-	if ResourceLoader.exists(idle_path):
-		var idle_tex := load(idle_path) as Texture2D
-		var fw := idle_tex.get_width() / 4.0
-		var fh := idle_tex.get_height()
-		var sf := SpriteFrames.new()
-		sf.add_animation("idle")
-		sf.set_animation_loop("idle", true)
-		sf.set_animation_speed("idle", 6.0)
-		for i in range(4):
-			var at := AtlasTexture.new()
-			at.atlas = idle_tex
-			at.region = Rect2(i * fw, 0, fw, fh)
-			sf.add_frame("idle", at)
-
-		var icon_left := AnimatedSprite2D.new()
-		icon_left.sprite_frames = sf
-		icon_left.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		icon_left.position = Vector2(305, 82)
-		icon_left.scale = Vector2(2.0, 2.0)
-		add_child(icon_left)
-		icon_left.play("idle")
 
 	# Tiga kartu misi dengan tata letak yang sama persis (ikon, judul, nama, bintang rata tengah).
 	var l1_tex: Texture2D = null

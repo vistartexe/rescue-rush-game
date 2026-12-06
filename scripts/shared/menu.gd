@@ -426,7 +426,7 @@ func _create_credit_popup() -> void:
 
 	_label(
 		_credit_panel,
-		"Rayhan Farras Yuhanda\nMuhammad Firza Al Rasikh\nVista Gema Angkasa",
+		"Rayhan Farras Yuhanda\nVista Gema Angkasa\nMuhammad Firza Al Rasikh",
 		Vector2(20, 142),
 		Vector2(480, 96),
 		20,

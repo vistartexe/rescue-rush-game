@@ -1028,7 +1028,7 @@ position = Vector2(940, 300)
 [node name="SarNPC" type="Node2D" parent="." unique_id=1289839208]
 
 [node name="SAR_Medis" parent="SarNPC" unique_id=1230813820 instance=ExtResource("75_npc")]
-position = Vector2(6.0000052, 305.00003)
+position = Vector2(-18.999996, 305.00003)
 scale = Vector2(1.25, 1.25)
 npc_name = "Dokter Lina"
 role = "Medic"

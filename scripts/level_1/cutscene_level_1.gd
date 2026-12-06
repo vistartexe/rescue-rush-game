@@ -1,7 +1,9 @@
 extends Node2D
-# Cutscene dengan pergerakan karakter, aktivitas membaca koran, dialog, dan balon bicara.
+# Cutscene Level 1 dengan pergerakan karakter, aktivitas membaca koran, dialog, balon bicara, dan audio Sfx.
 
 const Util = preload("res://scripts/shared/util.gd")
+const Sfx = preload("res://scripts/shared/sfx.gd")
+
 @export var mode := "intro"
 const GROUND := 470.0
 const HX := 572.0        # posisi kiri rumah (untuk ending)
@@ -46,6 +48,12 @@ var step_i := 0
 var t := 0.0
 var shake := 0.0
 var _actor_tweens: Dictionary = {}
+var _step_tweens: Dictionary = {}
+
+# Loop Audio
+var siren_snd: AudioStreamPlayer
+var static_snd: AudioStreamPlayer
+var ambient_snd: AudioStreamPlayer
 
 # UI Dialog & Percakapan
 var speaker_label: Label
@@ -73,6 +81,7 @@ var family_faint: Array = []
 var siren: Sprite2D
 var phone: Sprite2D
 var done := false
+var _scene_changing := false
 
 func _ready() -> void:
 	if ResourceLoader.exists("res://assets/objects.png"):
@@ -100,6 +109,20 @@ func _ready() -> void:
 		_setup_intro()
 	else:
 		_setup_end()
+
+func _stop_all_audio(fade_dur: float = 0.3) -> void:
+	if has_node("/root/Audio1"):
+		Audio1.stop_fire()
+	Sfx.stop(siren_snd, fade_dur)
+	Sfx.stop(static_snd, fade_dur)
+	Sfx.stop(ambient_snd, fade_dur)
+	siren_snd = null
+	static_snd = null
+	ambient_snd = null
+	for tw in _step_tweens.values():
+		if tw != null and tw.is_valid():
+			tw.kill()
+	_step_tweens.clear()
 
 func _make_ff_frames() -> SpriteFrames:
 	var sf := SpriteFrames.new()
@@ -651,13 +674,17 @@ func _spawn_family_member(row: int, pos: Vector2, sc: float = 3.0, can_faint: bo
 		family_faint.append(member)
 	return member
 
-func _move_actor(actor: AnimatedSprite2D, target_pos: Vector2, duration: float, walk_anim: String = "walk", end_anim: String = "idle", face_after: int = 0) -> void:
+func _move_actor(actor: AnimatedSprite2D, target_pos: Vector2, duration: float, walk_anim: String = "walk", end_anim: String = "idle", face_after: int = 0, play_steps: bool = false) -> void:
 	if actor == null:
 		return
 	if _actor_tweens.has(actor):
 		var old_tw: Tween = _actor_tweens[actor]
 		if old_tw != null and old_tw.is_valid():
 			old_tw.kill()
+	if _step_tweens.has(actor):
+		var old_st: Tween = _step_tweens[actor]
+		if old_st != null and old_st.is_valid():
+			old_st.kill()
 
 	var dx := target_pos.x - actor.position.x
 	if abs(dx) > 1.0:
@@ -674,6 +701,16 @@ func _move_actor(actor: AnimatedSprite2D, target_pos: Vector2, duration: float, 
 		if face_after != 0:
 			actor.flip_h = face_after < 0
 	)
+
+	if play_steps and duration >= 0.35:
+		var steps_n := maxi(1, int(duration / 0.32))
+		var st := actor.create_tween().set_loops(steps_n)
+		_step_tweens[actor] = st
+		st.tween_interval(0.32)
+		st.tween_callback(func() -> void:
+			if not _scene_changing and actor.visible:
+				Sfx.play(self, "step", -13.0, randf_range(0.85, 1.15))
+		)
 
 func _npc_portrait(row: int, col: int = 0) -> AtlasTexture:
 	if npctex == null:
@@ -915,39 +952,44 @@ func _setup_intro() -> void:
 		world.add_child(phone)
 
 	_at(0.2, func() -> void:
-		_move_actor(kid, Vector2(630, GROUND - 130), 5, "play", "play", 1)
+		_move_actor(kid, Vector2(630, GROUND - 130), 5, "play", "play", 1, false)
 		_talk("Adik", "\"Wah, korek api ini menyala terang sekali! Coba kudekatkan ke sini...\"", Color("ffd166"), _npc_portrait(6, 10), kid))
 
 	_at(3.2, func() -> void:
-		_move_actor(kakak, Vector2(465, GROUND - 6), 1.8, "walk", "idle", 1)
+		_move_actor(kakak, Vector2(465, GROUND - 6), 1.8, "walk", "idle", 1, true)
 		_talk("Kakak", "\"Hei Adik! Jangan main korek api di dekat gorden, nanti bahaya!\"", Color("ff8fa3"), _npc_portrait(1, 0), kakak, true))
 
 	_at(5.8, func() -> void:
 		if has_node("/root/Audio1"):
 			Audio1.fire_start("small", -4.0)
+		Sfx.play(self, "crash", -6.0, 1.25)
+		Sfx.play(self, "@victim_help_cry_kid", -6.0)
 		_add_fire_at(Vector2(650, 235), 3.2)
 		_drop_newspaper()
 		shake = 0.3
-		_move_actor(kid, Vector2(510, GROUND - 6), 0.7, "walk", "panic", 1)
+		_move_actor(kid, Vector2(510, GROUND - 6), 0.7, "walk", "panic", 1, true)
 		_talk("Adik", "\"Aaaah!! Apinya menyambar gorden! Tolooong!!\"", Color("ffd166"), _npc_portrait(6, 2), kid, true))
 
 	_at(8.5, func() -> void:
+		Sfx.play(self, "crash", -4.0, 0.95)
 		for m in family_panic:
 			if m != null and m.sprite_frames != null and m.sprite_frames.has_animation("panic"):
 				m.play("panic")
-		_move_actor(kakek, Vector2(675, GROUND - 6), 1.4, "walk", "panic", -1)
-		_move_actor(ibu, Vector2(355, GROUND - 6), 1.0, "walk", "panic", 1)
-		_move_actor(kakak, Vector2(435, GROUND - 6), 0.9, "walk", "panic", 1)
+		_move_actor(kakek, Vector2(675, GROUND - 6), 1.4, "walk", "panic", -1, true)
+		_move_actor(ibu, Vector2(355, GROUND - 6), 1.0, "walk", "panic", 1, false)
+		_move_actor(kakak, Vector2(435, GROUND - 6), 0.9, "walk", "panic", 1, false)
 		_add_fire_at(Vector2(480, GROUND - 125), 3.3)
 		_add_fire_at(Vector2(750, GROUND - 155), 3.4)
 		_smoke(Vector2(620, 210))
 		_talk("Ibu", "\"Ya ampun, apinya cepat sekali membesar! Semuanya menjauh dari jendela!\"", Color("d8b4fe"), _npc_portrait(3, 2), ibu, true))
 
 	_at(11.5, func() -> void:
-		_move_actor(ayah, Vector2(118, GROUND - 100), 1.4, "walk", "panic", -1)
+		Sfx.play(self, "rock_hit", -5.0, 0.85)
+		_move_actor(ayah, Vector2(118, GROUND - 100), 1.4, "walk", "panic", -1, true)
 		_talk("Ayah", "\"Pintu depan macet dan asapnya mulai tebal! Kakek, lewat sini!\"", Color("7dd3fc"), _npc_portrait(5, 2), ayah, true))
 
 	_at(14.5, func() -> void:
+		Sfx.play(self, "crash", -3.0, 0.8)
 		for m in family_faint:
 			if m != null and m.sprite_frames != null and m.sprite_frames.has_animation("faint"):
 				m.play("faint")
@@ -960,18 +1002,20 @@ func _setup_intro() -> void:
 		_talk("Kakek", "\"Uhuk... uhuk... asapnya sesak sekali... kepala Kakek pusing...\"", Color("86efac"), _npc_portrait(0, 4), kakek))
 
 	_at(17.8, func() -> void:
-		_move_actor(kakak, Vector2(265, GROUND - 6), 1.3, "walk", "panic", -1)
-		_move_actor(kid, Vector2(465, GROUND - 6), 1.2, "walk", "panic", -1)
+		Sfx.play(self, "@victim_help_cry_kid", -5.0, 1.12)
+		_move_actor(kakak, Vector2(265, GROUND - 6), 1.3, "walk", "panic", -1, true)
+		_move_actor(kid, Vector2(465, GROUND - 6), 1.2, "walk", "panic", -1, false)
 		_talk("Kakak", "\"Ayah! Ibu! Kakek! Bangun!! Tolong, ada kebakaran!!\"", Color("ff8fa3"), _npc_portrait(1, 2), kakak, true))
 
 	_at(20.8, func() -> void:
 		if has_node("/root/Audio1"):
 			Audio1.stop_fire()
+		ambient_snd = Sfx.loop(self, "wind_loop", -24.0)
 		_set_intro_exterior_pov(true)
 		tetangga.position = Vector2(-40, GROUND - 6)
 		tetangga_2.position = Vector2(-95, GROUND - 6)
-		_move_actor(tetangga, Vector2(365, GROUND - 6), 1.3, "walk", "panic", 1)
-		_move_actor(tetangga_2, Vector2(295, GROUND - 6), 1.3, "walk", "panic", 1)
+		_move_actor(tetangga, Vector2(365, GROUND - 6), 1.3, "walk", "panic", 1, true)
+		_move_actor(tetangga_2, Vector2(295, GROUND - 6), 1.3, "walk", "panic", 1, false)
 		_talk("Tetangga 1", "\"Astaga! Lihat rumah sebelah, apinya sudah membesar dan asapnya mengepul!\"", Color("cbd5e1"), _npc_portrait(2, 2), tetangga, true))
 
 	_at(22.6, func() -> void:
@@ -980,31 +1024,41 @@ func _setup_intro() -> void:
 	_at(24.4, func() -> void:
 		if phone != null:
 			phone.visible = true
+		Sfx.play(self, "radio_ring", -4.0)
 		_talk("Tetangga 1 (Telepon 113)", "\"Halo 113! Ada kebakaran hebat di rumah tetangga saya, ada keluarga terjebak di dalam!\"", Color("cbd5e1"), _npc_portrait(2, 2), tetangga, true))
 
 	_at(26.6, func() -> void:
+		Sfx.stop(ambient_snd, 0.4)
+		ambient_snd = null
+		Sfx.play(self, "radio_ring", -6.0)
+		static_snd = Sfx.loop(self, "radio_static", -14.0)
+		siren_snd = Sfx.loop(self, "@alarm_siren_loop", -22.0)
 		_set_intro_station_pov(true)
 		_talk("Petugas Operator 113", "\"Siap, laporan diterima! Lokasi dicatat. Tim penyelamat segera bersiap!\"", Color("fde047"), _ff_portrait(), ff_npc, true))
 
 	_at(29.2, func() -> void:
-		_move_actor(ff_player, Vector2(465, GROUND - 6), 0.7, "run", "idle", -1)
+		Sfx.stop(static_snd, 0.5)
+		static_snd = null
+		_move_actor(ff_player, Vector2(465, GROUND - 6), 0.7, "run", "idle", -1, true)
 		_talk("Pemadam (Kamu)", "\"Ada panggilan darurat di mana, Komandan? Asapnya sudah tebal?\"", Color("f5a623"), _ff_portrait(), ff_player))
 
 	_at(32.0, func() -> void:
 		_talk("Petugas Operator 113", "\"Perumahan warga dekat sini! Api berasal dari ruang tamu dan penghuni terjebak di dalam. Bawa APAR dan selamatkan semuanya!\"", Color("fde047"), _ff_portrait(), ff_npc, true))
 
 	_at(35.2, func() -> void:
-		_move_actor(ff_player, Vector2(690, GROUND - 6), 1.0, "run", "idle", 1)
+		Sfx.stop(siren_snd, 1.8)
+		siren_snd = null
+		_move_actor(ff_player, Vector2(690, GROUND - 6), 1.0, "run", "idle", 1, true)
 		_talk("Pemadam (Kamu)", "\"Siap laksanakan! Saya langsung meluncur ke lokasi sekarang!\"", Color("f5a623"), _ff_portrait(), ff_player, true))
 
 	_at(37.4, func() -> void: _go_level())
 
 func _go_level() -> void:
-	if done:
+	if done or _scene_changing:
 		return
 	done = true
-	if has_node("/root/Audio1"):
-		Audio1.stop_fire()
+	_scene_changing = true
+	_stop_all_audio(0.3)
 	var path := "res://scenes/level_1/level_1.tscn"
 	if not ResourceLoader.exists(path):
 		path = "res://scenes/level_1.tscn"
@@ -1035,27 +1089,33 @@ func _setup_end() -> void:
 		_add_fire(p.x, p.y, 3.6)
 
 	_at(0.2, func() -> void:
-		_move_actor(firefighter, Vector2(500, GROUND), 1.0, "run", "idle", -1)
+		Sfx.play(self, "@win_jingle", -6.0)
+		ambient_snd = Sfx.loop(self, "wind_loop", -26.0)
+		_move_actor(firefighter, Vector2(500, GROUND), 1.0, "run", "idle", -1, true)
 		_talk("Petugas Pemadam", "\"Semuanya aman! Seluruh anggota keluarga berhasil dievakuasi keluar.\"", Color("f5a623"), _ff_portrait(), firefighter))
 
 	_at(3.4, func() -> void:
+		Sfx.play(self, "rock_hit", -6.0, 0.9)
 		_stage(2)
 		_smoke(house.position + Vector2(34, 28) * S)
 		shake = 0.3
 		_talk("Ibu", "\"Terima kasih banyak, Pak Pemadam! Untung kalian datang tepat waktu.\"", Color("d8b4fe"), _npc_portrait(3, 0), ibu))
 
 	_at(6.6, func() -> void:
+		Sfx.play(self, "rock_hit", -5.0, 0.8)
 		_stage(3)
 		shake = 0.5
 		_talk("Adik", "\"Maafkan aku Ayah, Ibu... aku janji tidak akan pernah bermain korek api lagi.\"", Color("ffd166"), _npc_portrait(6, 0), kid))
 
 	_at(9.6, func() -> void:
+		Sfx.play(self, "crash", -2.0)
 		_stage(4)
 		_clear_fires(3)
 		shake = 1.2
 		_talk("Ayah", "\"Lihat, lantai atasnya mulai runtuh! Syukurlah kita semua sudah di luar.\"", Color("7dd3fc"), _npc_portrait(5, 0), ayah, true))
 
 	_at(12.2, func() -> void:
+		Sfx.play(self, "rock_hit", -5.0, 0.75)
 		_stage(5)
 		_clear_fires(0)
 		shake = 1.0
@@ -1151,7 +1211,6 @@ var _edu_i := 0
 var _quiz_header: Label
 var _quiz_question: Label
 var _quiz_feedback: Label
-var _quiz_hint: Label
 var _quiz_buttons: Array = []
 var _quiz_map: Array = []
 var _quiz_i := 0
@@ -1163,7 +1222,10 @@ func _edu() -> void:
 	if _edu_active or overlay.visible:
 		return
 	done = true
+	step_i = steps.size()
 	speech_bubble.visible = false
+	Sfx.stop(ambient_snd, 0.8)
+	ambient_snd = null
 	_edu_active = true
 	_edu_phase = "pages"
 	_edu_i = 0
@@ -1346,6 +1408,7 @@ func _edu_make_icon(id: int) -> void:
 			_edu_badge("?", Color(0.85, 0.45, 0.12), 72)
 
 func _edu_next() -> void:
+	Sfx.play(self, "select", -8.0)
 	match _edu_phase:
 		"pages":
 			_edu_i += 1
@@ -1435,9 +1498,11 @@ func _quiz_pick(b: int) -> void:
 			_edu_paint(btn, Color(0.12, 0.15, 0.28), Color(0.45, 0.45, 0.5))
 	if b == correct_btn:
 		_quiz_score += 1
+		Sfx.play(self, "freed", -6.0)
 		_quiz_feedback.text = "Benar! " + String(item["why"])
 		_quiz_feedback.add_theme_color_override("font_color", Color("9be39b"))
 	else:
+		Sfx.play(self, "rock_hit", -6.0, 0.75)
 		_quiz_feedback.text = "Kurang tepat. " + String(item["why"])
 		_quiz_feedback.add_theme_color_override("font_color", Color("ffb3a0"))
 	_edu_btn.text = "Lanjut" if _quiz_i < QUIZ.size() - 1 else "Lihat hasil"
@@ -1452,8 +1517,10 @@ func _quiz_result() -> void:
 	_quiz_question.text = "Skor kamu: %d dari %d" % [_quiz_score, QUIZ.size()]
 	var msg: String = ""
 	if _quiz_score >= QUIZ.size():
+		Sfx.play(self, "@win_jingle", -6.0)
 		msg = "Sempurna! Kamu siap jadi pahlawan keselamatan keluarga. Terima kasih sudah membantu tim damkar!"
 	elif _quiz_score >= QUIZ.size() - 1:
+		Sfx.play(self, "freed", -6.0)
 		msg = "Bagus sekali! Tinggal sedikit lagi. Terima kasih sudah membantu tim damkar!"
 	else:
 		msg = "Tidak apa-apa, belajar itu proses. Baca ulang materinya, lalu coba lagi di misi berikutnya, ya!"
@@ -1471,6 +1538,7 @@ func _edu_input(event: InputEvent) -> void:
 	if key == null or not key.pressed or key.echo:
 		return
 	if key.keycode == KEY_ESCAPE:
+		Sfx.play(self, "select", -8.0)
 		_edu_close()
 		return
 	if _edu_phase == "quiz" and not _quiz_answered:
@@ -1485,6 +1553,7 @@ func _edu_input(event: InputEvent) -> void:
 	if key.keycode == KEY_SPACE or key.keycode == KEY_E or key.keycode == KEY_ENTER or key.keycode == KEY_KP_ENTER:
 		_edu_next()
 	elif key.keycode == KEY_LEFT and _edu_phase == "pages" and _edu_i > 0:
+		Sfx.play(self, "select", -8.0)
 		_edu_i -= 1
 		_edu_show_page()
 
@@ -1498,7 +1567,6 @@ func _edu_final() -> void:
 	if _quiz_taken:
 		skor = "\nSkor kuis: %d dari %d\n" % [_quiz_score, QUIZ.size()]
 	l_edu.text = "MISI SELESAI!\n\nIngat saat terjadi kebakaran:\n- Tetap tenang, merunduk, dan hindari asap\n- Keluar lewat jalan teraman, jangan kembali ke dalam\n- Segera telepon pemadam kebakaran: 113\n- Jangan bermain korek api dan lilin\n" + skor + "\n[E / Spasi / Enter] Pilih Misi     [R] Main lagi     [Esc] Menu"
-
 
 func _show_result_stars() -> void:
 	var cfg := ConfigFile.new()
@@ -1524,6 +1592,8 @@ func _show_result_stars() -> void:
 			overlay.add_child(st)
 			var tw := st.create_tween()
 			tw.tween_interval(0.3 * i + 0.2)
+			if i < n:
+				tw.tween_callback(func() -> void: Sfx.play(self, "freed", -8.0, 0.95 + i * 0.12))
 			tw.tween_property(st, "scale", Vector2(1.2, 1.2), 0.15)
 			tw.tween_property(st, "scale", Vector2.ONE, 0.1)
 	var tl := Label.new()
@@ -1542,8 +1612,11 @@ func _process(delta: float) -> void:
 		fn.call()
 
 	if visible_chars < full_text.length():
-		visible_chars = min(float(full_text.length()), visible_chars + 65.0 * delta)
+		var before := int(visible_chars)
+		visible_chars = minf(float(full_text.length()), visible_chars + 55.0 * delta)
 		label.text = full_text.substr(0, int(visible_chars))
+		if int(visible_chars) / 3 != before / 3 and speaker_label.text != "Narasi":
+			Sfx.play(self, "blip", -14.0, randf_range(0.9, 1.15))
 
 	if active_speaker_node != null and speech_bubble.visible:
 		var head_offset := -132.0
@@ -1564,6 +1637,7 @@ func _process(delta: float) -> void:
 func _advance() -> void:
 	if done:
 		return
+	Sfx.play(self, "select", -8.0)
 	if visible_chars < full_text.length():
 		visible_chars = float(full_text.length())
 		label.text = full_text
@@ -1575,38 +1649,51 @@ func _advance() -> void:
 			step_i += 1
 			fn.call()
 
+func _consume_input() -> void:
+	var vp := get_viewport()
+	if vp != null:
+		vp.set_input_as_handled()
+
 func _input(event: InputEvent) -> void:
+	if not is_inside_tree() or get_viewport() == null or _scene_changing:
+		return
 	if not (event is InputEventKey) or not event.pressed or event.echo:
 		return
 	if _edu_active:
-		get_viewport().set_input_as_handled()
+		_consume_input()
 		_edu_input(event)
 		return
 	var k: int = event.keycode
 	var is_next := k == KEY_E or k == KEY_SPACE
 	var is_skip := k == KEY_ENTER or k == KEY_KP_ENTER
 	if mode == "end" and overlay.visible:
-		if has_node("/root/Audio1"):
-			Audio1.stop_fire()
 		if is_next or is_skip:
+			_scene_changing = true
+			_consume_input()
+			_stop_all_audio(0.2)
 			get_tree().change_scene_to_file("res://scenes/shared/level_select.tscn")
 		elif k == KEY_R:
+			_scene_changing = true
+			_consume_input()
+			_stop_all_audio(0.2)
 			get_tree().change_scene_to_file("res://scenes/level_1/cutscene_intro.tscn")
 		elif k == KEY_ESCAPE:
+			_scene_changing = true
+			_consume_input()
+			_stop_all_audio(0.2)
 			get_tree().change_scene_to_file("res://scenes/shared/menu.tscn")
-		get_viewport().set_input_as_handled()
 		return
 	if is_next:
+		_consume_input()
 		_advance()
-		get_viewport().set_input_as_handled()
 	elif is_skip:
-		get_viewport().set_input_as_handled()
+		_consume_input()
 		if mode == "intro":
 			_go_level()
 		else:
 			_edu()
 	elif k == KEY_ESCAPE:
-		get_viewport().set_input_as_handled()
-		if has_node("/root/Audio1"):
-			Audio1.stop_fire()
+		_scene_changing = true
+		_consume_input()
+		_stop_all_audio(0.2)
 		get_tree().change_scene_to_file("res://scenes/shared/menu.tscn")

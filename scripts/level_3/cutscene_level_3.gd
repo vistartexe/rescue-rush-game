@@ -4,6 +4,8 @@ extends Node2D
 ## mode "edukasi" : Scene 8 (pesan edukasi setelah misi), lalu kembali ke menu.
 ## Semua visual dibuat lewat kode dari aset di BASE_PATH.
 
+const Sfx = preload("res://scripts/shared/sfx.gd")
+
 const BASE_PATH := "res://assets/RESCUE_RUSH_assets/"
 const SCREEN := Vector2(960.0, 540.0)
 
@@ -40,8 +42,14 @@ var _scene_title: String = ""
 var _steps: Array = []
 var _step_index: int = -1
 var _typing: Tween
+var _last_blip_char: int = 0
 var _busy: bool = true
 var _rain_sprites: Array = []
+
+# Loop Audio
+var _ambient_snd: AudioStreamPlayer
+var _siren_snd: AudioStreamPlayer
+var _static_snd: AudioStreamPlayer
 
 # Objek yang diubah selama cutscene berjalan.
 var _dam: Sprite2D
@@ -93,7 +101,23 @@ func _ready() -> void:
 	_next_scene()
 
 
+func _stop_all_audio(fade_dur: float = 0.25) -> void:
+	Sfx.stop(_ambient_snd, fade_dur)
+	Sfx.stop(_siren_snd, fade_dur)
+	Sfx.stop(_static_snd, fade_dur)
+	_ambient_snd = null
+	_siren_snd = null
+	_static_snd = null
+
+
 func _process(delta: float) -> void:
+	# Suara ketikan dialog (blip) setiap 3 huruf muncul.
+	if _text_label != null and _text_label.visible_ratio < 1.0 and not _text_label.text.is_empty():
+		var cur_char: int = int(_text_label.visible_ratio * _text_label.text.length())
+		if cur_char / 3 != _last_blip_char / 3:
+			_last_blip_char = cur_char
+			Sfx.play(self, "blip", -14.0, randf_range(0.9, 1.15))
+
 	# Permukaan air banjir bergelombang (ganti 4 frame).
 	if not _water_tiles.is_empty() and not _flood_frames.is_empty():
 		_flood_t += delta
@@ -211,6 +235,7 @@ func _next_step() -> void:
 	_title_label.text = step.get("title", _scene_title)
 	_text_label.text = text
 	_text_label.visible_ratio = 0.0
+	_last_blip_char = 0
 	if _typing != null:
 		_typing.kill()
 	_typing = create_tween()
@@ -223,6 +248,7 @@ func _next_step() -> void:
 
 func _finish() -> void:
 	_busy = true
+	_stop_all_audio(0.25)
 	var path: String = next_scene_after_intro if mode == "intro" else next_scene_after_edukasi
 	if mode == "intro":
 		Engine.set_meta("level3_intro_done", true)
@@ -238,7 +264,8 @@ func _finish() -> void:
 		_title_label.text = "Selesai"
 		_text_label.text = "Scene tujuan belum ditemukan: " + path
 		_text_label.visible_ratio = 1.0
-		
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if _quiz_active:
 		_quiz_input(event)
@@ -250,6 +277,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
 	if key != null and key.pressed and not key.echo:
 		if key.keycode == KEY_ESCAPE:
+			Sfx.play(self, "select", -8.0)
 			_finish()
 			return
 		if key.keycode == KEY_SPACE or key.keycode == KEY_ENTER or key.keycode == KEY_KP_ENTER:
@@ -261,6 +289,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	if not advance:
 		return
+	Sfx.play(self, "select", -8.0)
 	# Tekan saat teks masih mengetik = tampilkan teks penuh dulu.
 	if _typing != null and _typing.is_running():
 		_typing.kill()
@@ -270,6 +299,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _clear_world() -> void:
+	_stop_all_audio(0.2)
 	_stop_chat()
 	_chat_actors.clear()
 	_cast.clear()
@@ -581,6 +611,7 @@ func _say(who: AnimatedSprite2D, text: String, seconds: float) -> void:
 		if is_instance_valid(other) and other != who:
 			other.flip_h = other.position.x > who.position.x    # lawan bicara menoleh
 	_hop(who)
+	Sfx.play(self, "blip", -12.0, randf_range(0.95, 1.25))
 	var frame_h: float = 32.0
 	if who.sprite_frames != null and who.sprite_frames.get_frame_count("default") > 0:
 		var tex: Texture2D = who.sprite_frames.get_frame_texture("default", 0)
@@ -654,6 +685,7 @@ func _make_bubble(text: String, tip: Vector2, seconds: float) -> Node2D:
 
 func _build_s1() -> Array:
 	_scene_title = "Scene 1 - Pagi di Desa A"
+	_ambient_snd = Sfx.loop(self, "wind_loop", -28.0)
 	_rect(Color("8fd3ff"), 0, 0, 960, 380)    # langit
 	_rect(Color("6dbb4f"), 0, 230, 960, 150)  # rumput
 	_add_sprite(P_ENV + "houses_wood_00.png", 120, 280, 3.0)
@@ -718,6 +750,7 @@ func _s1_chat() -> void:
 func _s1_car_pass() -> void:
 	if _car == null or not is_instance_valid(_car):
 		return
+	Sfx.play(self, "rock_hit", -18.0, 0.55)
 	_car.position.x = -150.0
 	var tw := _car.create_tween()
 	tw.tween_property(_car, "position:x", 1120.0, 6.0)
@@ -725,6 +758,7 @@ func _s1_car_pass() -> void:
 
 func _build_s2() -> Array:
 	_scene_title = "Scene 2 - Hujan Deras"
+	_ambient_snd = Sfx.loop(self, "wind_loop", -16.0)
 	_add_storm_background()
 	_add_ground()
 	_dam = _add_px("dam_intact.png", 316.0, 346.0, 4.0)   # mentok kiri: tepi kiri bendungan di luar layar
@@ -753,6 +787,10 @@ func _s2_chat() -> void:
 
 
 func _s2_crack() -> void:
+	Sfx.play(self, "rock_hit", -3.0, 0.75)
+	Sfx.play(self, "crash", -5.0, 1.1)
+	if _siren_snd == null:
+		_siren_snd = Sfx.loop(self, "@alarm_siren_loop", -20.0)
 	_dam.texture = _ptex("dam_cracked.png")
 	_flash_screen()
 	_shake(3.0, 0.5)
@@ -770,6 +808,7 @@ func _s2_crack() -> void:
 
 func _build_s3() -> Array:
 	_scene_title = "Scene 3 - Bendungan Jebol"
+	_ambient_snd = Sfx.loop(self, "wind_loop", -14.0)
 	_add_storm_background()
 	_add_ground()
 	_dam = _add_px("dam_cracked.png", 240.0, 346.0, 3.0)
@@ -803,6 +842,10 @@ func _build_s3() -> Array:
 
 
 func _s3_break() -> void:
+	Sfx.play(self, "crash", -1.0, 0.7)
+	Sfx.play(self, "rock_hit", -2.0, 0.65)
+	if _siren_snd == null:
+		_siren_snd = Sfx.loop(self, "@alarm_siren_loop", -18.0)
 	_dam.texture = _ptex("dam_burst.png")
 	_gush.visible = true
 	_gush.play("default")
@@ -812,6 +855,8 @@ func _s3_break() -> void:
 
 # Air naik pelan-pelan dari bawah, memenuhi seluruh lebar layar (sampai kiri).
 func _s3_flood() -> void:
+	Sfx.play(self, "crash", -4.0, 0.85)
+	Sfx.play(self, "@victim_help_cry_kid", -6.0)
 	var tw := _water.create_tween()
 	tw.tween_property(_water, "position:y", 282.0, 7.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	tw.tween_callback(_s3_roof_victims)
@@ -825,6 +870,9 @@ func _s3_roof_victims() -> void:
 
 func _build_s4() -> Array:
 	_scene_title = "Scene 4 - Pusat Komando SAR"
+	Sfx.play(self, "radio_ring", -4.0)
+	_static_snd = Sfx.loop(self, "radio_static", -14.0)
+	_siren_snd = Sfx.loop(self, "@alarm_siren_loop", -22.0)
 	_rect(Color("2b3a67"), 0, 0, 960, 300)    # dinding
 	_rect(Color("1f2a4d"), 0, 290, 960, 20)   # papan bawah dinding
 	_rect(Color("4a3b2e"), 0, 310, 960, 70)   # lantai
@@ -846,8 +894,13 @@ func _build_s4() -> Array:
 	_add_anim(P_SAR + "sar_rescuer_male", 0, 4, 4.0, 780, 370, 3.0)
 	return [
 		{"text": "Radio darurat berbunyi di pusat komando SAR: bendungan jebol, dan Desa A dilanda banjir. Warga membutuhkan pertolongan!"},
-		{"title": "Ketua Tim SAR", "text": "\"Semua unit siaga! Banyak warga terseret arus dan terjebak di atap rumah. Siapkan perahu karet, kita berangkat sekarang!\""},
+		{"title": "Ketua Tim SAR", "text": "\"Semua unit siaga! Banyak warga terseret arus dan terjebak di atap rumah. Siapkan perahu karet, kita berangkat sekarang!\"", "do": _s4_command},
 	]
+
+
+func _s4_command() -> void:
+	Sfx.stop(_static_snd, 0.4)
+	_static_snd = null
 
 
 func _build_s5() -> Array:
@@ -880,10 +933,18 @@ func _s5_depart() -> void:
 		var item: Sprite2D = _eq_items[i]
 		var tw := item.create_tween()
 		tw.tween_interval(0.2 * i)
+		tw.tween_callback(func() -> void:
+			if is_instance_valid(self):
+				Sfx.play(self, "select", -9.0, 0.95 + i * 0.06)
+		)
 		tw.tween_property(item, "position", target, 0.8)
 		tw.parallel().tween_property(item, "modulate:a", 0.0, 0.8)
 	var boat_tween := _boat5.create_tween()
 	boat_tween.tween_interval(2.5)
+	boat_tween.tween_callback(func() -> void:
+		if is_instance_valid(self):
+			Sfx.play(self, "step", -11.0, 0.9)
+	)
 	boat_tween.tween_property(_boat5, "position:x", 1300.0, 3.0)
 	for i in range(_team5.size()):
 		var member: AnimatedSprite2D = _team5[i]
@@ -891,8 +952,10 @@ func _s5_depart() -> void:
 		t.tween_interval(2.5)
 		t.tween_property(member, "position:x", member.position.x + 900.0, 3.0)
 
+
 func _build_s6() -> Array:
 	_scene_title = "Scene 6 - Tim SAR di Atas Perahu"
+	_ambient_snd = Sfx.loop(self, "wind_loop", -18.0)
 	var water_y: float = 250.0
 	_add_storm_background(-90.0)
 	_make_water(0.0, water_y, 960.0)
@@ -921,7 +984,7 @@ func _build_s6() -> Array:
 	_add_rain(0.4)
 	return [
 		{"text": "Perahu karet memasuki wilayah banjir. Desa A sudah dipenuhi air dan banyak rumah terendam.", "do": _s6_boat_in},
-		{"title": "Misi Dimulai", "text": "Selamatkan semua warga dan antar ke posko. Hindari kayu dan puing yang hanyut. Kontrol: A/D gerak, W/S pindah jalur, E menolong korban."},
+		{"title": "Misi Dimulai", "text": "Selamatkan semua warga dan antar ke posko. Hindari kayu dan puing yang hanyut. Kontrol: A/D gerak, W/S pindah jalur, E menolong korban.", "do": _s6_ready},
 	]
 
 
@@ -930,10 +993,15 @@ func _s6_boat_in() -> void:
 	tw.tween_property(_boat6, "position:x", 480.0, 4.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 
+func _s6_ready() -> void:
+	Sfx.play(self, "radio_ring", -7.0)
+
+
 # ------------------------------------------------------------------ Scene 8
 
 func _build_edukasi() -> Array:
 	_scene_title = "Pelajaran dari Misi"
+	Sfx.play(self, "@win_jingle", -6.0)
 	_rect(Color("1d2b53"), 0, 0, 960, 540)
 	_rect(Color("26397a"), 0, 0, 960, 60)
 	_icon_holder = Node2D.new()
@@ -1153,9 +1221,11 @@ func _quiz_pick(b: int) -> void:
 			_quiz_paint(btn, Color(0.12, 0.15, 0.28), Color(0.45, 0.45, 0.5))
 	if b == correct_btn:
 		_quiz_score += 1
+		Sfx.play(self, "freed", -6.0)
 		_quiz_feedback.text = "Benar! " + String(item["why"])
 		_quiz_feedback.add_theme_color_override("font_color", Color("9be39b"))
 	else:
+		Sfx.play(self, "rock_hit", -6.0, 0.75)
 		_quiz_feedback.text = "Kurang tepat. " + String(item["why"])
 		_quiz_feedback.add_theme_color_override("font_color", Color("ffb3a0"))
 	_quiz_next_btn.text = "Lanjut" if _quiz_i < QUIZ.size() - 1 else "Lihat hasil"
@@ -1164,6 +1234,7 @@ func _quiz_pick(b: int) -> void:
 
 
 func _quiz_advance() -> void:
+	Sfx.play(self, "select", -8.0)
 	if _quiz_done:
 		_quiz_active = false
 		_finish()
@@ -1185,8 +1256,10 @@ func _quiz_result() -> void:
 	_quiz_question.text = "Skor kamu: %d dari %d" % [_quiz_score, QUIZ.size()]
 	var msg: String = ""
 	if _quiz_score >= QUIZ.size():
+		Sfx.play(self, "@win_jingle", -6.0)
 		msg = "Sempurna! Kamu siap jadi relawan tanggap bencana. Terima kasih sudah menjadi bagian dari tim SAR!"
 	elif _quiz_score == QUIZ.size() - 1:
+		Sfx.play(self, "freed", -6.0)
 		msg = "Bagus sekali! Tinggal sedikit lagi. Terima kasih sudah menjadi bagian dari tim SAR!"
 	else:
 		msg = "Tidak apa-apa, belajar itu proses. Baca ulang materinya, lalu coba lagi di misi berikutnya, ya!"
@@ -1206,6 +1279,7 @@ func _quiz_input(event: InputEvent) -> void:
 	if key == null or not key.pressed or key.echo:
 		return
 	if key.keycode == KEY_ESCAPE:
+		Sfx.play(self, "select", -8.0)
 		_quiz_active = false
 		_finish()
 		return

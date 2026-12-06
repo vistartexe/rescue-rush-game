@@ -1,6 +1,7 @@
 extends Control
 
 const Util = preload("res://scripts/shared/util.gd")
+const Sfx = preload("res://scripts/shared/sfx.gd")
 
 var _time := 0.0
 var _grid_offset := 0.0
@@ -21,6 +22,59 @@ func _make_style(bg_col: Color, border_col: Color, border_w: int = 3, shadow_col
 
 var _confirm: ColorRect
 
+const CARD_X := [90.0, 360.0, 630.0]   # 3 kartu x 240 + 2 celah 30 = 780, tepat di tengah layar 960
+const CARD_Y := 175.0
+const CARD_SIZE := Vector2(240, 210)
+const ICON_Y := 14.0
+
+func _trimmed(tex: Texture2D) -> Texture2D:
+	# Potong bagian transparan supaya gambar benar-benar di tengah kotak.
+	var img := tex.get_image()
+	if img == null:
+		return tex
+	var r := img.get_used_rect()
+	if r.size.x <= 0 or r.size.y <= 0:
+		return tex
+	var base_pos := Vector2.ZERO
+	var base_tex: Texture2D = tex
+	if tex is AtlasTexture:
+		base_tex = (tex as AtlasTexture).atlas
+		base_pos = (tex as AtlasTexture).region.position
+	var at := AtlasTexture.new()
+	at.atlas = base_tex
+	at.region = Rect2(base_pos + Vector2(r.position), Vector2(r.size))
+	return at
+
+func _make_card(x: float, title: String, subtitle: String, icon_tex: Texture2D, section: String, on_press: Callable) -> Button:
+	var card := Button.new()
+	card.position = Vector2(x, CARD_Y)
+	card.size = CARD_SIZE
+	var normal := _make_style(Color(0.11, 0.14, 0.20, 0.92), Color("f5a623"), 4, Color(0.96, 0.65, 0.14, 0.3), 14)
+	var hover := _make_style(Color(0.15, 0.19, 0.26, 0.96), Color("ffd166"), 4, Color(1.0, 0.82, 0.4, 0.55), 18)
+	card.add_theme_stylebox_override("normal", normal)
+	card.add_theme_stylebox_override("hover", hover)
+	card.add_theme_stylebox_override("focus", hover)
+	card.add_theme_stylebox_override("pressed", normal)
+	card.pressed.connect(func() -> void:
+		Sfx.stop_music(card)
+		on_press.call())
+	add_child(card)
+	if icon_tex != null:
+		var ic := TextureRect.new()
+		ic.texture = _trimmed(icon_tex)
+		ic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		ic.position = Vector2((CARD_SIZE.x - 96.0) * 0.5, ICON_Y)
+		ic.size = Vector2(96, 96)
+		ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		card.add_child(ic)
+	_label(card, title, Vector2(0, 114), Vector2(CARD_SIZE.x, 30), 24, Color.WHITE)
+	_label(card, subtitle, Vector2(0, 144), Vector2(CARD_SIZE.x, 24), 16, Color("f5a623"))
+	_add_star_row(card, section)
+	return card
+
+
 func _add_star_row(card: Control, section: String) -> void:
 	# Tiga ikon bintang terbaik untuk satu tahap (diisi setelah misi selesai).
 	var best := 0
@@ -37,7 +91,7 @@ func _add_star_row(card: Control, section: String) -> void:
 		st.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		st.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		st.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		st.position = Vector2(66 + i * 36, 176)
+		st.position = Vector2((CARD_SIZE.x - 104.0) * 0.5 + i * 36.0, 172)
 		st.size = Vector2(32, 32)
 		st.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		card.add_child(st)
@@ -123,6 +177,7 @@ func _draw() -> void:
 	draw_circle(Vector2(880, 45), 90.0, Color(0.2, 0.5, 0.95, 0.04 + (1.0 - pulse) * 0.04))
 
 func _ready() -> void:
+	Sfx.music(self, "res://assets/ui/audio/select_theme.wav", -10.0)
 	# Partikel cahaya melayang halus
 	var dust := CPUParticles2D.new()
 	dust.position = Vector2(480, 270)
@@ -167,39 +222,21 @@ func _ready() -> void:
 		add_child(icon_left)
 		icon_left.play("idle")
 
-	# Kartu TAHAP 1 (Aktif)
-	var btn_lvl1 := Button.new()
-	btn_lvl1.position = Vector2(90, 175)
-	btn_lvl1.size = Vector2(240, 210)
-	var sb1_normal := _make_style(Color(0.11, 0.14, 0.20, 0.92), Color("f5a623"), 4, Color(0.96, 0.65, 0.14, 0.3), 14)
-	var sb1_hover := _make_style(Color(0.15, 0.19, 0.26, 0.96), Color("ffd166"), 4, Color(1.0, 0.82, 0.4, 0.55), 18)
-	btn_lvl1.add_theme_stylebox_override("normal", sb1_normal)
-	btn_lvl1.add_theme_stylebox_override("hover", sb1_hover)
-	btn_lvl1.add_theme_stylebox_override("focus", sb1_hover)
-	btn_lvl1.add_theme_stylebox_override("pressed", sb1_normal)
-	btn_lvl1.pressed.connect(func():
-		get_tree().change_scene_to_file("res://scenes/level_1/cutscene_intro.tscn")
-	)
-	add_child(btn_lvl1)
-
-	# Potong rumah kuning ke-3 yang mulai terbakar (kolom 2, baris 0) dari rumah hancur.png
+	# Tiga kartu misi dengan tata letak yang sama persis (ikon, judul, nama, bintang rata tengah).
+	var l1_tex: Texture2D = null
 	if ResourceLoader.exists("res://assets/rumah hancur.png"):
+		# rumah kuning ke-3 yang mulai terbakar (kolom 2, baris 0)
 		var full_tex := load("res://assets/rumah hancur.png") as Texture2D
 		var atlas := AtlasTexture.new()
 		atlas.atlas = full_tex
 		var cell_w := full_tex.get_width() / 6.0
 		var cell_h := full_tex.get_height() / 3.0
 		atlas.region = Rect2(cell_w * 2, 0, cell_w, cell_h)
-
-		var house_tex := TextureRect.new()
-		house_tex.texture = atlas
-		house_tex.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		house_tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		house_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		house_tex.position = Vector2(72, 16)
-		house_tex.size = Vector2(96, 96)
-		house_tex.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		btn_lvl1.add_child(house_tex)
+		l1_tex = atlas
+	var btn_lvl1 := _make_card(CARD_X[0], "TAHAP 1", "Rumah Terbakar", l1_tex, "level1", func():
+		get_tree().change_scene_to_file("res://scenes/level_1/cutscene_intro.tscn")
+	)
+	btn_lvl1.grab_focus()
 
 	# Animasi api menyala di atas atap rumah memakai flame-fire-64.png (frame 64x64)
 	if ResourceLoader.exists("res://assets/flame-fire-64.png"):
@@ -214,58 +251,24 @@ func _ready() -> void:
 		_fire_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		_fire_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		_fire_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		_fire_rect.position = Vector2(178, 182)  # mengikuti posisi kartu Tahap 1
+		_fire_rect.position = Vector2(CARD_X[0] + CARD_SIZE.x * 0.5 - 32.0, CARD_Y + ICON_Y - 9.0)
 		_fire_rect.size = Vector2(64, 64)
 		_fire_rect.z_index = 5
 		_fire_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(_fire_rect)
 
-	_label(btn_lvl1, "TAHAP 1", Vector2(0, 122), Vector2(240, 32), 24, Color.WHITE)
-	_label(btn_lvl1, "Rumah Terbakar", Vector2(0, 154), Vector2(240, 28), 18, Color("f5a623"))
-	_add_star_row(btn_lvl1, "level1")
-	btn_lvl1.grab_focus()
-
-	# Kartu TAHAP 2 (Gempa Bumi di Sekolah)
-	var btn_lvl2 := Button.new()
-	btn_lvl2.position = Vector2(360, 175)
-	btn_lvl2.size = Vector2(240, 210)
-	var sb2_normal := _make_style(Color(0.11, 0.14, 0.20, 0.92), Color("f5a623"), 4, Color(0.96, 0.65, 0.14, 0.3), 14)
-	var sb2_hover := _make_style(Color(0.15, 0.19, 0.26, 0.96), Color("ffd166"), 4, Color(1.0, 0.82, 0.4, 0.55), 18)
-	btn_lvl2.add_theme_stylebox_override("normal", sb2_normal)
-	btn_lvl2.add_theme_stylebox_override("hover", sb2_hover)
-	btn_lvl2.add_theme_stylebox_override("focus", sb2_hover)
-	btn_lvl2.add_theme_stylebox_override("pressed", sb2_normal)
-	btn_lvl2.pressed.connect(func():
+	var l2_tex: Texture2D = null
+	if ResourceLoader.exists("res://assets/level2/school_wall_ruined.png"):
+		l2_tex = load("res://assets/level2/school_wall_ruined.png") as Texture2D
+	_make_card(CARD_X[1], "TAHAP 2", "Gempa Bumi di Sekolah", l2_tex, "level2", func():
 		get_tree().change_scene_to_file("res://scenes/level_2/cutscene_quake_1.tscn")
 	)
-	add_child(btn_lvl2)
 
-	var school_path := "res://assets/level2/school_wall_ruined.png"
-	if ResourceLoader.exists(school_path):
-		var school_tex := TextureRect.new()
-		school_tex.texture = load(school_path) as Texture2D
-		school_tex.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		school_tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		school_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		school_tex.position = Vector2(72, 6)
-		school_tex.size = Vector2(96, 96)
-		school_tex.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		btn_lvl2.add_child(school_tex)
-
-	_label(btn_lvl2, "TAHAP 2", Vector2(0, 106), Vector2(240, 30), 24, Color.WHITE)
-	_label(btn_lvl2, "Gempa Bumi di Sekolah", Vector2(0, 136), Vector2(240, 26), 16, Color("f5a623"))
-
-	_add_star_row(btn_lvl2, "level2")
-
-	# Kartu TAHAP 3 (Bendungan Jebol dan Banjir)
-	var btn_lvl3 := Button.new()
-	btn_lvl3.position = Vector2(630, 175)
-	btn_lvl3.size = Vector2(240, 210)
-	btn_lvl3.add_theme_stylebox_override("normal", sb2_normal)
-	btn_lvl3.add_theme_stylebox_override("hover", sb2_hover)
-	btn_lvl3.add_theme_stylebox_override("focus", sb2_hover)
-	btn_lvl3.add_theme_stylebox_override("pressed", sb2_normal)
-	btn_lvl3.pressed.connect(func():
+	var l3_tex: Texture2D = null
+	var flood_path := "res://assets/RESCUE_RUSH_assets/05_env_village_flood/sprites/rooftop_only_house_00.png"
+	if ResourceLoader.exists(flood_path):
+		l3_tex = load(flood_path) as Texture2D
+	_make_card(CARD_X[2], "TAHAP 3", "Banjir Bendungan Jebol", l3_tex, "level3", func():
 		# Buang sisa status dari permainan sebelumnya supaya alur selalu mulai
 		# dari cutscene intro (intro -> misi -> edukasi -> laporan -> menu).
 		for meta_name in ["level3_result", "level3_intro_done"]:
@@ -273,23 +276,6 @@ func _ready() -> void:
 				Engine.remove_meta(meta_name)
 		get_tree().change_scene_to_file("res://scenes/level_3_flood/cutscene_level_3.tscn")
 	)
-	add_child(btn_lvl3)
-
-	var flood_path := "res://assets/RESCUE_RUSH_assets/05_env_village_flood/sprites/rooftop_only_house_00.png"
-	if ResourceLoader.exists(flood_path):
-		var flood_tex := TextureRect.new()
-		flood_tex.texture = load(flood_path) as Texture2D
-		flood_tex.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		flood_tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		flood_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		flood_tex.position = Vector2(72, 6)
-		flood_tex.size = Vector2(96, 96)
-		flood_tex.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		btn_lvl3.add_child(flood_tex)
-
-	_label(btn_lvl3, "TAHAP 3", Vector2(0, 106), Vector2(240, 30), 24, Color.WHITE)
-	_label(btn_lvl3, "Banjir Bendungan Jebol", Vector2(0, 136), Vector2(240, 26), 16, Color("f5a623"))
-	_add_star_row(btn_lvl3, "level3")
 
 	# Tombol KEMBALI
 	var btn_back := Button.new()
@@ -322,8 +308,8 @@ func _reset_stars() -> void:
 func _build_reset_ui() -> void:
 	var btn := Button.new()
 	btn.text = "RESET BINTANG"
-	btn.position = Vector2(730, 438)
-	btn.size = Vector2(200, 44)
+	btn.position = Vector2(650, 430)
+	btn.size = Vector2(220, 52)
 	btn.add_theme_font_size_override("font_size", 17)
 	var n := _make_style(Color("5c2018"), Color("b85442"), 3)
 	var h := _make_style(Color("7d2c21"), Color("e87a66"), 3)

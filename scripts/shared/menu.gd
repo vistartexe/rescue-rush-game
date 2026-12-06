@@ -1,6 +1,8 @@
 
 extends Control
 
+const Sfx = preload("res://scripts/shared/sfx.gd")
+
 var _time := 0.0
 var _grid_offset := 0.0
 
@@ -509,6 +511,7 @@ func _exit_game() -> void:
 # ============================================================
 
 func _ready() -> void:
+	Sfx.music(self, "res://assets/ui/audio/menu_theme.wav", -8.0)
 
 	# Background first
 	_create_background()

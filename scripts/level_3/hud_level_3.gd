@@ -43,7 +43,8 @@ func _ready() -> void:
 
 	# Kanan atas: timer dan jumlah korban di perahu.
 	_make_sprite("timer_00.png", 836.0, 10.0)
-	_make_sprite("timer_01.png", 842.0, 22.0)
+	var timer_icon := _make_sprite("timer_01.png", 844.0, 18.0)
+	timer_icon.scale = Vector2(1.5, 1.5)
 	_time_label = _make_label(878.0, 17.0, 18, TEXT_DARK)
 
 	_make_sprite("victim_counter_00.png", 836.0, 56.0)

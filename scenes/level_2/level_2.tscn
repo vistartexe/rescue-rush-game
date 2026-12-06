@@ -2,8 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c61o44ggo4qfk" path="res://scripts/level_2/level_2.gd" id="1_level_2"]
 [ext_resource type="PackedScene" path="res://scenes/level_2/victim_l2.tscn" id="2_victim_l"]
-[ext_resource type="PackedScene" path="res://scenes/level_2/pickup_l2.tscn" id="3_pickup_l"]
-[ext_resource type="PackedScene" path="res://scenes/level_2/rubble_low.tscn" id="4_rubble_l"]
+[ext_resource type="PackedScene" uid="uid://ce5nqi68g0dl5" path="res://scenes/level_2/pickup_l2_papankayu.tscn" id="3_pickup_l"]
 [ext_resource type="Texture2D" uid="uid://cr7j0jarkfyon" path="res://assets/level2/school_wall.png" id="5_school_w"]
 [ext_resource type="Texture2D" uid="uid://bdk1xdepde36p" path="res://assets/level2/school_wall_ruined.png" id="6_school_w"]
 [ext_resource type="Texture2D" uid="uid://6abujafb5fxm" path="res://assets/level2/tent.png" id="7_tent"]
@@ -27,7 +26,9 @@
 [ext_resource type="Texture2D" uid="uid://5wqi3efjntka" path="res://assets/level2/interior/window.png" id="36_window"]
 [ext_resource type="Texture2D" uid="uid://dk241fja8klvf" path="res://assets/level2/interior/poster_map.png" id="37_poster_m"]
 [ext_resource type="Texture2D" uid="uid://d3gbiy15m4g0" path="res://assets/level2/interior/locker_gray4.png" id="38_locker_g"]
+[ext_resource type="PackedScene" uid="uid://dkmhcxolkfln7" path="res://scenes/level_2/pickup_l2_linggis.tscn" id="39_aq8m8"]
 [ext_resource type="Texture2D" uid="uid://cl5fsloyqxve5" path="res://assets/level2/interior/wall_kelas.png" id="39_wall_kel"]
+[ext_resource type="PackedScene" uid="uid://x11ifm8ok656" path="res://scenes/level_2/pickup_l2_dongkrak.tscn" id="40_ql2cu"]
 [ext_resource type="Texture2D" uid="uid://drpam6f3btnxf" path="res://assets/level2/interior/floor_wood.png" id="41_floor_wo"]
 [ext_resource type="Texture2D" uid="uid://bljpltaejv41v" path="res://assets/level2/interior/blackboard.png" id="42_blackboa"]
 [ext_resource type="Texture2D" uid="uid://bi4siw2tfdixt" path="res://assets/level2/interior/teacher_desk_a.png" id="43_teacher_"]
@@ -49,6 +50,12 @@
 [ext_resource type="PackedScene" path="res://scenes/shared/exit_zone.tscn" id="65_exit_zon"]
 [ext_resource type="PackedScene" uid="uid://bxee2lpa0dxvt" path="res://scenes/level_2/player_sar.tscn" id="66_player_s"]
 [ext_resource type="PackedScene" path="res://scenes/shared/hud.tscn" id="67_hud"]
+[ext_resource type="PackedScene" path="res://scenes/level_2/hurdle_chunk.tscn" id="70_hchunk"]
+[ext_resource type="PackedScene" path="res://scenes/level_2/hurdle_desk.tscn" id="71_hdesk"]
+[ext_resource type="PackedScene" path="res://scenes/level_2/hurdle_chairs.tscn" id="72_hchairs"]
+[ext_resource type="PackedScene" path="res://scenes/level_2/hurdle_locker.tscn" id="73_hlocker"]
+[ext_resource type="PackedScene" path="res://scenes/level_2/hurdle_shelf.tscn" id="74_hshelf"]
+[ext_resource type="PackedScene" path="res://scenes/level_2/sar_npc_l2.tscn" id="75_npc"]
 
 [sub_resource type="RectangleShape2D" id="Rect_11_10x600"]
 size = Vector2(10, 600)
@@ -967,20 +974,14 @@ offset = Vector2(-6, -24)
 
 [node name="Barang" type="Node2D" parent="." unique_id=815207856]
 
-[node name="Linggis" parent="Barang" unique_id=352296768 instance=ExtResource("3_pickup_l")]
-position = Vector2(130, 285)
-item = "linggis"
-label = "Linggis"
-
 [node name="PapanKayu" parent="Barang" unique_id=603351997 instance=ExtResource("3_pickup_l")]
-position = Vector2(205, 290)
-item = "papan"
-label = "Papan kayu"
+position = Vector2(179, 287)
 
-[node name="Dongkrak" parent="Barang" unique_id=1761944292 instance=ExtResource("3_pickup_l")]
-position = Vector2(440, 158)
-item = "dongkrak"
-label = "Dongkrak hidrolik"
+[node name="Linggis" parent="Barang" unique_id=80216357 instance=ExtResource("39_aq8m8")]
+position = Vector2(128, 286)
+
+[node name="Dongkrak" parent="Barang" unique_id=1731382707 instance=ExtResource("40_ql2cu")]
+position = Vector2(422, 156)
 
 [node name="Tangga" type="Node2D" parent="." unique_id=2094225586]
 
@@ -991,19 +992,19 @@ top_offset = 126.0
 
 [node name="Rintangan" type="Node2D" parent="." unique_id=1580515572]
 
-[node name="Reruntuhan_Lorong1" parent="Rintangan" unique_id=1290795355 instance=ExtResource("4_rubble_l")]
-position = Vector2(360, 300)
+[node name="Reruntuhan_Lorong1" parent="Rintangan" unique_id=1290795355 instance=ExtResource("70_hchunk")]
+position = Vector2(377, 300)
 
-[node name="Reruntuhan_Kelas" parent="Rintangan" unique_id=13899960 instance=ExtResource("4_rubble_l")]
+[node name="Reruntuhan_Kelas" parent="Rintangan" unique_id=13899960 instance=ExtResource("71_hdesk")]
 position = Vector2(840, 300)
 
-[node name="Reruntuhan_UKS" parent="Rintangan" unique_id=1372889540 instance=ExtResource("4_rubble_l")]
+[node name="Reruntuhan_UKS" parent="Rintangan" unique_id=1372889540 instance=ExtResource("72_hchairs")]
 position = Vector2(1090, 300)
 
-[node name="Reruntuhan_Lorong2" parent="Rintangan" unique_id=869105417 instance=ExtResource("4_rubble_l")]
+[node name="Reruntuhan_Lorong2" parent="Rintangan" unique_id=869105417 instance=ExtResource("73_hlocker")]
 position = Vector2(380, 174)
 
-[node name="Reruntuhan_Perpus" parent="Rintangan" unique_id=888165571 instance=ExtResource("4_rubble_l")]
+[node name="Reruntuhan_Perpus" parent="Rintangan" unique_id=888165571 instance=ExtResource("74_hshelf")]
 position = Vector2(612, 174)
 
 [node name="BetonLorong" parent="Rintangan" unique_id=1636823472 instance=ExtResource("58_obstacle")]
@@ -1023,6 +1024,22 @@ position = Vector2(690, 300)
 
 [node name="BetonBuSari" parent="Rintangan" unique_id=1359361604 instance=ExtResource("60_obstacle")]
 position = Vector2(940, 300)
+
+[node name="SarNPC" type="Node2D" parent="." unique_id=1289839208]
+
+[node name="SAR_Medis" parent="SarNPC" unique_id=1230813820 instance=ExtResource("75_npc")]
+position = Vector2(6.0000052, 305.00003)
+scale = Vector2(1.25, 1.25)
+npc_name = "Dokter Lina"
+role = "Medic"
+lines = Array[String](["Korban yang terjepit jangan ditarik paksa!", "Singkirkan dulu beban yang menimpanya."])
+
+[node name="SAR_Anggota" parent="SarNPC" unique_id=1642461909 instance=ExtResource("75_npc")]
+position = Vector2(231.00006, 305.00003)
+scale = Vector2(1.25, 1.25)
+npc_name = "Anggota Rian"
+face_left = true
+lines = Array[String](["Lantai atas rawan retak, melangkahlah hati-hati.", "Lompati puing yang menghalangi jalan."])
 
 [node name="Korban" type="Node2D" parent="." unique_id=727545850]
 
@@ -1070,10 +1087,10 @@ autowrap_mode = 2
 
 [node name="Masuk" type="Label" parent="Catatan" unique_id=2077647828]
 z_index = 3
-offset_left = 70.0
-offset_top = 222.0
-offset_right = 190.0
-offset_bottom = 242.0
+offset_left = 81.0
+offset_top = 223.0
+offset_right = 201.0
+offset_bottom = 243.0
 theme_override_colors/font_color = Color(1, 0.913725, 0.658824, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 3
@@ -1084,9 +1101,9 @@ autowrap_mode = 2
 
 [node name="Alat" type="Label" parent="Catatan" unique_id=357234509]
 z_index = 3
-offset_left = 105.0
+offset_left = 106.0
 offset_top = 236.0
-offset_right = 235.0
+offset_right = 236.0
 offset_bottom = 256.0
 theme_override_colors/font_color = Color(1, 0.913725, 0.658824, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -1098,10 +1115,10 @@ autowrap_mode = 2
 
 [node name="Tangga" type="Label" parent="Catatan" unique_id=693984865]
 z_index = 3
-offset_left = 285.0
-offset_top = 258.0
-offset_right = 375.0
-offset_bottom = 278.0
+offset_left = 269.0
+offset_top = 221.0
+offset_right = 316.0
+offset_bottom = 248.0
 theme_override_colors/font_color = Color(1, 0.913725, 0.658824, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 3
@@ -1112,9 +1129,9 @@ autowrap_mode = 2
 
 [node name="Retakan" type="Label" parent="Catatan" unique_id=1268648694]
 z_index = 3
-offset_left = 345.0
-offset_top = 228.0
-offset_right = 495.0
+offset_left = 355.0
+offset_top = 221.0
+offset_right = 487.0
 offset_bottom = 248.0
 theme_override_colors/font_color = Color(1, 0.913725, 0.658824, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -1126,10 +1143,10 @@ autowrap_mode = 2
 
 [node name="Jurang" type="Label" parent="Catatan" unique_id=1754966614]
 z_index = 3
-offset_left = 535.0
-offset_top = 228.0
-offset_right = 665.0
-offset_bottom = 248.0
+offset_left = 532.0
+offset_top = 226.0
+offset_right = 662.0
+offset_bottom = 246.0
 theme_override_colors/font_color = Color(1, 0.913725, 0.658824, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 3
@@ -1140,10 +1157,10 @@ autowrap_mode = 2
 
 [node name="Dongkrak" type="Label" parent="Catatan" unique_id=438934310]
 z_index = 3
-offset_left = 375.0
-offset_top = 135.0
-offset_right = 505.0
-offset_bottom = 155.0
+offset_left = 357.0
+offset_top = 102.0
+offset_right = 487.0
+offset_bottom = 129.0
 theme_override_colors/font_color = Color(1, 0.913725, 0.658824, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 3
@@ -1154,10 +1171,10 @@ autowrap_mode = 2
 
 [node name="Pintu" type="Label" parent="Catatan" unique_id=1418897009]
 z_index = 3
-offset_left = 511.0
-offset_top = 118.0
-offset_right = 621.0
-offset_bottom = 138.0
+offset_left = 483.0
+offset_top = 102.0
+offset_right = 593.0
+offset_bottom = 129.0
 theme_override_colors/font_color = Color(1, 0.913725, 0.658824, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 3
@@ -1190,7 +1207,7 @@ position = Vector2(745, 300)
 position = Vector2(1040, 300)
 
 [node name="ZonaKeluar" parent="." unique_id=1327838425 instance=ExtResource("65_exit_zon")]
-position = Vector2(-50, 200)
+position = Vector2(-4, 200)
 size = Vector2(70, 100)
 
 [node name="Pemain" parent="." unique_id=1254518825 instance=ExtResource("66_player_s")]

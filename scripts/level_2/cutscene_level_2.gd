@@ -227,7 +227,8 @@ func _build_ui() -> void:
 	label.position = Vector2(102, 34)
 	label.size = Vector2(810, 56)
 	label.add_theme_font_size_override("font_size", 19)
-	label.autowrap_mode = TextServer.AUTOWRAP_WORD
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.clip_text = false
 	panel.add_child(label)
 
 	var hint := Label.new()
@@ -294,6 +295,20 @@ func _talk(speaker: String, text: String, col: Color, portrait: Texture2D) -> vo
 	full_text = text
 	visible_chars = 0.0
 	label.text = ""
+	_fit_dialog()
+
+func _fit_dialog() -> void:
+	# Kecilkan huruf dialog jika kalimat edukasi panjang, agar tetap muat di kotak dan tidak terpotong.
+	var font := label.get_theme_font("font")
+	if font == null:
+		return
+	var fsz := 19
+	while fsz > 13:
+		var need := font.get_multiline_string_size(full_text, HORIZONTAL_ALIGNMENT_LEFT, label.size.x, fsz).y
+		if need <= label.size.y:
+			break
+		fsz -= 1
+	label.add_theme_font_size_override("font_size", fsz)
 
 # ============================================================ CUTSCENE 1: KELAS
 func _build_kelas() -> void:

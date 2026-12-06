@@ -172,6 +172,11 @@ func _input(event: InputEvent) -> void:
 				_dialog_box.visible = false
 				process_mode = Node.PROCESS_MODE_INHERIT
 				get_tree().paused = false
+				_on_dialog_end()
+
+func _on_dialog_end() -> void:
+	# Hook untuk turunan (Level 2 menggendong korban setelah dialog selesai).
+	pass
 
 func set_carried(p: Node) -> void:
 	carried = true

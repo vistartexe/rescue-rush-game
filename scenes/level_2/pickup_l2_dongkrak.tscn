@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://x11ifm8ok656"]
+
+[ext_resource type="Script" uid="uid://bbmlo75dp07iq" path="res://scripts/shared/pickup.gd" id="1_awkwc"]
+[ext_resource type="Texture2D" uid="uid://ditowkjxvn4ck" path="res://assets/level2/jack.png" id="2_awkwc"]
+[ext_resource type="Script" uid="uid://ij43l4m3s2v6" path="res://scripts/level_2/l2_bob.gd" id="3_nugku"]
+
+[sub_resource type="RectangleShape2D" id="Rect_4_22x26"]
+size = Vector2(22, 26)
+
+[node name="Barang" type="Area2D" unique_id=80216357]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_awkwc")
+item = "dongkrak"
+label = "Dongkrak"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1871668820]
+texture = ExtResource("2_awkwc")
+script = ExtResource("3_nugku")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1383966968]
+shape = SubResource("Rect_4_22x26")

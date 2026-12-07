@@ -40,10 +40,20 @@ var _star_full: Texture2D = null
 var _star_empty: Texture2D = null
 var _num_regex := RegEx.new()
 
+
 func _ready() -> void:
 	add_to_group("hud")
 	_num_regex.compile("(\\d+)\\s*/\\s*(\\d+)")
 	_build()
+	call_deferred("_connect_player_lives")
+
+
+func _connect_player_lives() -> void:
+	var player := get_tree().get_first_node_in_group("player")
+	if player != null and player.has_signal("lives_changed"):
+		if not player.lives_changed.is_connected(set_lives):
+			player.lives_changed.connect(set_lives)
+
 
 func _build() -> void:
 	if ResourceLoader.exists(STAR_FULL):
@@ -55,7 +65,6 @@ func _build() -> void:
 	_fill_orange = _load_hud("health_bar_02.png")
 	_fill_red = _load_hud("health_bar_01.png")
 
-	# Sembunyikan label Status teks lama karena sudah diganti bar progres
 	status.visible = false
 
 	# Kiri atas: bar nyawa pemadam (ikon hati + bar)
@@ -65,7 +74,7 @@ func _build() -> void:
 	_health_fill.region_enabled = true
 	_health_fill.region_rect = Rect2(0.0, 0.0, 72.0, 6.0)
 
-	# Kiri atas: bar kemajuan penyelamatan korban (ikon warga/korban + bar biru)
+	# Kiri atas: bar kemajuan penyelamatan korban
 	var victim_icon := _make_sprite("victim_counter_01.png", 14.0, 50.0)
 	victim_icon.scale = Vector2(2.2, 2.2)
 	_make_sprite("rescue_progress_00.png", 50.0, 52.0)
@@ -76,15 +85,14 @@ func _build() -> void:
 	_progress_label.add_theme_color_override("font_outline_color", TEXT_DARK)
 	_progress_label.add_theme_constant_override("outline_size", 4)
 
-	# Kiri atas (di bawah bar penyelamatan): kotak ikon alat yang dibawa (APAR, kunci, dll)
+	# Kiri atas: kotak ikon alat yang dibawa (APAR, kunci, dll)
 	items_row = HBoxContainer.new()
 	items_row.position = Vector2(14.0, 92.0)
 	items_row.add_theme_constant_override("separation", 6)
 	items_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(items_row)
 
-	# Kanan atas: timer, lalu 3 bintang skor tepat di bawahnya
-	# (ikon gambar manusia/penghitung gendong di kanan sudah dihapus).
+	# Kanan atas: timer & 3 bintang skor
 	_make_sprite("timer_00.png", 836.0, 10.0)
 	_make_sprite("timer_01.png", 842.0, 22.0)
 	_time_label = _make_label(878.0, 17.0, 18, TEXT_DARK)
@@ -101,7 +109,6 @@ func _build() -> void:
 		add_child(st)
 		star_rects.append(st)
 
-	# Pastikan teks notifikasi, efek flash merah, & overlay game over tetap di lapisan paling depan
 	move_child(hint, get_child_count() - 1)
 	move_child(msg, get_child_count() - 1)
 	move_child(flash_rect, get_child_count() - 1)
@@ -111,12 +118,14 @@ func _build() -> void:
 	set_progress(0, 5)
 	set_time(0.0)
 
+
 func _load_hud(file: String) -> Texture2D:
 	var path: String = HUD_PATH + file
 	if ResourceLoader.exists(path):
 		return load(path) as Texture2D
 	push_warning("HUD: gambar tidak ditemukan: " + path)
 	return null
+
 
 func _make_sprite(file: String, x: float, y: float) -> Sprite2D:
 	var s := Sprite2D.new()
@@ -128,6 +137,7 @@ func _make_sprite(file: String, x: float, y: float) -> Sprite2D:
 	add_child(s)
 	return s
 
+
 func _make_label(x: float, y: float, font_size: int, color: Color) -> Label:
 	var l := Label.new()
 	l.position = Vector2(x, y)
@@ -136,7 +146,10 @@ func _make_label(x: float, y: float, font_size: int, color: Color) -> Label:
 	add_child(l)
 	return l
 
+
 func set_health(current: int, maximum: int = 3) -> void:
+	if _health_fill == null:
+		return
 	var ratio: float = clampf(float(current) / float(maxi(maximum, 1)), 0.0, 1.0)
 	_health_fill.region_rect = Rect2(0.0, 0.0, 72.0 * ratio, 6.0)
 	_health_fill.visible = ratio > 0.0
@@ -147,22 +160,26 @@ func set_health(current: int, maximum: int = 3) -> void:
 	else:
 		_health_fill.texture = _fill_red
 
+
 func set_progress(saved: int, total: int = 5) -> void:
 	var ratio: float = clampf(float(saved) / float(maxi(total, 1)), 0.0, 1.0)
 	_progress_fill.region_rect = Rect2(0.0, 0.0, 72.0 * ratio, 6.0)
 	_progress_fill.visible = ratio > 0.0
 	_progress_label.text = "Selamat %d/%d" % [saved, total]
 
-func set_carry(_count: int, _capacity: int = 1) -> void:
-	pass   # penghitung gendong di kanan layar sudah dihapus (fungsi dibiarkan agar pemanggil lama tidak error)
 
-# --- Fungsi yang dipanggil oleh level.gd & player.gd ---
+func set_carry(_count: int, _capacity: int = 1) -> void:
+	pass
+
+
 func say(text: String, secs: float = 3.0) -> void:
 	msg.text = text
 	msg_t = secs
 
+
 func set_hint(text: String) -> void:
 	hint.text = text
+
 
 func set_status(text: String) -> void:
 	status.text = text
@@ -170,11 +187,14 @@ func set_status(text: String) -> void:
 	if m != null:
 		set_progress(int(m.get_string(1)), int(m.get_string(2)))
 
+
 func set_lives(n: int) -> void:
 	set_health(n, 3)
 
+
 func set_life_icon(_tex: Texture2D) -> void:
 	pass
+
 
 func set_items(items: Array) -> void:
 	for c in items_row.get_children():
@@ -202,6 +222,7 @@ func set_items(items: Array) -> void:
 		frame.add_child(tr)
 		items_row.add_child(frame)
 
+
 func _icon_for(item: String) -> Texture2D:
 	if not ICON_PATHS.has(item):
 		return null
@@ -216,19 +237,24 @@ func _icon_for(item: String) -> Texture2D:
 		return at
 	return tex
 
+
 func set_time(sec: float) -> void:
 	_time_label.text = "%d:%02d" % [int(sec / 60.0), int(sec) % 60]
+
 
 func set_stars(n: int) -> void:
 	for i in range(star_rects.size()):
 		star_rects[i].texture = _star_full if i < n else _star_empty
 
+
 func set_flash(a: float) -> void:
 	flash_rect.color.a = clampf(a * 1.4, 0.0, 0.4)
+
 
 func show_end(text: String) -> void:
 	end_text.text = text
 	end_overlay.visible = true
+
 
 func _process(delta: float) -> void:
 	msg_t -= delta

@@ -242,7 +242,7 @@ func _ready() -> void:
 	)
 
 	var l3_tex: Texture2D = null
-	var flood_path := "res://assets/RESCUE_RUSH_assets/05_env_village_flood/sprites/rooftop_only_house_00.png"
+	var flood_path := "res://assets/RESCUE_RUSH_assets/05_env_village_flood/sprites/rooftop_only_house_brown.png"
 	if ResourceLoader.exists(flood_path):
 		l3_tex = load(flood_path) as Texture2D
 	_make_card(CARD_X[2], "TAHAP 3", "Banjir Bendungan Jebol", l3_tex, "level3", func():

@@ -16,7 +16,7 @@ const LANE_Y = [2.0, 38.0, 74.0]
 @export var capacity: int = 2               # perahu hanya bisa angkut 1 korban
 @export var max_health: int = 3             # nyawa perahu
 @export var hit_half_width: float = 28.0    # setengah lebar area tabrakan perahu
-@export var invulnerable_time: float = 1.5  # kebal sebentar setelah tertabrak
+@export var invulnerable_time: float = 2.5  # kebal sebentar setelah tertabrak
 @export var lane_speed: float = 120.0       # kecepatan pindah jalur
 @export var rescue_range_x: float = 90.0
 @export var rescue_range_y: float = 100.0      # cukup tinggi untuk korban di atap rumah
@@ -101,7 +101,7 @@ func _physics_process(delta: float) -> void:
 	if _invulnerable > 0.0:
 		_invulnerable -= delta
 		if _invulnerable > 0.0:
-			sprite.modulate.a = 0.35 if int(_invulnerable * 10.0) % 2 == 0 else 1.0
+			sprite.modulate.a = 0.2 if int(_invulnerable * 8.0) % 2 == 0 else 1.0
 		else:
 			sprite.modulate = Color.WHITE
 

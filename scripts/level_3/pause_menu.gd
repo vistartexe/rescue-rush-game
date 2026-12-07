@@ -1,7 +1,7 @@
 extends CanvasLayer
 ## Menu jeda Level 3. Esc = jeda/lanjut, R = main ulang, M = kembali ke menu.
 
-@export_file("*.tscn") var menu_scene: String = "res://scenes/menu.tscn"
+@export_file("*.tscn") var menu_scene: String = "res://scenes/shared/menu.tscn"
 
 var _root: Control
 

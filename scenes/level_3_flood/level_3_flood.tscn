@@ -195,71 +195,58 @@ cry_kind = "woman"
 
 [node name="Rintangan" type="Node2D" parent="." unique_id=1883928471]
 
-[node name="Obstacle" parent="Rintangan" unique_id=2073836255 instance=ExtResource("5_4v2b5")]
-position = Vector2(450, 0)
+[node name="Obstacle" parent="Rintangan" instance=ExtResource("5_4v2b5")]
+position = Vector2(250, 0)
 texture = ExtResource("6_36nck")
 hit_half_width = 26.0
-drift_speed = 70.0
+drift_speed = 55.0
 
-[node name="Obstacle2" parent="Rintangan" unique_id=1103069609 instance=ExtResource("5_4v2b5")]
-position = Vector2(750, 0)
-texture = ExtResource("7_khyii")
+[node name="Obstacle2" parent="Rintangan" instance=ExtResource("5_4v2b5")]
+position = Vector2(637, 0)
+texture = ExtResource("8_kdoko")
 lane = 2
+hit_half_width = 17.0
+drift_speed = 55.0
+
+[node name="Obstacle3" parent="Rintangan" instance=ExtResource("5_4v2b5")]
+position = Vector2(1025, 0)
+texture = ExtResource("7_khyii")
+lane = 0
 hit_half_width = 28.0
 drift_speed = 55.0
 
-[node name="Obstacle3" parent="Rintangan" unique_id=404287252 instance=ExtResource("5_4v2b5")]
-position = Vector2(1050, 0)
-texture = ExtResource("8_kdoko")
-lane = 0
-hit_half_width = 17.0
-drift_speed = 85.0
+[node name="Obstacle4" parent="Rintangan" instance=ExtResource("5_4v2b5")]
+position = Vector2(1412, 0)
+texture = ExtResource("12_obs06")
+hit_half_width = 12.0
+drift_speed = 55.0
 
-[node name="Obstacle4" parent="Rintangan" unique_id=1458371687 instance=ExtResource("5_4v2b5")]
-position = Vector2(1350, 0)
-texture = ExtResource("9_qvevp")
-hit_half_width = 18.0
-drift_speed = 65.0
-
-[node name="Obstacle5" parent="Rintangan" unique_id=271677309 instance=ExtResource("5_4v2b5")]
-position = Vector2(1650, 0)
+[node name="Obstacle5" parent="Rintangan" instance=ExtResource("5_4v2b5")]
+position = Vector2(1800, 0)
 texture = ExtResource("10_l2mkp")
 lane = 2
 hit_half_width = 22.0
-drift_speed = 75.0
+drift_speed = 55.0
 
-[node name="Obstacle6" parent="Rintangan" unique_id=292646295 instance=ExtResource("5_4v2b5")]
-position = Vector2(1950, 0)
-texture = ExtResource("11_3oie6")
+[node name="Obstacle6" parent="Rintangan" instance=ExtResource("5_4v2b5")]
+position = Vector2(2187, 0)
+texture = ExtResource("13_obs03")
+lane = 0
 hit_half_width = 10.0
-drift_speed = 60.0
+drift_speed = 55.0
 
 [node name="Obstacle7" parent="Rintangan" instance=ExtResource("5_4v2b5")]
-position = Vector2(600, 0)
-texture = ExtResource("12_obs06")
-lane = 0
-hit_half_width = 12.0
-drift_speed = 70.0
+position = Vector2(2575, 0)
+texture = ExtResource("15_obs11")
+hit_half_width = 24.0
+drift_speed = 55.0
 
 [node name="Obstacle8" parent="Rintangan" instance=ExtResource("5_4v2b5")]
-position = Vector2(900, 0)
-texture = ExtResource("13_obs03")
-hit_half_width = 10.0
-drift_speed = 85.0
-
-[node name="Obstacle9" parent="Rintangan" instance=ExtResource("5_4v2b5")]
-position = Vector2(1200, 0)
-texture = ExtResource("14_obs04")
+position = Vector2(-137, 0)
+texture = ExtResource("9_qvevp")
 lane = 2
-hit_half_width = 10.0
-drift_speed = 80.0
-
-[node name="Obstacle10" parent="Rintangan" instance=ExtResource("5_4v2b5")]
-position = Vector2(1500, 0)
-texture = ExtResource("15_obs11")
-lane = 0
-hit_half_width = 24.0
-drift_speed = 65.0
+hit_half_width = 18.0
+drift_speed = 55.0
 
 [node name="Cuaca" type="CanvasLayer" parent="." unique_id=1492547628]
 script = ExtResource("20_xnk72")
@@ -339,84 +326,74 @@ script = ExtResource("23_7b70c")
 
 [node name="Jebakan" type="Node2D" parent="." unique_id=1738584093]
 
-[node name="JebakanA" type="Node2D" parent="Jebakan" unique_id=2031809975]
-position = Vector2(900, 0)
+[node name="Lumpur1" type="Node2D" parent="Jebakan"]
+position = Vector2(360, 0)
+script = ExtResource("27_xnk72")
+trigger_range = 100.0
+warn_time = 1.6
+cooldown_time = 6.0
+
+[node name="Lumpur2" type="Node2D" parent="Jebakan"]
+position = Vector2(540, 0)
 script = ExtResource("27_xnk72")
 lane = 0
+trigger_range = 100.0
+warn_time = 1.6
+cooldown_time = 6.0
 
-[node name="JebakanA3" type="Node2D" parent="Jebakan" unique_id=703923518]
-position = Vector2(850, 0)
-script = ExtResource("27_xnk72")
-
-[node name="JebakanA4" type="Node2D" parent="Jebakan" unique_id=886217601]
-position = Vector2(790, 0)
+[node name="Lumpur3" type="Node2D" parent="Jebakan"]
+position = Vector2(740, 0)
 script = ExtResource("27_xnk72")
 lane = 2
+trigger_range = 100.0
+warn_time = 1.6
+cooldown_time = 6.0
 
-[node name="JebakanA5" type="Node2D" parent="Jebakan" unique_id=2088081611]
-position = Vector2(800, 0)
+[node name="Lumpur4" type="Node2D" parent="Jebakan"]
+position = Vector2(940, 0)
+script = ExtResource("27_xnk72")
+trigger_range = 100.0
+warn_time = 1.6
+cooldown_time = 6.0
+
+[node name="Lumpur5" type="Node2D" parent="Jebakan"]
+position = Vector2(1090, 0)
 script = ExtResource("27_xnk72")
 lane = 0
+trigger_range = 100.0
+warn_time = 1.6
+cooldown_time = 6.0
 
-[node name="JebakanA2" type="Node2D" parent="Jebakan" unique_id=978141848]
-position = Vector2(1200, 0)
-script = ExtResource("27_xnk72")
-
-[node name="JebakanA6" type="Node2D" parent="Jebakan" unique_id=410836340]
-position = Vector2(500, 0)
-script = ExtResource("27_xnk72")
-lane = 0
-
-[node name="JebakanA7" type="Node2D" parent="Jebakan" unique_id=1803924031]
-position = Vector2(450, 0)
-script = ExtResource("27_xnk72")
-
-[node name="JebakanA8" type="Node2D" parent="Jebakan" unique_id=1661117468]
-position = Vector2(420, 0)
+[node name="Lumpur6" type="Node2D" parent="Jebakan"]
+position = Vector2(1290, 0)
 script = ExtResource("27_xnk72")
 lane = 2
+trigger_range = 100.0
+warn_time = 1.6
+cooldown_time = 6.0
 
-[node name="JebakanA9" type="Node2D" parent="Jebakan" unique_id=685215412]
-position = Vector2(370, 0)
+[node name="Lumpur7" type="Node2D" parent="Jebakan"]
+position = Vector2(1440, 0)
+script = ExtResource("27_xnk72")
+trigger_range = 100.0
+warn_time = 1.6
+cooldown_time = 6.0
+
+[node name="Lumpur8" type="Node2D" parent="Jebakan"]
+position = Vector2(1640, 0)
 script = ExtResource("27_xnk72")
 lane = 0
+trigger_range = 100.0
+warn_time = 1.6
+cooldown_time = 6.0
 
-[node name="JebakanA10" type="Node2D" parent="Jebakan" unique_id=507097295]
-position = Vector2(240, 0)
-script = ExtResource("27_xnk72")
-
-[node name="JebakanA11" type="Node2D" parent="Jebakan" unique_id=1257769415]
-position = Vector2(260, 0)
-script = ExtResource("27_xnk72")
-lane = 2
-
-[node name="JebakanA12" type="Node2D" parent="Jebakan" unique_id=754505336]
-position = Vector2(290, 0)
-script = ExtResource("27_xnk72")
-lane = 0
-
-[node name="JebakanA13" type="Node2D" parent="Jebakan" unique_id=1887308286]
-position = Vector2(190, 0)
-script = ExtResource("27_xnk72")
-
-[node name="JebakanB" type="Node2D" parent="Jebakan" unique_id=2109624405]
-position = Vector2(1600, 0)
-script = ExtResource("27_xnk72")
-
-[node name="JebakanB2" type="Node2D" parent="Jebakan" unique_id=1657382931]
-position = Vector2(1500, 0)
-script = ExtResource("27_xnk72")
-lane = 0
-
-[node name="JebakanC" type="Node2D" parent="Jebakan" unique_id=1031047147]
-position = Vector2(1800, 0)
+[node name="Lumpur9" type="Node2D" parent="Jebakan"]
+position = Vector2(1840, 0)
 script = ExtResource("27_xnk72")
 lane = 2
-
-[node name="JebakanC2" type="Node2D" parent="Jebakan" unique_id=1630235781]
-position = Vector2(1650, 0)
-script = ExtResource("27_xnk72")
-lane = 2
+trigger_range = 100.0
+warn_time = 1.6
+cooldown_time = 6.0
 
 [node name="AirAliran" type="Node2D" parent="." unique_id=175445489]
 position = Vector2(-1400, 1)

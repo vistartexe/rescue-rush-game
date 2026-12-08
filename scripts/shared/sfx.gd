@@ -58,3 +58,40 @@ static func stop(p: AudioStreamPlayer, fade := 0.4) -> void:
 	var tw := p.create_tween()
 	tw.tween_property(p, "volume_db", -60.0, fade)
 	tw.tween_callback(p.queue_free)
+
+# ---- Musik latar (bertahan antar scene menu / pilih misi) ----
+const MUSIC_NODE := "MusicLatar"
+
+static func music(node: Node, path: String, vol_db := -9.0, fade := 1.5) -> void:
+	if node == null or not node.is_inside_tree() or not ResourceLoader.exists(path):
+		return
+	var root := node.get_tree().root
+	var old := root.get_node_or_null(MUSIC_NODE) as AudioStreamPlayer
+	if old != null:
+		if old.stream != null and old.stream.resource_path == path and old.playing:
+			return
+		old.name = "MusicLama"
+		old.stop()
+		old.queue_free()
+	var p := AudioStreamPlayer.new()
+	p.name = MUSIC_NODE
+	p.stream = load(path) as AudioStream
+	p.volume_db = -60.0
+	p.process_mode = Node.PROCESS_MODE_ALWAYS
+	p.finished.connect(p.play)
+	root.add_child.call_deferred(p)
+	p.play.call_deferred()
+	var tw := node.create_tween()
+	tw.tween_property(p, "volume_db", vol_db, fade)
+
+static func stop_music(node: Node, fade := 0.6) -> void:
+	if node == null or not node.is_inside_tree():
+		return
+	var p := node.get_tree().root.get_node_or_null(MUSIC_NODE) as AudioStreamPlayer
+	if p == null:
+		return
+	p.name = "MusicLama"
+	p.finished.disconnect(p.play)
+	var tw := p.create_tween()
+	tw.tween_property(p, "volume_db", -60.0, fade)
+	tw.tween_callback(p.queue_free)

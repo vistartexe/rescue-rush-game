@@ -1,6 +1,8 @@
 
 extends Control
 
+const Sfx = preload("res://scripts/shared/sfx.gd")
+
 var _time := 0.0
 var _grid_offset := 0.0
 
@@ -424,7 +426,7 @@ func _create_credit_popup() -> void:
 
 	_label(
 		_credit_panel,
-		"Rayhan Farras Yuhanda\nMuhammad Firza Al Rasikh\nVista Gema Angkasa",
+		"Rayhan Farras Yuhanda\nVista Gema Angkasa\nMuhammad Firza Al Rasikh",
 		Vector2(20, 142),
 		Vector2(480, 96),
 		20,
@@ -509,6 +511,7 @@ func _exit_game() -> void:
 # ============================================================
 
 func _ready() -> void:
+	Sfx.music(self, "res://assets/ui/audio/menu_theme.wav", -8.0)
 
 	# Background first
 	_create_background()

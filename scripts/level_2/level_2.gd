@@ -235,10 +235,11 @@ func _show_results() -> void:
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	dim.color = Color(0.03, 0.05, 0.09, 0.88)
 	result_layer.add_child(dim)
-	var title := _result_label("MISI SELESAI!", Vector2(0, 40), Vector2(960, 60), 44, Color("f5a623"))
+	# Semua konten dipusatkan di tengah layar (x = 480) dan tersusun rapi dari atas ke bawah.
+	var title := _result_label("MISI SELESAI!", Vector2(0, 92), Vector2(960, 64), 46, Color("f5a623"))
 	title.name = "Title"
-	_result_label("Semua korban gempa berhasil dievakuasi.", Vector2(0, 104), Vector2(960, 30), 20, Color("c8d0dc"))
-	_result_label("Waktu: %s" % _fmt(elapsed), Vector2(0, 142), Vector2(960, 34), 26, Color.WHITE)
+	_result_label("Semua korban gempa berhasil dievakuasi.", Vector2(0, 162), Vector2(960, 32), 21, Color("c8d0dc"))
+	_result_label("Waktu: %s" % _fmt(elapsed), Vector2(0, 202), Vector2(960, 36), 28, Color.WHITE)
 	var full := _tex("star_full.png")
 	var empty := _tex("star_empty.png")
 	for i in range(3):
@@ -248,7 +249,7 @@ func _show_results() -> void:
 		star.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		star.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		star.size = Vector2(96, 96)
-		star.position = Vector2(480 - 168 + i * 120, 192)
+		star.position = Vector2(480 - 168 + i * 120, 252)   # 3 bintang x 96 + 2 celah 24 = 336, tepat di tengah
 		star.pivot_offset = Vector2(48, 48)
 		star.scale = Vector2.ZERO
 		result_layer.add_child(star)
@@ -257,10 +258,8 @@ func _show_results() -> void:
 		tw.tween_property(star, "scale", Vector2(1.25, 1.25), 0.18)
 		tw.tween_property(star, "scale", Vector2.ONE, 0.12)
 	var rule := "3 bintang: selesai dalam %s   |   2 bintang: dalam %s   |   1 bintang: selesai" % [_fmt(PAR_3), _fmt(PAR_2)]
-	_result_label(rule, Vector2(0, 300), Vector2(960, 26), 16, Color("9eb0cf"))
-	_result_label("Saat gempa: lindungi kepala, berlindung di bawah meja yang kokoh, jangan berlari keluar saat tanah masih berguncang.\nSetelah reda, keluar lewat jalur evakuasi dan menuju lapangan terbuka.",
-		Vector2(80, 340), Vector2(800, 80), 17, Color("dfe6f2"))
-	_result_label("[E / Spasi / Enter] Lanjut     [R] Main lagi     [Esc] Menu", Vector2(0, 470), Vector2(960, 30), 20, Color("f5a623"))
+	_result_label(rule, Vector2(0, 372), Vector2(960, 28), 17, Color("9eb0cf"))
+	_result_label("[E / Spasi / Enter] Lanjut     [R] Main lagi     [Esc] Menu", Vector2(0, 440), Vector2(960, 32), 20, Color("f5a623"))
 
 func _result_label(text: String, pos: Vector2, sz: Vector2, font_sz: int, col: Color) -> Label:
 	var l := Label.new()

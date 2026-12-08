@@ -24,7 +24,7 @@ const P_UI := "11_ui_hud/sprites/"
 
 @export_enum("intro", "edukasi") var mode: String = "intro"
 @export_file("*.tscn") var next_scene_after_intro: String = "res://scenes/level_3_flood/level_3_flood.tscn"
-@export_file("*.tscn") var next_scene_after_edukasi: String = "res://scenes/menu.tscn"
+@export_file("*.tscn") var next_scene_after_edukasi: String = "res://scenes/shared/menu.tscn"
 
 var _world: Node2D
 var _icon_holder: Node2D
@@ -44,6 +44,7 @@ var _step_index: int = -1
 var _typing: Tween
 var _last_blip_char: int = 0
 var _busy: bool = true
+var _leaving: bool = false
 var _rain_sprites: Array = []
 
 # Loop Audio
@@ -270,6 +271,8 @@ func _next_step() -> void:
 	var step: Dictionary = _steps[_step_index]
 	var text: String = step["text"]
 	_title_label.text = step.get("title", _scene_title)
+	_title_label.visible = _title_label.text != ""
+	_text_label.position.y = 38.0 if _title_label.visible else 18.0
 	_text_label.text = text
 	_text_label.visible_ratio = 0.0
 	_last_blip_char = 0
@@ -284,7 +287,11 @@ func _next_step() -> void:
 
 
 func _finish() -> void:
+	if _leaving:
+		return
+	_leaving = true
 	_busy = true
+	get_tree().paused = false
 	_stop_all_audio(0.25)
 	var path: String = next_scene_after_intro if mode == "intro" else next_scene_after_edukasi
 	if mode == "intro":
@@ -297,6 +304,7 @@ func _finish() -> void:
 	if ResourceLoader.exists(path):
 		get_tree().change_scene_to_file(path)
 	else:
+		_leaving = false
 		_fade.color.a = 0.0
 		_title_label.text = "Selesai"
 		_text_label.text = "Scene tujuan belum ditemukan: " + path
@@ -724,7 +732,7 @@ func _make_bubble(text: String, tip: Vector2, seconds: float) -> Node2D:
 # ------------------------------------------------------------ Scene 1 sampai 6
 
 func _build_s1() -> Array:
-	_scene_title = "Scene 1 - Pagi di Desa A"
+	_scene_title = ""
 	_ambient_snd = Sfx.loop(self, "wind_loop", -28.0)
 	_rect(Color("8fd3ff"), 0, 0, 960, 380)    # langit
 	_rect(Color("6dbb4f"), 0, 230, 960, 150)  # rumput
@@ -766,7 +774,7 @@ func _build_s1() -> Array:
 	_car.z_index = 5
 	_bob(_car, 1.5, 0.12)
 	return [
-		{"text": "Pagi di Desa A. Di warung Mbah Tini, warga sarapan sambil ngobrol santai. Ada yang cerita soal lomba, ada yang bahas panen.", "do": _s1_chat},
+		{"text": "Pagi di Desa Ngaliyan. Di warung Mbah Tini, warga sarapan sambil ngobrol santai. Ada yang cerita soal lomba, ada yang bahas panen.", "do": _s1_chat},
 		{"text": "Anak-anak berlarian di jalan, sesekali mobil lewat. Desa terasa damai. Di hulu sungai, sebuah bendungan menahan air untuk kebutuhan warga."},
 	]
 
@@ -797,7 +805,7 @@ func _s1_car_pass() -> void:
 
 
 func _build_s2() -> Array:
-	_scene_title = "Scene 2 - Hujan Deras"
+	_scene_title = ""
 	_ambient_snd = Sfx.loop(self, "wind_loop", -18.0)
 	_add_storm_background()
 	_add_ground()
@@ -847,7 +855,7 @@ func _s2_crack() -> void:
 
 
 func _build_s3() -> Array:
-	_scene_title = "Scene 3 - Bendungan Jebol"
+	_scene_title = ""
 	_ambient_snd = Sfx.loop(self, "wind_loop", -16.0)
 	_add_storm_background()
 	_add_ground()
@@ -876,7 +884,7 @@ func _build_s3() -> Array:
 	_gush.z_index = 1
 	_add_rain(0.5)
 	return [
-		{"text": "Bendungan jebol! Dinding beton runtuh dan air bah mengalir deras menuju Desa A.", "do": _s3_break},
+		{"text": "Bendungan jebol! Dinding beton runtuh dan air bah mengalir deras menuju Desa Ngaliyan.", "do": _s3_break},
 		{"text": "Air menerjang desa. Rumah-rumah mulai terendam, sebagian warga terseret arus, sebagian lain naik ke atap rumah.", "do": _s3_flood},
 	]
 
@@ -909,7 +917,7 @@ func _s3_roof_victims() -> void:
 
 
 func _build_s4() -> Array:
-	_scene_title = "Scene 4 - Pusat Komando SAR"
+	_scene_title = ""
 	Sfx.play(self, "radio_ring", -4.0)
 	_static_snd = Sfx.loop(self, "radio_static", -14.0)
 	_siren_snd = Sfx.loop(self, "@alarm_siren_loop", -22.0)
@@ -933,7 +941,7 @@ func _build_s4() -> Array:
 	_add_anim(P_SAR + "medic", 0, 4, 4.0, 640, 370, 3.0)
 	_add_anim(P_SAR + "sar_rescuer_male", 0, 4, 4.0, 780, 370, 3.0)
 	return [
-		{"text": "Radio darurat berbunyi di pusat komando SAR: bendungan jebol, dan Desa A dilanda banjir. Warga membutuhkan pertolongan!"},
+		{"text": "Radio darurat berbunyi di pusat komando SAR: bendungan jebol, dan Desa Ngaliyan dilanda banjir. Warga membutuhkan pertolongan!"},
 		{"title": "Ketua Tim SAR", "text": "\"Semua unit siaga! Banyak warga terseret arus dan terjebak di atap rumah. Siapkan perahu karet, kita berangkat sekarang!\"", "do": _s4_command},
 	]
 
@@ -944,7 +952,7 @@ func _s4_command() -> void:
 
 
 func _build_s5() -> Array:
-	_scene_title = "Scene 5 - Persiapan dan Keberangkatan"
+	_scene_title = ""
 	_eq_items.clear()
 	_team5.clear()
 	_rect(Color("5d6b7a"), 0, 0, 960, 290)    # dinding gudang
@@ -963,7 +971,7 @@ func _build_s5() -> Array:
 	_team5.append(_add_anim(P_SAR + "sar_leader", 0, 4, 4.0, 450, 372, 3.0))
 	return [
 		{"text": "Tim SAR mengambil perlengkapan: pelampung, tali penyelamat, radio komunikasi, dan kotak P3K."},
-		{"text": "Perahu karet dan semua perlengkapan dinaikkan. Tim bergegas berangkat menuju Desa A.", "do": _s5_depart},
+		{"text": "Perahu karet dan semua perlengkapan dinaikkan. Tim bergegas berangkat menuju Desa Ngaliyan.", "do": _s5_depart},
 	]
 
 
@@ -994,7 +1002,7 @@ func _s5_depart() -> void:
 
 
 func _build_s6() -> Array:
-	_scene_title = "Scene 6 - Tim SAR di Atas Perahu"
+	_scene_title = ""
 	_ambient_snd = Sfx.loop(self, "wind_loop", -20.0)
 	var water_y: float = 250.0
 	_add_storm_background(-90.0)
@@ -1023,7 +1031,7 @@ func _build_s6() -> Array:
 	_bob(_boat6, 4.0, 0.9)
 	_add_rain(0.4)
 	return [
-		{"text": "Perahu karet memasuki wilayah banjir. Desa A sudah dipenuhi air dan banyak rumah terendam.", "do": _s6_boat_in},
+		{"text": "Perahu karet memasuki wilayah banjir. Desa Ngaliyan sudah dipenuhi air dan banyak rumah terendam.", "do": _s6_boat_in},
 		{"title": "Misi Dimulai", "text": "Selamatkan semua warga dan antar ke posko. Hindari kayu dan puing yang hanyut. Kontrol: A/D gerak, W/S pindah jalur, E menolong korban.", "do": _s6_ready},
 	]
 

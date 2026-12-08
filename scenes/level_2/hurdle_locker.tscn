@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/level2/interior/locker_fallen.png" id="1_tex"]
+
+[sub_resource type="RectangleShape2D" id="Rect_1"]
+size = Vector2(31, 13)
+
+[node name="LokerRoboh" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 1
+texture = ExtResource("1_tex")
+centered = false
+offset = Vector2(-20, -16)
+
+[node name="Body" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body"]
+position = Vector2(0, -6.5)
+shape = SubResource("Rect_1")

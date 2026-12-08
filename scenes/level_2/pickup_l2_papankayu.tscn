@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ce5nqi68g0dl5"]
+
+[ext_resource type="Script" uid="uid://bbmlo75dp07iq" path="res://scripts/shared/pickup.gd" id="1_pickup"]
+[ext_resource type="Texture2D" uid="uid://ce6dr2d34acxo" path="res://assets/level2/plank_icon.png" id="2_dbl8h"]
+[ext_resource type="Script" uid="uid://ij43l4m3s2v6" path="res://scripts/level_2/l2_bob.gd" id="3_l2_bob"]
+
+[sub_resource type="RectangleShape2D" id="Rect_4_22x26"]
+size = Vector2(22, 26)
+
+[node name="Barang" type="Area2D" unique_id=80216357]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_pickup")
+item = "papan"
+label = "Papan kayu"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1871668820]
+texture = ExtResource("2_dbl8h")
+script = ExtResource("3_l2_bob")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1383966968]
+shape = SubResource("Rect_4_22x26")

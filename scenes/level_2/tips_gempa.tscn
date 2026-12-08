@@ -1,6 +1,1058 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bl3qax8miw64r"]
 
-[ext_resource type="Script" path="res://scripts/level_2/tips_gempa.gd" id="1"]
+[ext_resource type="Script" uid="uid://dv0alejq1y1pn" path="res://scripts/level_2/tips_gempa.gd" id="1"]
+[ext_resource type="Script" uid="uid://c5x3b7bilfhlu" path="res://scripts/level_2/tips_icon.gd" id="2"]
 
-[node name="TipsGempa" type="Node2D"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_orange"]
+bg_color = Color(0.09, 0.12, 0.2, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.701961, 0.278431, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_blue"]
+bg_color = Color(0.09, 0.12, 0.2, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.490196, 0.827451, 0.988235, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_green"]
+bg_color = Color(0.09, 0.12, 0.2, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.52549, 0.937255, 0.67451, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_footer"]
+bg_color = Color(0.25, 0.17, 0.05, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.960784, 0.65098, 0.137255, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_list"]
+bg_color = Color(0.09, 0.12, 0.2, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.231373, 0.509804, 0.964706, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge"]
+bg_color = Color(0.52549, 0.937255, 0.67451, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.078431, 0.32549, 0.176471, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_quiz_frame"]
+bg_color = Color(0.09, 0.12, 0.2, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.960784, 0.65098, 0.137255, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_answer_normal"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+bg_color = Color(0.13, 0.19, 0.34, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.490196, 0.827451, 0.988235, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_answer_pressed"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+bg_color = Color(0.117, 0.171, 0.306, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.490196, 0.827451, 0.988235, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_answer_hover"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+bg_color = Color(0.234, 0.287, 0.419, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.490196, 0.827451, 0.988235, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_answer_disabled"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+bg_color = Color(0.13, 0.19, 0.34, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.490196, 0.827451, 0.988235, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_next_normal"]
+content_margin_left = 8.0
+content_margin_right = 8.0
+bg_color = Color(0.85, 0.45, 0.12, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.819608, 0.4, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_next_pressed"]
+content_margin_left = 8.0
+content_margin_right = 8.0
+bg_color = Color(0.765, 0.405, 0.108, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.819608, 0.4, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_next_hover"]
+content_margin_left = 8.0
+content_margin_right = 8.0
+bg_color = Color(0.868, 0.516, 0.226, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.819608, 0.4, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_next_disabled"]
+content_margin_left = 8.0
+content_margin_right = 8.0
+bg_color = Color(0.85, 0.45, 0.12, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.819608, 0.4, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="TipsGempa" type="Node2D" unique_id=1165215096]
 script = ExtResource("1")
+
+[node name="Layar" type="CanvasLayer" parent="." unique_id=1385550370]
+
+[node name="Latar" type="ColorRect" parent="Layar" unique_id=376716012]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.066667, 0.094118, 0.152941, 1)
+
+[node name="Pita" type="ColorRect" parent="Layar" unique_id=2047872447]
+offset_right = 960.0
+offset_bottom = 88.0
+color = Color(0.121569, 0.164706, 0.266667, 1)
+
+[node name="Strip" type="ColorRect" parent="Layar" unique_id=764274711]
+offset_top = 88.0
+offset_right = 960.0
+offset_bottom = 92.0
+color = Color(0.960784, 0.65098, 0.137255, 1)
+
+[node name="Halaman" type="Control" parent="Layar" unique_id=197005582]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 960.0
+offset_bottom = 540.0
+
+[node name="Halaman1" type="Control" parent="Layar/Halaman" unique_id=1533226110]
+anchors_preset = 0
+offset_right = 960.0
+offset_bottom = 540.0
+
+[node name="Judul" type="Label" parent="Layar/Halaman/Halaman1" unique_id=1717981824]
+layout_mode = 0
+offset_top = 8.0
+offset_right = 960.0
+offset_bottom = 54.0
+theme_override_colors/font_color = Color(0.960784, 0.65098, 0.137255, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 34
+text = "SAAT GEMPA TERJADI"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Subjudul" type="Label" parent="Layar/Halaman/Halaman1" unique_id=1018481461]
+layout_mode = 0
+offset_top = 54.0
+offset_right = 960.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.784314, 0.815686, 0.862745, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 18
+text = "Ingat tiga langkah: DROP - COVER - HOLD ON"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Kartu1" type="Panel" parent="Layar/Halaman/Halaman1" unique_id=1216463130]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 108.0
+offset_right = 320.0
+offset_bottom = 410.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_card_orange")
+
+[node name="Ikon" type="Control" parent="Layar/Halaman/Halaman1/Kartu1" unique_id=1401053819]
+anchors_preset = 0
+offset_left = 65.0
+offset_top = 12.0
+offset_right = 215.0
+offset_bottom = 122.0
+script = ExtResource("2")
+
+[node name="Kepala" type="Label" parent="Layar/Halaman/Halaman1/Kartu1" unique_id=1449999516]
+layout_mode = 0
+offset_top = 126.0
+offset_right = 280.0
+offset_bottom = 158.0
+theme_override_colors/font_color = Color(1, 0.701961, 0.278431, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 24
+text = "1. DROP"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Isi" type="Label" parent="Layar/Halaman/Halaman1/Kartu1" unique_id=1414599176]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 160.0
+offset_right = 264.0
+offset_bottom = 300.0
+theme_override_colors/font_color = Color(0.898039, 0.913725, 0.94902, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 15
+text = "Segera merunduk dengan tangan dan lutut. Posisi ini mencegah kamu terjatuh, tetapi tetap bisa bergerak."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Kartu2" type="Panel" parent="Layar/Halaman/Halaman1" unique_id=1745102330]
+layout_mode = 0
+offset_left = 340.0
+offset_top = 108.0
+offset_right = 620.0
+offset_bottom = 410.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_card_blue")
+
+[node name="Ikon" type="Control" parent="Layar/Halaman/Halaman1/Kartu2" unique_id=1824683736]
+anchors_preset = 0
+offset_left = 65.0
+offset_top = 12.0
+offset_right = 215.0
+offset_bottom = 122.0
+script = ExtResource("2")
+kind = "cover"
+
+[node name="Kepala" type="Label" parent="Layar/Halaman/Halaman1/Kartu2" unique_id=160301757]
+layout_mode = 0
+offset_top = 126.0
+offset_right = 280.0
+offset_bottom = 158.0
+theme_override_colors/font_color = Color(0.490196, 0.827451, 0.988235, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 24
+text = "2. COVER"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Isi" type="Label" parent="Layar/Halaman/Halaman1/Kartu2" unique_id=612508150]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 160.0
+offset_right = 264.0
+offset_bottom = 300.0
+theme_override_colors/font_color = Color(0.898039, 0.913725, 0.94902, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 15
+text = "Lindungi kepala dan leher. Berlindung di bawah meja yang kokoh. Tidak ada meja? Merunduk di sudut ruangan, jauh dari kaca."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Kartu3" type="Panel" parent="Layar/Halaman/Halaman1" unique_id=176677761]
+layout_mode = 0
+offset_left = 640.0
+offset_top = 108.0
+offset_right = 920.0
+offset_bottom = 410.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_card_green")
+
+[node name="Ikon" type="Control" parent="Layar/Halaman/Halaman1/Kartu3" unique_id=1771057790]
+anchors_preset = 0
+offset_left = 65.0
+offset_top = 12.0
+offset_right = 215.0
+offset_bottom = 122.0
+script = ExtResource("2")
+kind = "hold"
+
+[node name="Kepala" type="Label" parent="Layar/Halaman/Halaman1/Kartu3" unique_id=651883065]
+layout_mode = 0
+offset_top = 126.0
+offset_right = 280.0
+offset_bottom = 158.0
+theme_override_colors/font_color = Color(0.52549, 0.937255, 0.67451, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 24
+text = "3. HOLD ON"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Isi" type="Label" parent="Layar/Halaman/Halaman1/Kartu3" unique_id=568500133]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 160.0
+offset_right = 264.0
+offset_bottom = 300.0
+theme_override_colors/font_color = Color(0.898039, 0.913725, 0.94902, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 15
+text = "Berpegangan pada kaki meja dan ikuti jika meja bergeser. Bertahan sampai guncangan benar-benar berhenti."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Catatan" type="Panel" parent="Layar/Halaman/Halaman1" unique_id=393160515]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 420.0
+offset_right = 920.0
+offset_bottom = 476.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_footer")
+
+[node name="Teks" type="Label" parent="Layar/Halaman/Halaman1/Catatan" unique_id=1204198164]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 14.0
+offset_right = 864.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(1, 0.952941, 0.815686, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 15
+text = "Jangan berlari keluar saat tanah masih berguncang. Reruntuhan bisa jatuh kapan saja (seperti yang dialami Dito)."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Halaman2" type="Control" parent="Layar/Halaman" unique_id=1720579072]
+visible = false
+anchors_preset = 0
+offset_right = 960.0
+offset_bottom = 540.0
+
+[node name="Judul" type="Label" parent="Layar/Halaman/Halaman2" unique_id=1542061700]
+layout_mode = 0
+offset_top = 8.0
+offset_right = 960.0
+offset_bottom = 54.0
+theme_override_colors/font_color = Color(0.960784, 0.65098, 0.137255, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 34
+text = "DI MANA PUN KAMU BERADA"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Subjudul" type="Label" parent="Layar/Halaman/Halaman2" unique_id=1207432018]
+layout_mode = 0
+offset_top = 54.0
+offset_right = 960.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.784314, 0.815686, 0.862745, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 18
+text = "Sesuaikan tindakan dengan tempatmu"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Kartu1" type="Panel" parent="Layar/Halaman/Halaman2" unique_id=206027021]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 108.0
+offset_right = 320.0
+offset_bottom = 410.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_card_orange")
+
+[node name="Ikon" type="Control" parent="Layar/Halaman/Halaman2/Kartu1" unique_id=1835657691]
+anchors_preset = 0
+offset_left = 65.0
+offset_top = 12.0
+offset_right = 215.0
+offset_bottom = 122.0
+script = ExtResource("2")
+kind = "out"
+
+[node name="Kepala" type="Label" parent="Layar/Halaman/Halaman2/Kartu1" unique_id=388604236]
+layout_mode = 0
+offset_top = 126.0
+offset_right = 280.0
+offset_bottom = 158.0
+theme_override_colors/font_color = Color(1, 0.701961, 0.278431, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 24
+text = "Di luar ruangan"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Isi" type="Label" parent="Layar/Halaman/Halaman2/Kartu1" unique_id=1202471898]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 160.0
+offset_right = 264.0
+offset_bottom = 300.0
+theme_override_colors/font_color = Color(0.898039, 0.913725, 0.94902, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 15
+text = "Menjauh dari gedung, tiang listrik, papan reklame dan pohon besar. Menuju lapangan terbuka lalu merunduk."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Kartu2" type="Panel" parent="Layar/Halaman/Halaman2" unique_id=1746023395]
+layout_mode = 0
+offset_left = 340.0
+offset_top = 108.0
+offset_right = 620.0
+offset_bottom = 410.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_card_blue")
+
+[node name="Ikon" type="Control" parent="Layar/Halaman/Halaman2/Kartu2" unique_id=2013734319]
+anchors_preset = 0
+offset_left = 65.0
+offset_top = 12.0
+offset_right = 215.0
+offset_bottom = 122.0
+script = ExtResource("2")
+kind = "car"
+
+[node name="Kepala" type="Label" parent="Layar/Halaman/Halaman2/Kartu2" unique_id=289521891]
+layout_mode = 0
+offset_top = 126.0
+offset_right = 280.0
+offset_bottom = 158.0
+theme_override_colors/font_color = Color(0.490196, 0.827451, 0.988235, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 24
+text = "Di dalam kendaraan"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Isi" type="Label" parent="Layar/Halaman/Halaman2/Kartu2" unique_id=2112839890]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 160.0
+offset_right = 264.0
+offset_bottom = 300.0
+theme_override_colors/font_color = Color(0.898039, 0.913725, 0.94902, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 15
+text = "Berhenti di tempat terbuka, jauh dari jembatan dan terowongan. Tetap di dalam mobil sampai guncangan reda."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Kartu3" type="Panel" parent="Layar/Halaman/Halaman2" unique_id=937814818]
+layout_mode = 0
+offset_left = 640.0
+offset_top = 108.0
+offset_right = 920.0
+offset_bottom = 410.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_card_green")
+
+[node name="Ikon" type="Control" parent="Layar/Halaman/Halaman2/Kartu3" unique_id=1198459074]
+anchors_preset = 0
+offset_left = 65.0
+offset_top = 12.0
+offset_right = 215.0
+offset_bottom = 122.0
+script = ExtResource("2")
+kind = "shore"
+
+[node name="Kepala" type="Label" parent="Layar/Halaman/Halaman2/Kartu3" unique_id=1369752932]
+layout_mode = 0
+offset_top = 126.0
+offset_right = 280.0
+offset_bottom = 158.0
+theme_override_colors/font_color = Color(0.52549, 0.937255, 0.67451, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 24
+text = "Di dekat pantai"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Isi" type="Label" parent="Layar/Halaman/Halaman2/Kartu3" unique_id=1198814724]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 160.0
+offset_right = 264.0
+offset_bottom = 300.0
+theme_override_colors/font_color = Color(0.898039, 0.913725, 0.94902, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 15
+text = "Setelah gempa kuat, segera menuju tempat tinggi tanpa menunggu peringatan. Tsunami bisa datang dalam hitungan menit."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Catatan" type="Panel" parent="Layar/Halaman/Halaman2" unique_id=1204818146]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 420.0
+offset_right = 920.0
+offset_bottom = 476.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_footer")
+
+[node name="Teks" type="Label" parent="Layar/Halaman/Halaman2/Catatan" unique_id=237120152]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 14.0
+offset_right = 864.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(1, 0.952941, 0.815686, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 15
+text = "Di gedung bertingkat: jangan pakai lift dan jangan menyerbu tangga saat guncangan. Tunggu reda, baru turun tertib."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Halaman3" type="Control" parent="Layar/Halaman" unique_id=1626785944]
+visible = false
+anchors_preset = 0
+offset_right = 960.0
+offset_bottom = 540.0
+
+[node name="Judul" type="Label" parent="Layar/Halaman/Halaman3" unique_id=971770444]
+layout_mode = 0
+offset_top = 8.0
+offset_right = 960.0
+offset_bottom = 54.0
+theme_override_colors/font_color = Color(0.960784, 0.65098, 0.137255, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 34
+text = "SETELAH GUNCANGAN BERHENTI"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Subjudul" type="Label" parent="Layar/Halaman/Halaman3" unique_id=1538821029]
+layout_mode = 0
+offset_top = 54.0
+offset_right = 960.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.784314, 0.815686, 0.862745, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 18
+text = "Lakukan berurutan dan tetap tenang"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Langkah1" type="Panel" parent="Layar/Halaman/Halaman3" unique_id=1304096814]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 104.0
+offset_right = 920.0
+offset_bottom = 162.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_list")
+
+[node name="Nomor" type="Panel" parent="Layar/Halaman/Halaman3/Langkah1" unique_id=1418418797]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 9.0
+offset_right = 50.0
+offset_bottom = 49.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+
+[node name="Angka" type="Label" parent="Layar/Halaman/Halaman3/Langkah1/Nomor" unique_id=1156883831]
+layout_mode = 0
+offset_top = 2.0
+offset_right = 40.0
+offset_bottom = 37.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 24
+text = "1"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Judul" type="Label" parent="Layar/Halaman/Halaman3/Langkah1" unique_id=1985409313]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 2.0
+offset_right = 864.0
+offset_bottom = 27.0
+theme_override_colors/font_color = Color(1, 0.819608, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 19
+text = "Periksa dirimu dan orang di sekitar"
+autowrap_mode = 3
+
+[node name="Isi" type="Label" parent="Layar/Halaman/Halaman3/Langkah1" unique_id=1987666681]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 28.0
+offset_right = 864.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.843137, 0.866667, 0.909804, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 14
+text = "Beri pertolongan pertama. Jangan memindahkan korban patah tulang tanpa keahlian."
+autowrap_mode = 3
+
+[node name="Langkah2" type="Panel" parent="Layar/Halaman/Halaman3" unique_id=1510874180]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 168.0
+offset_right = 920.0
+offset_bottom = 226.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_list")
+
+[node name="Nomor" type="Panel" parent="Layar/Halaman/Halaman3/Langkah2" unique_id=1260022858]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 9.0
+offset_right = 50.0
+offset_bottom = 49.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+
+[node name="Angka" type="Label" parent="Layar/Halaman/Halaman3/Langkah2/Nomor" unique_id=2129364307]
+layout_mode = 0
+offset_top = 2.0
+offset_right = 40.0
+offset_bottom = 37.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 24
+text = "2"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Judul" type="Label" parent="Layar/Halaman/Halaman3/Langkah2" unique_id=758276901]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 2.0
+offset_right = 864.0
+offset_bottom = 27.0
+theme_override_colors/font_color = Color(1, 0.819608, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 19
+text = "Keluar lewat jalur evakuasi"
+autowrap_mode = 3
+
+[node name="Isi" type="Label" parent="Layar/Halaman/Halaman3/Langkah2" unique_id=1606018366]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 28.0
+offset_right = 864.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.843137, 0.866667, 0.909804, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 14
+text = "Pakai tangga, lindungi kepala dengan tas atau tangan, dan jauhi kaca pecah."
+autowrap_mode = 3
+
+[node name="Langkah3" type="Panel" parent="Layar/Halaman/Halaman3" unique_id=272046532]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 232.0
+offset_right = 920.0
+offset_bottom = 290.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_list")
+
+[node name="Nomor" type="Panel" parent="Layar/Halaman/Halaman3/Langkah3" unique_id=637483272]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 9.0
+offset_right = 50.0
+offset_bottom = 49.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+
+[node name="Angka" type="Label" parent="Layar/Halaman/Halaman3/Langkah3/Nomor" unique_id=1579592209]
+layout_mode = 0
+offset_top = 2.0
+offset_right = 40.0
+offset_bottom = 37.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 24
+text = "3"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Judul" type="Label" parent="Layar/Halaman/Halaman3/Langkah3" unique_id=445817594]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 2.0
+offset_right = 864.0
+offset_bottom = 27.0
+theme_override_colors/font_color = Color(1, 0.819608, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 19
+text = "Berkumpul di titik kumpul"
+autowrap_mode = 3
+
+[node name="Isi" type="Label" parent="Layar/Halaman/Halaman3/Langkah3" unique_id=430871023]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 28.0
+offset_right = 864.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.843137, 0.866667, 0.909804, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 14
+text = "Hitung teman dan keluarga. Laporkan yang masih terjebak kepada petugas."
+autowrap_mode = 3
+
+[node name="Langkah4" type="Panel" parent="Layar/Halaman/Halaman3" unique_id=1375260702]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 296.0
+offset_right = 920.0
+offset_bottom = 354.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_list")
+
+[node name="Nomor" type="Panel" parent="Layar/Halaman/Halaman3/Langkah4" unique_id=1333447507]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 9.0
+offset_right = 50.0
+offset_bottom = 49.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+
+[node name="Angka" type="Label" parent="Layar/Halaman/Halaman3/Langkah4/Nomor" unique_id=1586981971]
+layout_mode = 0
+offset_top = 2.0
+offset_right = 40.0
+offset_bottom = 37.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 24
+text = "4"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Judul" type="Label" parent="Layar/Halaman/Halaman3/Langkah4" unique_id=1878238053]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 2.0
+offset_right = 864.0
+offset_bottom = 27.0
+theme_override_colors/font_color = Color(1, 0.819608, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 19
+text = "Waspada gempa susulan"
+autowrap_mode = 3
+
+[node name="Isi" type="Label" parent="Layar/Halaman/Halaman3/Langkah4" unique_id=494686972]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 28.0
+offset_right = 864.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.843137, 0.866667, 0.909804, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 14
+text = "Jangan masuk gedung yang retak atau miring. Gempa susulan bisa terjadi kapan saja."
+autowrap_mode = 3
+
+[node name="Petunjuk" type="Label" parent="Layar" unique_id=634477531]
+offset_top = 504.0
+offset_right = 960.0
+offset_bottom = 530.0
+theme_override_colors/font_color = Color(0.960784, 0.65098, 0.137255, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 16
+text = "[A / D] Ganti halaman    [E / Spasi] Lanjut    [Enter] Pilih Misi    [R] Main Tahap 2 lagi"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Titik0" type="ColorRect" parent="Layar" unique_id=1324738936]
+offset_left = 447.0
+offset_top = 486.0
+offset_right = 457.0
+offset_bottom = 496.0
+color = Color(0.960784, 0.65098, 0.137255, 1)
+
+[node name="Titik1" type="ColorRect" parent="Layar" unique_id=1499310238]
+offset_left = 469.0
+offset_top = 486.0
+offset_right = 479.0
+offset_bottom = 496.0
+color = Color(0.278431, 0.333333, 0.411765, 1)
+
+[node name="Titik2" type="ColorRect" parent="Layar" unique_id=59631978]
+offset_left = 491.0
+offset_top = 486.0
+offset_right = 501.0
+offset_bottom = 496.0
+color = Color(0.278431, 0.333333, 0.411765, 1)
+
+[node name="Kuis" type="Control" parent="Layar" unique_id=127253145]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 960.0
+offset_bottom = 540.0
+
+[node name="Bingkai" type="Panel" parent="Layar/Kuis" unique_id=1781159799]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 104.0
+offset_right = 930.0
+offset_bottom = 504.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_quiz_frame")
+
+[node name="Judul" type="Label" parent="Layar/Kuis" unique_id=902525724]
+layout_mode = 0
+offset_top = 8.0
+offset_right = 960.0
+offset_bottom = 54.0
+theme_override_colors/font_color = Color(0.960784, 0.65098, 0.137255, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 34
+text = "KUIS KILAT GEMPA BUMI"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Subjudul" type="Label" parent="Layar/Kuis" unique_id=1693898726]
+layout_mode = 0
+offset_top = 54.0
+offset_right = 960.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.784314, 0.815686, 0.862745, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 18
+text = "Uji apa yang sudah kamu pelajari"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Band" type="ColorRect" parent="Layar/Kuis" unique_id=1343477510]
+layout_mode = 0
+offset_top = 88.0
+offset_right = 960.0
+offset_bottom = 92.0
+color = Color(0.960784, 0.65098, 0.137255, 1)
+
+[node name="SoalInfo" type="Label" parent="Layar/Kuis" unique_id=901394198]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 112.0
+offset_right = 900.0
+offset_bottom = 140.0
+theme_override_colors/font_color = Color(0.960784, 0.65098, 0.137255, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 20
+text = "Soal 1 dari 4"
+autowrap_mode = 3
+
+[node name="Pertanyaan" type="Label" parent="Layar/Kuis" unique_id=423435533]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 142.0
+offset_right = 900.0
+offset_bottom = 206.0
+theme_override_colors/font_color = Color(1, 0.952941, 0.815686, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 21
+text = "Pertanyaan kuis akan muncul di sini."
+autowrap_mode = 3
+
+[node name="Pilihan1" type="Button" parent="Layar/Kuis" unique_id=1504414325]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 210.0
+offset_right = 900.0
+offset_bottom = 260.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.898039, 0.913725, 0.94902, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_answer_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_answer_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_answer_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_answer_disabled")
+text = "1.  Pilihan jawaban"
+alignment = 0
+autowrap_mode = 3
+
+[node name="Pilihan2" type="Button" parent="Layar/Kuis" unique_id=1346375077]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 263.0
+offset_right = 900.0
+offset_bottom = 313.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.898039, 0.913725, 0.94902, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_answer_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_answer_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_answer_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_answer_disabled")
+text = "2.  Pilihan jawaban"
+alignment = 0
+autowrap_mode = 3
+
+[node name="Pilihan3" type="Button" parent="Layar/Kuis" unique_id=438560432]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 316.0
+offset_right = 900.0
+offset_bottom = 366.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.898039, 0.913725, 0.94902, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_answer_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_answer_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_answer_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_answer_disabled")
+text = "3.  Pilihan jawaban"
+alignment = 0
+autowrap_mode = 3
+
+[node name="Pilihan4" type="Button" parent="Layar/Kuis" unique_id=1802636098]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 369.0
+offset_right = 900.0
+offset_bottom = 419.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.898039, 0.913725, 0.94902, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_answer_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_answer_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_answer_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_answer_disabled")
+text = "4.  Pilihan jawaban"
+alignment = 0
+autowrap_mode = 3
+
+[node name="UmpanBalik" type="Label" parent="Layar/Kuis" unique_id=1493604295]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 428.0
+offset_right = 750.0
+offset_bottom = 492.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+
+[node name="Lanjut" type="Button" parent="Layar/Kuis" unique_id=1629887358]
+visible = false
+layout_mode = 0
+offset_left = 780.0
+offset_top = 436.0
+offset_right = 900.0
+offset_bottom = 482.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_next_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_next_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_next_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_next_disabled")
+text = "Lanjut"

@@ -9,14 +9,14 @@ const Fx = preload("res://scripts/level_2/l2_fx.gd")
 const Sfx = preload("res://scripts/shared/sfx.gd")
 
 const L2 := "res://assets/level2/"
-const LEVEL_RECT := Rect2(-160, 20, 1422, 320)
+const LEVEL_RECT := Rect2(-160, -120, 1960, 460)
 const SAVE_PATH := "user://rescue_rush.cfg"
 const GY := 300.0
 const KILL_Y := 372.0
 
-# Batas waktu bintang (detik)
-const PAR_3 := 300.0
-const PAR_2 := 450.0
+# Batas waktu bintang (detik), hanya berlaku jika semua korban selamat.
+const PAR_3 := 240.0   # 4:00  (3 bintang = lebih cepat, lebih sulit)
+const PAR_2 := 300.0   # 5:00  (2 bintang = lebih longgar)
 
 const RESCUE_X := -140.0   # posisi korban pertama setelah diselamatkan (di depan tenda)
 
@@ -34,7 +34,7 @@ var finished := false
 var running := true
 var elapsed := 0.0
 var shake := 0.0
-var quake_timer := 14.0
+var quake_timer := 7.0
 var stars := 0
 var results_shown := false
 
@@ -61,7 +61,7 @@ func _ready() -> void:
 	hud.set_lives(player.lives)
 	hud.set_items(player.items)
 	hud.set_stars(3)
-	hud.say("Gempa meruntuhkan sekolah! Masuk ke gedung dan cari %d korban di lorong, kelas, UKS dan lantai 2. A/D jalan, W lompat/naik tangga, E interaksi." % total, 8.0)
+	hud.say("Gempa meruntuhkan sekolah! Masuk ke gedung dan cari %d korban di lorong, kelas, UKS, kantin, lantai 2, dan lantai 3. A/D jalan, W lompat/naik tangga, E interaksi." % total, 8.0)
 
 func _tex(name: String) -> Texture2D:
 	var p := L2 + name
@@ -103,7 +103,7 @@ func _process(delta: float) -> void:
 		player.kill("Kamu jatuh ke retakan lantai!", true, true)
 	quake_timer -= delta
 	if quake_timer <= 0.0:
-		quake_timer = randf_range(13.0, 18.0)
+		quake_timer = randf_range(6.5, 9.5)
 		_aftershock()
 	if shake > 0.0:
 		shake = maxf(0.0, shake - delta)
@@ -130,22 +130,36 @@ func _wall_between(x: float, y: float) -> bool:
 	return not get_world_2d().direct_space_state.intersect_ray(q).is_empty()
 
 func _aftershock() -> void:
-	shake = 1.6
+	shake = 1.8
 	Sfx.play(self, "aftershock_alert", -6.0)
 	Sfx.play(self, "quake_big", -2.0)
 	hud.say("GEMPA SUSULAN! Hindari tanda peringatan merah!", 3.0)
 	var base := player.global_position.x
 	var fy := player.global_position.y - 60.0
 	var my_floor := _ground_y_at(base, fy)
-	var made := 0
-	for i in range(8):
-		if made >= 3:
+	var dir := -1.0 if player.facing < 0 else 1.0
+	var placed: Array[float] = []
+	# Sebagian besar batu dijatuhkan di depan arah hadap pemain dan dekat dengannya.
+	for i in range(10):
+		if placed.size() >= 4:
 			break
-		var x := base + randf_range(-110.0, 130.0)
+		var offset := 0.0
+		if i < 7:
+			offset = dir * randf_range(22.0, 118.0)
+		else:
+			offset = randf_range(-70.0, 70.0)
+		var x := base + offset
 		if absf(_ground_y_at(x, fy) - my_floor) > 6.0 or _wall_between(x, fy):
 			continue
+		var too_close := false
+		for px in placed:
+			if absf(px - x) < 18.0:
+				too_close = true
+				break
+		if too_close:
+			continue
+		placed.append(x)
 		_drop_rock(x, my_floor)
-		made += 1
 
 func _drop_rock(x: float, land_y: float) -> void:
 	var marker: Sprite2D = null
@@ -257,7 +271,7 @@ func _show_results() -> void:
 		tw.tween_interval(0.35 * i + 0.2)
 		tw.tween_property(star, "scale", Vector2(1.25, 1.25), 0.18)
 		tw.tween_property(star, "scale", Vector2.ONE, 0.12)
-	var rule := "3 bintang: selesai dalam %s   |   2 bintang: dalam %s   |   1 bintang: selesai" % [_fmt(PAR_3), _fmt(PAR_2)]
+	var rule := "3 bintang: semua selamat <= %s   |   2 bintang: semua selamat <= %s   |   1 bintang: semua selamat" % [_fmt(PAR_3), _fmt(PAR_2)]
 	_result_label(rule, Vector2(0, 372), Vector2(960, 28), 17, Color("9eb0cf"))
 	_result_label("[E / Spasi / Enter] Lanjut     [R] Main lagi     [Esc] Menu", Vector2(0, 440), Vector2(960, 32), 20, Color("f5a623"))
 

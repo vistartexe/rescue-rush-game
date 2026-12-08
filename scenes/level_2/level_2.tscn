@@ -56,6 +56,10 @@
 [ext_resource type="PackedScene" path="res://scenes/level_2/hurdle_locker.tscn" id="73_hlocker"]
 [ext_resource type="PackedScene" path="res://scenes/level_2/hurdle_shelf.tscn" id="74_hshelf"]
 [ext_resource type="PackedScene" path="res://scenes/level_2/sar_npc_l2.tscn" id="75_npc"]
+[ext_resource type="Texture2D" uid="uid://dxkqvoq26f56s" path="res://assets/level2/wall_crack.png" id="80_wall_crack"]
+[ext_resource type="Texture2D" uid="uid://i5a1uhkwu5jj" path="res://assets/level2/ground_cracked.png" id="81_ground_crack"]
+[ext_resource type="Script" uid="uid://bhi7j5toimbfl" path="res://scripts/level_2/p3k_box.gd" id="83_p3k_sc"]
+[ext_resource type="Script" uid="uid://cdnekx48bo14s" path="res://scripts/shared/interact_proxy.gd" id="84_interact"]
 
 [sub_resource type="RectangleShape2D" id="Rect_11_10x600"]
 size = Vector2(10, 600)
@@ -66,8 +70,8 @@ size = Vector2(220, 32)
 [sub_resource type="RectangleShape2D" id="Rect_14_256x14"]
 size = Vector2(256, 14)
 
-[sub_resource type="RectangleShape2D" id="Rect_16_916x14"]
-size = Vector2(916, 14)
+[sub_resource type="RectangleShape2D" id="Rect_16_1366x14"]
+size = Vector2(1366, 14)
 
 [sub_resource type="RectangleShape2D" id="Rect_17_12x64"]
 size = Vector2(12, 64)
@@ -75,8 +79,14 @@ size = Vector2(12, 64)
 [sub_resource type="RectangleShape2D" id="Rect_19_12x112"]
 size = Vector2(12, 112)
 
-[sub_resource type="RectangleShape2D" id="Rect_20_480x14"]
-size = Vector2(480, 14)
+[sub_resource type="RectangleShape2D" id="Rect_926x14"]
+size = Vector2(926, 14)
+
+[sub_resource type="RectangleShape2D" id="Rect_516x14"]
+size = Vector2(516, 14)
+
+[sub_resource type="RectangleShape2D" id="Rect_1470x14"]
+size = Vector2(1470, 14)
 
 [sub_resource type="RectangleShape2D" id="Rect_22_190x24"]
 size = Vector2(190, 24)
@@ -96,6 +106,12 @@ size = Vector2(284, 24)
 [sub_resource type="RectangleShape2D" id="Rect_49_238x24"]
 size = Vector2(238, 24)
 
+[sub_resource type="RectangleShape2D" id="Rect_1"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="Rect_200_462x24"]
+size = Vector2(462, 24)
+
 [node name="Level2" type="Node2D" unique_id=216347119]
 script = ExtResource("1_level_2")
 
@@ -112,10 +128,10 @@ color = Color(0.663, 0.765, 0.839, 1)
 
 [node name="Debu" type="ColorRect" parent="Latar" unique_id=202322864]
 z_index = -29
-offset_left = -500.0
-offset_top = -300.0
-offset_right = 1800.0
-offset_bottom = 420.0
+offset_left = -498.0
+offset_top = -285.0
+offset_right = 1802.0
+offset_bottom = 435.0
 mouse_filter = 2
 color = Color(0.78, 0.68, 0.5, 0.28)
 
@@ -152,6 +168,153 @@ position = Vector2(64, 300)
 texture = ExtResource("6_school_w")
 centered = false
 offset = Vector2(-32, -96)
+
+[node name="RetakTembokExt_0" type="Sprite2D" parent="Latar/GedungLatar" unique_id=787434957]
+z_index = -3
+position = Vector2(759.5, 185.7)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-10, -10)
+
+[node name="RetakTembokExt_1" type="Sprite2D" parent="Latar/GedungLatar" unique_id=994368301]
+z_index = -3
+position = Vector2(406.6, 190.4)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-10, -10)
+
+[node name="RetakTembokExt_2" type="Sprite2D" parent="Latar/GedungLatar" unique_id=244471993]
+z_index = -3
+position = Vector2(626.6, 197.1)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-10, -10)
+
+[node name="RetakTembokExt_3" type="Sprite2D" parent="Latar/GedungLatar" unique_id=714023910]
+z_index = -3
+position = Vector2(260.8, 193.6)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-10, -10)
+
+[node name="RetakTembokExt_4" type="Sprite2D" parent="Latar/GedungLatar" unique_id=526910556]
+z_index = -3
+position = Vector2(1220.3, 179.4)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-10, -10)
+
+[node name="RetakTembokExt_6" type="Sprite2D" parent="Latar/GedungLatar" unique_id=593041221]
+z_index = -3
+position = Vector2(133, 194.4)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-10, -10)
+
+[node name="RetakTembokExt_8" type="Sprite2D" parent="Latar/GedungLatar" unique_id=909134333]
+z_index = -3
+position = Vector2(1384.1, 180.8)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-10, -10)
+
+[node name="RetakTembokExt_9" type="Sprite2D" parent="Latar/GedungLatar" unique_id=765473185]
+z_index = -3
+position = Vector2(1058, 183.5)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-10, -10)
+
+[node name="RetakTembokExt_11" type="Sprite2D" parent="Latar/GedungLatar" unique_id=957175739]
+z_index = -3
+position = Vector2(-152, 214)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-10, -10)
+
+[node name="RetakTembokExt_12" type="Sprite2D" parent="Latar/GedungLatar" unique_id=110738734]
+z_index = -3
+position = Vector2(989.4, 182.5)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-10, -10)
+
+[node name="RetakTembokExt_14" type="Sprite2D" parent="Latar/GedungLatar" unique_id=788211182]
+z_index = -3
+position = Vector2(-32, 214)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-10, -10)
+
+[node name="RetakTembokExt_15" type="Sprite2D" parent="Latar/GedungLatar" unique_id=723300453]
+z_index = -3
+position = Vector2(500.5, 158)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-10, -10)
+
+[node name="RetakTembokExtB_0" type="Sprite2D" parent="Latar/GedungLatar" unique_id=870606703]
+z_index = -3
+position = Vector2(327.3, 289.9)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-10, -10)
+
+[node name="RetakTembokExtB_1" type="Sprite2D" parent="Latar/GedungLatar" unique_id=290028268]
+z_index = -3
+position = Vector2(1310.5, 290.3)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-10, -10)
+
+[node name="RetakTembokExtB_2" type="Sprite2D" parent="Latar/GedungLatar" unique_id=665850642]
+z_index = -3
+position = Vector2(1641.5, 300)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-10, -10)
+
+[node name="RetakTembokExtB_5" type="Sprite2D" parent="Latar/GedungLatar" unique_id=667592854]
+z_index = -3
+position = Vector2(773, 289.5)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-10, -10)
+
+[node name="RetakTembokExtB_6" type="Sprite2D" parent="Latar/GedungLatar" unique_id=150726583]
+z_index = -3
+position = Vector2(950.9, 290.9)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-10, -10)
+
+[node name="RetakTembokExtB_7" type="Sprite2D" parent="Latar/GedungLatar" unique_id=313082068]
+z_index = -3
+position = Vector2(1415.3, 299.5)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-10, -10)
+
+[node name="RetakTembokExtB_8" type="Sprite2D" parent="Latar/GedungLatar" unique_id=178200103]
+z_index = -3
+position = Vector2(-71.9, 290.3)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-10, -10)
+
+[node name="RetakTembokExtB_9" type="Sprite2D" parent="Latar/GedungLatar" unique_id=744503350]
+z_index = -3
+position = Vector2(1073.5, 288.5)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-10, -10)
+
+[node name="RetakTembokExtB_11" type="Sprite2D" parent="Latar/GedungLatar" unique_id=920486863]
+z_index = -3
+position = Vector2(51.6, 295.2)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-10, -10)
 
 [node name="Posko" type="Node2D" parent="Latar" unique_id=830015943]
 
@@ -229,7 +392,7 @@ expand_mode = 1
 stretch_mode = 1
 
 [node name="TanahKanan" type="TextureRect" parent="Struktur" unique_id=783778562]
-offset_left = 1264.0
+offset_left = 1722.0
 offset_top = 300.0
 offset_right = 1800.0
 offset_bottom = 332.0
@@ -261,11 +424,11 @@ position = Vector2(344, 174)
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Struktur/PelatLantai2/KananTangga" unique_id=565263961]
-position = Vector2(458, 7)
-shape = SubResource("Rect_16_916x14")
+position = Vector2(683, 7)
+shape = SubResource("Rect_16_1366x14")
 
 [node name="Tekstur" type="TextureRect" parent="Struktur/PelatLantai2/KananTangga" unique_id=1354269507]
-offset_right = 921.0
+offset_right = 1366.0
 offset_bottom = 14.0
 mouse_filter = 2
 texture = ExtResource("15_slab_flo")
@@ -291,7 +454,7 @@ expand_mode = 1
 stretch_mode = 1
 
 [node name="DindingKanan" type="StaticBody2D" parent="Struktur/DindingLuar" unique_id=432002802]
-position = Vector2(1253, 188)
+position = Vector2(1710, 188)
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Struktur/DindingLuar/DindingKanan" unique_id=1324772615]
@@ -325,7 +488,7 @@ expand_mode = 1
 stretch_mode = 1
 
 [node name="DindingKanan" type="StaticBody2D" parent="Struktur/LantaiAtas" unique_id=378071174]
-position = Vector2(708, 62)
+position = Vector2(1710, 62)
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Struktur/LantaiAtas/DindingKanan" unique_id=800888058]
@@ -340,19 +503,83 @@ texture = ExtResource("18_partitio")
 expand_mode = 1
 stretch_mode = 1
 
-[node name="Atap" type="StaticBody2D" parent="Struktur/LantaiAtas" unique_id=1518735746]
+[node name="Pelat3Kiri" type="StaticBody2D" parent="Struktur/LantaiAtas" unique_id=408953193]
 position = Vector2(240, 48)
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Struktur/LantaiAtas/Atap" unique_id=850249156]
-position = Vector2(240, 7)
-shape = SubResource("Rect_20_480x14")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Struktur/LantaiAtas/Pelat3Kiri" unique_id=924847613]
+position = Vector2(463, 7)
+shape = SubResource("Rect_926x14")
 
-[node name="Tekstur" type="TextureRect" parent="Struktur/LantaiAtas/Atap" unique_id=485441722]
-offset_right = 480.0
+[node name="Tekstur" type="TextureRect" parent="Struktur/LantaiAtas/Pelat3Kiri" unique_id=925136158]
+offset_right = 926.0
 offset_bottom = 14.0
 mouse_filter = 2
 texture = ExtResource("15_slab_flo")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Pelat3Kanan" type="StaticBody2D" parent="Struktur/LantaiAtas" unique_id=855904516]
+position = Vector2(1194, 48)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Struktur/LantaiAtas/Pelat3Kanan" unique_id=502171523]
+position = Vector2(258, 7)
+shape = SubResource("Rect_516x14")
+
+[node name="Tekstur" type="TextureRect" parent="Struktur/LantaiAtas/Pelat3Kanan" unique_id=549077366]
+offset_right = 516.0
+offset_bottom = 14.0
+mouse_filter = 2
+texture = ExtResource("15_slab_flo")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Partisi2_708" type="StaticBody2D" parent="Struktur/LantaiAtas" unique_id=682490783]
+position = Vector2(708, 62)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Struktur/LantaiAtas/Partisi2_708" unique_id=896380001]
+position = Vector2(6, 32)
+shape = SubResource("Rect_17_12x64")
+
+[node name="Tekstur" type="TextureRect" parent="Struktur/LantaiAtas/Partisi2_708" unique_id=395776989]
+offset_right = 12.0
+offset_bottom = 64.0
+mouse_filter = 2
+texture = ExtResource("18_partitio")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Partisi2_1010" type="StaticBody2D" parent="Struktur/LantaiAtas" unique_id=785314526]
+position = Vector2(1010, 62)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Struktur/LantaiAtas/Partisi2_1010" unique_id=780413992]
+position = Vector2(6, 32)
+shape = SubResource("Rect_17_12x64")
+
+[node name="Tekstur" type="TextureRect" parent="Struktur/LantaiAtas/Partisi2_1010" unique_id=758615688]
+offset_right = 12.0
+offset_bottom = 64.0
+mouse_filter = 2
+texture = ExtResource("18_partitio")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Partisi2_1253" type="StaticBody2D" parent="Struktur/LantaiAtas" unique_id=926413450]
+position = Vector2(1253, 62)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Struktur/LantaiAtas/Partisi2_1253" unique_id=455606641]
+position = Vector2(6, 32)
+shape = SubResource("Rect_17_12x64")
+
+[node name="Tekstur" type="TextureRect" parent="Struktur/LantaiAtas/Partisi2_1253" unique_id=834529343]
+offset_right = 12.0
+offset_bottom = 64.0
+mouse_filter = 2
+texture = ExtResource("18_partitio")
 expand_mode = 1
 stretch_mode = 1
 
@@ -415,6 +642,104 @@ position = Vector2(6, 32)
 shape = SubResource("Rect_17_12x64")
 
 [node name="Tekstur" type="TextureRect" parent="Struktur/Partisi/KelasUKS" unique_id=2140089164]
+offset_right = 12.0
+offset_bottom = 64.0
+mouse_filter = 2
+texture = ExtResource("18_partitio")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Lantai3" type="Node2D" parent="Struktur" unique_id=809180952]
+
+[node name="DindingKiri" type="StaticBody2D" parent="Struktur/Lantai3" unique_id=126393289]
+position = Vector2(240, -64)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Struktur/Lantai3/DindingKiri" unique_id=927120432]
+position = Vector2(6, 56)
+shape = SubResource("Rect_19_12x112")
+
+[node name="Tekstur" type="TextureRect" parent="Struktur/Lantai3/DindingKiri" unique_id=357951374]
+offset_right = 12.0
+offset_bottom = 112.0
+mouse_filter = 2
+texture = ExtResource("18_partitio")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="DindingKanan" type="StaticBody2D" parent="Struktur/Lantai3" unique_id=898801189]
+position = Vector2(1710, -64)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Struktur/Lantai3/DindingKanan" unique_id=306952801]
+position = Vector2(6, 56)
+shape = SubResource("Rect_19_12x112")
+
+[node name="Tekstur" type="TextureRect" parent="Struktur/Lantai3/DindingKanan" unique_id=887809858]
+offset_right = 12.0
+offset_bottom = 112.0
+mouse_filter = 2
+texture = ExtResource("18_partitio")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Atap" type="StaticBody2D" parent="Struktur/Lantai3" unique_id=305917887]
+position = Vector2(240, -78)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Struktur/Lantai3/Atap" unique_id=347090015]
+position = Vector2(735, 7)
+shape = SubResource("Rect_1470x14")
+
+[node name="Tekstur" type="TextureRect" parent="Struktur/Lantai3/Atap" unique_id=365861400]
+offset_right = 1470.0
+offset_bottom = 14.0
+mouse_filter = 2
+texture = ExtResource("15_slab_flo")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Partisi3_560" type="StaticBody2D" parent="Struktur/Lantai3" unique_id=269742163]
+position = Vector2(560, -64)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Struktur/Lantai3/Partisi3_560" unique_id=382657744]
+position = Vector2(6, 32)
+shape = SubResource("Rect_17_12x64")
+
+[node name="Tekstur" type="TextureRect" parent="Struktur/Lantai3/Partisi3_560" unique_id=295399373]
+offset_right = 12.0
+offset_bottom = 64.0
+mouse_filter = 2
+texture = ExtResource("18_partitio")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Partisi3_1010" type="StaticBody2D" parent="Struktur/Lantai3" unique_id=889406405]
+position = Vector2(1010, -64)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Struktur/Lantai3/Partisi3_1010" unique_id=560985050]
+position = Vector2(6, 32)
+shape = SubResource("Rect_17_12x64")
+
+[node name="Tekstur" type="TextureRect" parent="Struktur/Lantai3/Partisi3_1010" unique_id=858493744]
+offset_right = 12.0
+offset_bottom = 64.0
+mouse_filter = 2
+texture = ExtResource("18_partitio")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Partisi3_1253" type="StaticBody2D" parent="Struktur/Lantai3" unique_id=774375143]
+position = Vector2(1253, -64)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Struktur/Lantai3/Partisi3_1253" unique_id=147227954]
+position = Vector2(6, 32)
+shape = SubResource("Rect_17_12x64")
+
+[node name="Tekstur" type="TextureRect" parent="Struktur/Lantai3/Partisi3_1253" unique_id=395667192]
 offset_right = 12.0
 offset_bottom = 64.0
 mouse_filter = 2
@@ -505,6 +830,27 @@ position = Vector2(150, 212)
 texture = ExtResource("30_lamp_han")
 centered = false
 offset = Vector2(-6, -24)
+
+[node name="RetakDinding_Lobi_0" type="Sprite2D" parent="Ruangan/Lobi/Dekorasi" unique_id=871154818]
+z_index = -4
+position = Vector2(218.5, 181.4)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakDinding_Lobi_1" type="Sprite2D" parent="Ruangan/Lobi/Dekorasi" unique_id=848802234]
+z_index = -4
+position = Vector2(183.7, 274.4)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakDinding_Lobi_2" type="Sprite2D" parent="Ruangan/Lobi/Dekorasi" unique_id=277584352]
+z_index = -4
+position = Vector2(77, 197)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
 
 [node name="Lorong1" type="Node2D" parent="Ruangan" unique_id=874818180]
 
@@ -655,6 +1001,34 @@ texture = ExtResource("30_lamp_han")
 centered = false
 offset = Vector2(-6, -24)
 
+[node name="RetakDinding_Lorong1_0" type="Sprite2D" parent="Ruangan/Lorong1/Dekorasi" unique_id=223384167]
+z_index = -4
+position = Vector2(362, 167)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakDinding_Lorong1_3" type="Sprite2D" parent="Ruangan/Lorong1/Dekorasi" unique_id=155131591]
+z_index = -4
+position = Vector2(528.9, 181)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakLantai_Lorong1_0" type="Sprite2D" parent="Ruangan/Lorong1/Dekorasi" unique_id=924631462]
+z_index = -4
+position = Vector2(490.4, 279.5)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakLantai_Lorong1_3" type="Sprite2D" parent="Ruangan/Lorong1/Dekorasi" unique_id=524818681]
+z_index = -4
+position = Vector2(285.5, 291.5)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-8, -8)
+
 [node name="Kelas1A" type="Node2D" parent="Ruangan" unique_id=1080524108]
 
 [node name="Dinding" type="TextureRect" parent="Ruangan/Kelas1A" unique_id=1343219042]
@@ -751,6 +1125,20 @@ texture = ExtResource("30_lamp_han")
 centered = false
 offset = Vector2(-6, -24)
 
+[node name="RetakDinding_Kelas1A_1" type="Sprite2D" parent="Ruangan/Kelas1A/Dekorasi" unique_id=780413588]
+z_index = -4
+position = Vector2(710, 182)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakLantai_Kelas1A_1" type="Sprite2D" parent="Ruangan/Kelas1A/Dekorasi" unique_id=684557751]
+z_index = -4
+position = Vector2(892.5, 282.8)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-8, -8)
+
 [node name="UKS" type="Node2D" parent="Ruangan" unique_id=82948087]
 
 [node name="Dinding" type="TextureRect" parent="Ruangan/UKS" unique_id=143908333]
@@ -798,12 +1186,43 @@ texture = ExtResource("50_bed_uks")
 centered = false
 offset = Vector2(-24, -20)
 
-[node name="LemariP3K" type="Sprite2D" parent="Ruangan/UKS/Dekorasi" unique_id=1818690377]
-z_index = -5
+[node name="LemariP3K" type="Node2D" parent="Ruangan/UKS/Dekorasi" unique_id=1818690377]
+z_index = 2
 position = Vector2(1215, 300)
+script = ExtResource("83_p3k_sc")
+
+[node name="Sprite2D" type="Sprite2D" parent="Ruangan/UKS/Dekorasi/LemariP3K" unique_id=404656220]
+z_index = -5
 texture = ExtResource("51_first_ai")
 centered = false
 offset = Vector2(-12, -34)
+
+[node name="Interact" type="Area2D" parent="Ruangan/UKS/Dekorasi/LemariP3K" unique_id=480697592]
+position = Vector2(0, -6)
+script = ExtResource("84_interact")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ruangan/UKS/Dekorasi/LemariP3K/Interact" unique_id=407130548]
+position = Vector2(0, -10)
+shape = SubResource("Rect_1")
+
+[node name="LemariP3K2" type="Node2D" parent="Ruangan/UKS/Dekorasi" unique_id=1544564825]
+z_index = 2
+position = Vector2(1224, 47)
+script = ExtResource("83_p3k_sc")
+
+[node name="Sprite2D" type="Sprite2D" parent="Ruangan/UKS/Dekorasi/LemariP3K2" unique_id=646164496]
+z_index = -5
+texture = ExtResource("51_first_ai")
+centered = false
+offset = Vector2(-12, -34)
+
+[node name="Interact" type="Area2D" parent="Ruangan/UKS/Dekorasi/LemariP3K2" unique_id=884996720]
+position = Vector2(0, -6)
+script = ExtResource("84_interact")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ruangan/UKS/Dekorasi/LemariP3K2/Interact" unique_id=220246137]
+position = Vector2(0, -10)
+shape = SubResource("Rect_1")
 
 [node name="Jendela" type="Sprite2D" parent="Ruangan/UKS/Dekorasi" unique_id=943112774]
 z_index = -5
@@ -814,7 +1233,7 @@ offset = Vector2(-24, -48)
 
 [node name="PapanPutih" type="Sprite2D" parent="Ruangan/UKS/Dekorasi" unique_id=1749457605]
 z_index = -5
-position = Vector2(1172, 270)
+position = Vector2(1253, 299)
 texture = ExtResource("52_whiteboa")
 centered = false
 offset = Vector2(-18, -37)
@@ -832,6 +1251,207 @@ position = Vector2(1150, 212)
 texture = ExtResource("30_lamp_han")
 centered = false
 offset = Vector2(-6, -24)
+
+[node name="RetakDinding_UKS_0" type="Sprite2D" parent="Ruangan/UKS/Dekorasi" unique_id=859106277]
+z_index = -4
+position = Vector2(1182.6, 192.3)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakLantai_UKS_0" type="Sprite2D" parent="Ruangan/UKS/Dekorasi" unique_id=124743800]
+z_index = -4
+position = Vector2(1161, 281.1)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="Kantin" type="Node2D" parent="Ruangan" unique_id=1197434319]
+
+[node name="Dinding" type="TextureRect" parent="Ruangan/Kantin" unique_id=458970319]
+z_index = -6
+offset_left = 1253.0
+offset_top = 188.0
+offset_right = 1710.0
+offset_bottom = 300.0
+mouse_filter = 2
+texture = ExtResource("48_wall_min")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Lantai" type="Node2D" parent="Ruangan/Kantin" unique_id=1545467300]
+
+[node name="Segmen_1248" type="StaticBody2D" parent="Ruangan/Kantin/Lantai" unique_id=167616513]
+position = Vector2(1248, 300)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ruangan/Kantin/Lantai/Segmen_1248" unique_id=1250408300]
+position = Vector2(231, 12)
+shape = SubResource("Rect_200_462x24")
+
+[node name="Tekstur" type="TextureRect" parent="Ruangan/Kantin/Lantai/Segmen_1248" unique_id=1897340563]
+offset_right = 462.0
+offset_bottom = 24.0
+mouse_filter = 2
+texture = ExtResource("41_floor_wo")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Dekorasi" type="Node2D" parent="Ruangan/Kantin" unique_id=1550134758]
+
+[node name="MesinMinumanMerah" type="Sprite2D" parent="Ruangan/Kantin/Dekorasi" unique_id=883297813]
+z_index = -5
+position = Vector2(1290, 300)
+texture = ExtResource("24_vending_")
+centered = false
+offset = Vector2(-12, -40)
+
+[node name="MesinMinumanBiru" type="Sprite2D" parent="Ruangan/Kantin/Dekorasi" unique_id=779480686]
+z_index = -5
+position = Vector2(1322, 300)
+texture = ExtResource("35_vending_")
+centered = false
+offset = Vector2(-12, -40)
+
+[node name="MejaKantin1" type="Sprite2D" parent="Ruangan/Kantin/Dekorasi" unique_id=351689207]
+z_index = -5
+position = Vector2(1440, 300)
+texture = ExtResource("44_desk")
+centered = false
+offset = Vector2(-32, -19)
+
+[node name="KursiKantin1" type="Sprite2D" parent="Ruangan/Kantin/Dekorasi" unique_id=1425090612]
+z_index = -5
+position = Vector2(1440, 298)
+texture = ExtResource("45_chair_fr")
+centered = false
+offset = Vector2(-7, -24)
+
+[node name="MejaKantin2" type="Sprite2D" parent="Ruangan/Kantin/Dekorasi" unique_id=1062222405]
+z_index = -5
+position = Vector2(1580, 300)
+texture = ExtResource("44_desk")
+centered = false
+offset = Vector2(-32, -19)
+
+[node name="KursiKantin2" type="Sprite2D" parent="Ruangan/Kantin/Dekorasi" unique_id=602363198]
+z_index = -5
+position = Vector2(1580, 298)
+texture = ExtResource("45_chair_fr")
+centered = false
+offset = Vector2(-7, -24)
+
+[node name="MejaRusak" type="Sprite2D" parent="Ruangan/Kantin/Dekorasi" unique_id=1390442023]
+z_index = -5
+position = Vector2(1660, 300)
+texture = ExtResource("46_desk_bro")
+centered = false
+offset = Vector2(-16, -19)
+
+[node name="Jendela1" type="Sprite2D" parent="Ruangan/Kantin/Dekorasi" unique_id=1212673935]
+z_index = -5
+position = Vector2(1480, 276)
+texture = ExtResource("36_window")
+centered = false
+offset = Vector2(-24, -48)
+
+[node name="Jendela2" type="Sprite2D" parent="Ruangan/Kantin/Dekorasi" unique_id=1233430497]
+z_index = -5
+position = Vector2(1620, 276)
+texture = ExtResource("36_window")
+centered = false
+offset = Vector2(-24, -48)
+
+[node name="PetaDinding" type="Sprite2D" parent="Ruangan/Kantin/Dekorasi" unique_id=1387393992]
+z_index = -5
+position = Vector2(1370, 252)
+texture = ExtResource("37_poster_m")
+centered = false
+offset = Vector2(-16, -32)
+
+[node name="PemadamApi" type="Sprite2D" parent="Ruangan/Kantin/Dekorasi" unique_id=1950466603]
+z_index = -5
+position = Vector2(1700, 268)
+texture = ExtResource("27_extingui")
+centered = false
+offset = Vector2(-5.5, -14)
+
+[node name="LampuGantung1" type="Sprite2D" parent="Ruangan/Kantin/Dekorasi" unique_id=1484409370]
+z_index = -4
+position = Vector2(1370, 212)
+texture = ExtResource("30_lamp_han")
+centered = false
+offset = Vector2(-6, -24)
+
+[node name="LampuGantung2" type="Sprite2D" parent="Ruangan/Kantin/Dekorasi" unique_id=1506730581]
+z_index = -4
+position = Vector2(1600, 212)
+texture = ExtResource("30_lamp_han")
+centered = false
+offset = Vector2(-6, -24)
+
+[node name="RetakDinding_Kantin_0" type="Sprite2D" parent="Ruangan/Kantin/Dekorasi" unique_id=987371784]
+z_index = -4
+position = Vector2(1641.7, 183.2)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakDinding_Kantin_2" type="Sprite2D" parent="Ruangan/Kantin/Dekorasi" unique_id=395001218]
+z_index = -4
+position = Vector2(1676.6, 192.9)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakDinding_Kantin_3" type="Sprite2D" parent="Ruangan/Kantin/Dekorasi" unique_id=387585164]
+z_index = -4
+position = Vector2(1318.7, 192.5)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakDinding_Kantin_5" type="Sprite2D" parent="Ruangan/Kantin/Dekorasi" unique_id=574944105]
+z_index = -4
+position = Vector2(1610, 284.7)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakLantai_Kantin_0" type="Sprite2D" parent="Ruangan/Kantin/Dekorasi" unique_id=105153329]
+z_index = -4
+position = Vector2(1666.3, 289.4)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakLantai_Kantin_1" type="Sprite2D" parent="Ruangan/Kantin/Dekorasi" unique_id=950965638]
+z_index = -4
+position = Vector2(1553, 292.2)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakLantai_Kantin_2" type="Sprite2D" parent="Ruangan/Kantin/Dekorasi" unique_id=474401946]
+z_index = -4
+position = Vector2(1414.5, 293.4)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakLantai_Kantin_3" type="Sprite2D" parent="Ruangan/Kantin/Dekorasi" unique_id=104724713]
+z_index = -4
+position = Vector2(1380.1, 280.1)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakLantai_Kantin_4" type="Sprite2D" parent="Ruangan/Kantin/Dekorasi" unique_id=246150280]
+z_index = -4
+position = Vector2(1595.1, 290.1)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-8, -8)
 
 [node name="Lorong2" type="Node2D" parent="Ruangan" unique_id=1852679129]
 
@@ -913,6 +1533,48 @@ texture = ExtResource("30_lamp_han")
 centered = false
 offset = Vector2(-6, -24)
 
+[node name="RetakDinding_Lorong2_0" type="Sprite2D" parent="Ruangan/Lorong2/Dekorasi" unique_id=736173774]
+z_index = -4
+position = Vector2(247, 37)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakDinding_Lorong2_1" type="Sprite2D" parent="Ruangan/Lorong2/Dekorasi" unique_id=687880325]
+z_index = -4
+position = Vector2(272, 59)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakDinding_Lorong2_2" type="Sprite2D" parent="Ruangan/Lorong2/Dekorasi" unique_id=511573299]
+z_index = -4
+position = Vector2(540, 43)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakDinding_Lorong2_3" type="Sprite2D" parent="Ruangan/Lorong2/Dekorasi" unique_id=526758138]
+z_index = -4
+position = Vector2(452, 58)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakLantai_Lorong2_0" type="Sprite2D" parent="Ruangan/Lorong2/Dekorasi" unique_id=587136944]
+z_index = -4
+position = Vector2(290.8, 166.9)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakLantai_Lorong2_2" type="Sprite2D" parent="Ruangan/Lorong2/Dekorasi" unique_id=112976274]
+z_index = -4
+position = Vector2(463.6, 162.8)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-8, -8)
+
 [node name="Perpustakaan" type="Node2D" parent="Ruangan" unique_id=758971714]
 
 [node name="Dinding" type="TextureRect" parent="Ruangan/Perpustakaan" unique_id=1913535746]
@@ -953,7 +1615,7 @@ offset = Vector2(-23.5, -32)
 
 [node name="Jendela" type="Sprite2D" parent="Ruangan/Perpustakaan/Dekorasi" unique_id=230208949]
 z_index = -5
-position = Vector2(690, 150)
+position = Vector2(677, 150)
 texture = ExtResource("36_window")
 centered = false
 offset = Vector2(-24, -48)
@@ -972,21 +1634,936 @@ texture = ExtResource("30_lamp_han")
 centered = false
 offset = Vector2(-6, -24)
 
+[node name="RetakDinding_Perpustakaan_0" type="Sprite2D" parent="Ruangan/Perpustakaan/Dekorasi" unique_id=883232454]
+z_index = -4
+position = Vector2(583, 28)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakDinding_Perpustakaan_1" type="Sprite2D" parent="Ruangan/Perpustakaan/Dekorasi" unique_id=308025916]
+z_index = -4
+position = Vector2(641, 39)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakDinding_Perpustakaan_2" type="Sprite2D" parent="Ruangan/Perpustakaan/Dekorasi" unique_id=999587817]
+z_index = -4
+position = Vector2(691, 62)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakLantai_Perpustakaan_0" type="Sprite2D" parent="Ruangan/Perpustakaan/Dekorasi" unique_id=837927054]
+z_index = -4
+position = Vector2(674, 155.2)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakLantai_Perpustakaan_1" type="Sprite2D" parent="Ruangan/Perpustakaan/Dekorasi" unique_id=609385741]
+z_index = -4
+position = Vector2(593.7, 166.9)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="Kelas2A" type="Node2D" parent="Ruangan" unique_id=706637922]
+
+[node name="Dinding" type="TextureRect" parent="Ruangan/Kelas2A" unique_id=524603589]
+z_index = -6
+offset_left = 720.0
+offset_top = 62.0
+offset_right = 1010.0
+offset_bottom = 174.0
+mouse_filter = 2
+texture = ExtResource("39_wall_kel")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Dekorasi" type="Node2D" parent="Ruangan/Kelas2A" unique_id=569052433]
+
+[node name="PapanTulis" type="Sprite2D" parent="Ruangan/Kelas2A/Dekorasi" unique_id=988653360]
+z_index = -5
+position = Vector2(790, 142)
+texture = ExtResource("42_blackboa")
+centered = false
+offset = Vector2(-48, -48)
+
+[node name="MejaGuru" type="Sprite2D" parent="Ruangan/Kelas2A/Dekorasi" unique_id=369450165]
+z_index = -5
+position = Vector2(850, 174)
+texture = ExtResource("43_teacher_")
+centered = false
+offset = Vector2(-32, -25)
+
+[node name="Jendela1" type="Sprite2D" parent="Ruangan/Kelas2A/Dekorasi" unique_id=542497270]
+z_index = -5
+position = Vector2(880, 150)
+texture = ExtResource("36_window")
+centered = false
+offset = Vector2(-24, -48)
+
+[node name="Jendela2" type="Sprite2D" parent="Ruangan/Kelas2A/Dekorasi" unique_id=389944198]
+z_index = -5
+position = Vector2(950, 150)
+texture = ExtResource("36_window")
+centered = false
+offset = Vector2(-24, -48)
+
+[node name="MejaMurid1" type="Sprite2D" parent="Ruangan/Kelas2A/Dekorasi" unique_id=356170847]
+z_index = -5
+position = Vector2(900, 174)
+texture = ExtResource("44_desk")
+centered = false
+offset = Vector2(-32, -19)
+
+[node name="KursiMurid1" type="Sprite2D" parent="Ruangan/Kelas2A/Dekorasi" unique_id=553159030]
+z_index = -5
+position = Vector2(900, 172)
+texture = ExtResource("45_chair_fr")
+centered = false
+offset = Vector2(-7, -24)
+
+[node name="MejaRusak" type="Sprite2D" parent="Ruangan/Kelas2A/Dekorasi" unique_id=970415183]
+z_index = -5
+position = Vector2(960, 174)
+texture = ExtResource("46_desk_bro")
+centered = false
+offset = Vector2(-16, -19)
+
+[node name="RakBuku" type="Sprite2D" parent="Ruangan/Kelas2A/Dekorasi" unique_id=771263594]
+z_index = -5
+position = Vector2(1000, 174)
+texture = ExtResource("47_bookshel")
+centered = false
+offset = Vector2(-16, -47)
+
+[node name="LampuGantung" type="Sprite2D" parent="Ruangan/Kelas2A/Dekorasi" unique_id=261954505]
+z_index = -4
+position = Vector2(860, 86)
+texture = ExtResource("30_lamp_han")
+centered = false
+offset = Vector2(-6, -24)
+
+[node name="RetakDinding_Kelas2A_0" type="Sprite2D" parent="Ruangan/Kelas2A/Dekorasi" unique_id=954535410]
+z_index = -4
+position = Vector2(901.2, 49.4)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakDinding_Kelas2A_2" type="Sprite2D" parent="Ruangan/Kelas2A/Dekorasi" unique_id=578687640]
+z_index = -4
+position = Vector2(718, 48)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakDinding_Kelas2A_3" type="Sprite2D" parent="Ruangan/Kelas2A/Dekorasi" unique_id=690410039]
+z_index = -4
+position = Vector2(830, 60)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakLantai_Kelas2A_0" type="Sprite2D" parent="Ruangan/Kelas2A/Dekorasi" unique_id=271233275]
+z_index = -4
+position = Vector2(781, 160.1)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakLantai_Kelas2A_1" type="Sprite2D" parent="Ruangan/Kelas2A/Dekorasi" unique_id=243197164]
+z_index = -4
+position = Vector2(911.5, 158.3)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakLantai_Kelas2A_2" type="Sprite2D" parent="Ruangan/Kelas2A/Dekorasi" unique_id=115810459]
+z_index = -4
+position = Vector2(741.5, 153.7)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="Lab2B" type="Node2D" parent="Ruangan" unique_id=578280431]
+
+[node name="Dinding" type="TextureRect" parent="Ruangan/Lab2B" unique_id=910312564]
+z_index = -6
+offset_left = 1022.0
+offset_top = 62.0
+offset_right = 1253.0
+offset_bottom = 174.0
+mouse_filter = 2
+texture = ExtResource("48_wall_min")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Dekorasi" type="Node2D" parent="Ruangan/Lab2B" unique_id=718691947]
+
+[node name="MejaRusak" type="Sprite2D" parent="Ruangan/Lab2B/Dekorasi" unique_id=733218338]
+z_index = -5
+position = Vector2(1080, 174)
+texture = ExtResource("46_desk_bro")
+centered = false
+offset = Vector2(-16, -19)
+
+[node name="Jendela1" type="Sprite2D" parent="Ruangan/Lab2B/Dekorasi" unique_id=219900988]
+z_index = -5
+position = Vector2(1166, 150)
+texture = ExtResource("36_window")
+centered = false
+offset = Vector2(-24, -48)
+
+[node name="Jendela2" type="Sprite2D" parent="Ruangan/Lab2B/Dekorasi" unique_id=208012518]
+z_index = -5
+position = Vector2(1226, 150)
+texture = ExtResource("36_window")
+centered = false
+offset = Vector2(-24, -48)
+
+[node name="RakBuku" type="Sprite2D" parent="Ruangan/Lab2B/Dekorasi" unique_id=326618733]
+z_index = -5
+position = Vector2(1190, 174)
+texture = ExtResource("47_bookshel")
+centered = false
+offset = Vector2(-16, -47)
+
+[node name="LampuGantung" type="Sprite2D" parent="Ruangan/Lab2B/Dekorasi" unique_id=430476735]
+z_index = -4
+position = Vector2(1140, 86)
+texture = ExtResource("30_lamp_han")
+centered = false
+offset = Vector2(-6, -24)
+
+[node name="RetakDinding_Lab2B_0" type="Sprite2D" parent="Ruangan/Lab2B/Dekorasi" unique_id=373926483]
+z_index = -4
+position = Vector2(991.9, 59.6)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakDinding_Lab2B_1" type="Sprite2D" parent="Ruangan/Lab2B/Dekorasi" unique_id=500719100]
+z_index = -4
+position = Vector2(1227.1, 46.4)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakDinding_Lab2B_2" type="Sprite2D" parent="Ruangan/Lab2B/Dekorasi" unique_id=779819478]
+z_index = -4
+position = Vector2(1068, 47)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakLantai_Lab2B_0" type="Sprite2D" parent="Ruangan/Lab2B/Dekorasi" unique_id=235578119]
+z_index = -4
+position = Vector2(1084.8, 165)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakLantai_Lab2B_1" type="Sprite2D" parent="Ruangan/Lab2B/Dekorasi" unique_id=351719327]
+z_index = -4
+position = Vector2(1050.2, 161.8)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="Aula2" type="Node2D" parent="Ruangan" unique_id=139084443]
+
+[node name="Dinding" type="TextureRect" parent="Ruangan/Aula2" unique_id=162599969]
+z_index = -6
+offset_left = 1265.0
+offset_top = 62.0
+offset_right = 1710.0
+offset_bottom = 174.0
+mouse_filter = 2
+texture = ExtResource("39_wall_kel")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Dekorasi" type="Node2D" parent="Ruangan/Aula2" unique_id=719867642]
+
+[node name="PapanTulis" type="Sprite2D" parent="Ruangan/Aula2/Dekorasi" unique_id=285781912]
+z_index = -5
+position = Vector2(1350, 142)
+texture = ExtResource("42_blackboa")
+centered = false
+offset = Vector2(-48, -48)
+
+[node name="RakBuku" type="Sprite2D" parent="Ruangan/Aula2/Dekorasi" unique_id=953339565]
+z_index = -5
+position = Vector2(1300, 174)
+texture = ExtResource("47_bookshel")
+centered = false
+offset = Vector2(-16, -47)
+
+[node name="MejaKantin1" type="Sprite2D" parent="Ruangan/Aula2/Dekorasi" unique_id=108428336]
+z_index = -5
+position = Vector2(1430, 174)
+texture = ExtResource("44_desk")
+centered = false
+offset = Vector2(-32, -19)
+
+[node name="KursiKantin1" type="Sprite2D" parent="Ruangan/Aula2/Dekorasi" unique_id=639243992]
+z_index = -5
+position = Vector2(1430, 172)
+texture = ExtResource("45_chair_fr")
+centered = false
+offset = Vector2(-7, -24)
+
+[node name="MejaKantin2" type="Sprite2D" parent="Ruangan/Aula2/Dekorasi" unique_id=214152161]
+z_index = -5
+position = Vector2(1560, 174)
+texture = ExtResource("44_desk")
+centered = false
+offset = Vector2(-32, -19)
+
+[node name="KursiKantin2" type="Sprite2D" parent="Ruangan/Aula2/Dekorasi" unique_id=730565741]
+z_index = -5
+position = Vector2(1560, 172)
+texture = ExtResource("45_chair_fr")
+centered = false
+offset = Vector2(-7, -24)
+
+[node name="MejaKantin3" type="Sprite2D" parent="Ruangan/Aula2/Dekorasi" unique_id=864157565]
+z_index = -5
+position = Vector2(1660, 174)
+texture = ExtResource("44_desk")
+centered = false
+offset = Vector2(-32, -19)
+
+[node name="KursiKantin3" type="Sprite2D" parent="Ruangan/Aula2/Dekorasi" unique_id=302436926]
+z_index = -5
+position = Vector2(1660, 172)
+texture = ExtResource("45_chair_fr")
+centered = false
+offset = Vector2(-7, -24)
+
+[node name="Jendela1" type="Sprite2D" parent="Ruangan/Aula2/Dekorasi" unique_id=681587238]
+z_index = -5
+position = Vector2(1480, 150)
+texture = ExtResource("36_window")
+centered = false
+offset = Vector2(-24, -48)
+
+[node name="Jendela2" type="Sprite2D" parent="Ruangan/Aula2/Dekorasi" unique_id=465698123]
+z_index = -5
+position = Vector2(1620, 150)
+texture = ExtResource("36_window")
+centered = false
+offset = Vector2(-24, -48)
+
+[node name="PemadamApi" type="Sprite2D" parent="Ruangan/Aula2/Dekorasi" unique_id=644925978]
+z_index = -5
+position = Vector2(1690, 142)
+texture = ExtResource("27_extingui")
+centered = false
+offset = Vector2(-5.5, -14)
+
+[node name="LampuGantung1" type="Sprite2D" parent="Ruangan/Aula2/Dekorasi" unique_id=303596754]
+z_index = -4
+position = Vector2(1370, 86)
+texture = ExtResource("30_lamp_han")
+centered = false
+offset = Vector2(-6, -24)
+
+[node name="LampuGantung2" type="Sprite2D" parent="Ruangan/Aula2/Dekorasi" unique_id=496948721]
+z_index = -4
+position = Vector2(1600, 86)
+texture = ExtResource("30_lamp_han")
+centered = false
+offset = Vector2(-6, -24)
+
+[node name="RetakDinding_Aula2_0" type="Sprite2D" parent="Ruangan/Aula2/Dekorasi" unique_id=278652084]
+z_index = -4
+position = Vector2(1430.8, 55.199997)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakDinding_Aula2_1" type="Sprite2D" parent="Ruangan/Aula2/Dekorasi" unique_id=153531761]
+z_index = -4
+position = Vector2(1655.8, 68.4)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakDinding_Aula2_2" type="Sprite2D" parent="Ruangan/Aula2/Dekorasi" unique_id=739118980]
+z_index = -4
+position = Vector2(1496.8, 46.699997)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakDinding_Aula2_3" type="Sprite2D" parent="Ruangan/Aula2/Dekorasi" unique_id=749366110]
+z_index = -4
+position = Vector2(1258, 57)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakDinding_Aula2_4" type="Sprite2D" parent="Ruangan/Aula2/Dekorasi" unique_id=430750821]
+z_index = -4
+position = Vector2(1567.4, 71.1)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakDinding_Aula2_5" type="Sprite2D" parent="Ruangan/Aula2/Dekorasi" unique_id=714034765]
+z_index = -4
+position = Vector2(1683.8, 51.199997)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakLantai_Aula2_0" type="Sprite2D" parent="Ruangan/Aula2/Dekorasi" unique_id=562257393]
+z_index = -4
+position = Vector2(1597.3, 166)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakLantai_Aula2_1" type="Sprite2D" parent="Ruangan/Aula2/Dekorasi" unique_id=718110957]
+z_index = -4
+position = Vector2(1670, 159.2)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakLantai_Aula2_2" type="Sprite2D" parent="Ruangan/Aula2/Dekorasi" unique_id=265050019]
+z_index = -4
+position = Vector2(1388.2, 157.7)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakLantai_Aula2_3" type="Sprite2D" parent="Ruangan/Aula2/Dekorasi" unique_id=579507050]
+z_index = -4
+position = Vector2(1633.7, 160.6)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RuangGuru3" type="Node2D" parent="Ruangan" unique_id=725035533]
+
+[node name="Dinding" type="TextureRect" parent="Ruangan/RuangGuru3" unique_id=187901107]
+z_index = -6
+offset_left = 252.0
+offset_top = -64.0
+offset_right = 560.0
+offset_bottom = 48.0
+mouse_filter = 2
+texture = ExtResource("21_wall_lor")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Dekorasi" type="Node2D" parent="Ruangan/RuangGuru3" unique_id=408082429]
+
+[node name="PapanPutih" type="Sprite2D" parent="Ruangan/RuangGuru3/Dekorasi" unique_id=907151445]
+z_index = -5
+position = Vector2(346, 47)
+texture = ExtResource("52_whiteboa")
+centered = false
+offset = Vector2(-18, -37)
+
+[node name="MejaGuru" type="Sprite2D" parent="Ruangan/RuangGuru3/Dekorasi" unique_id=681674350]
+z_index = -5
+position = Vector2(400, 48)
+texture = ExtResource("43_teacher_")
+centered = false
+offset = Vector2(-32, -25)
+
+[node name="Jendela1" type="Sprite2D" parent="Ruangan/RuangGuru3/Dekorasi" unique_id=521251500]
+z_index = -5
+position = Vector2(300, 24)
+texture = ExtResource("36_window")
+centered = false
+offset = Vector2(-24, -48)
+
+[node name="Jendela2" type="Sprite2D" parent="Ruangan/RuangGuru3/Dekorasi" unique_id=850513853]
+z_index = -5
+position = Vector2(450, 24)
+texture = ExtResource("36_window")
+centered = false
+offset = Vector2(-24, -48)
+
+[node name="RakBuku" type="Sprite2D" parent="Ruangan/RuangGuru3/Dekorasi" unique_id=239580476]
+z_index = -5
+position = Vector2(500, 48)
+texture = ExtResource("47_bookshel")
+centered = false
+offset = Vector2(-16, -47)
+
+[node name="MejaRusak" type="Sprite2D" parent="Ruangan/RuangGuru3/Dekorasi" unique_id=863495266]
+z_index = -5
+position = Vector2(540, 48)
+texture = ExtResource("46_desk_bro")
+centered = false
+offset = Vector2(-16, -19)
+
+[node name="LampuGantung" type="Sprite2D" parent="Ruangan/RuangGuru3/Dekorasi" unique_id=280038064]
+z_index = -4
+position = Vector2(400, -40)
+texture = ExtResource("30_lamp_han")
+centered = false
+offset = Vector2(-6, -24)
+
+[node name="RetakDinding_RuangGuru3_0" type="Sprite2D" parent="Ruangan/RuangGuru3/Dekorasi" unique_id=467350047]
+z_index = -4
+position = Vector2(332, -70)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakDinding_RuangGuru3_1" type="Sprite2D" parent="Ruangan/RuangGuru3/Dekorasi" unique_id=685423482]
+z_index = -4
+position = Vector2(245, -59)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakDinding_RuangGuru3_2" type="Sprite2D" parent="Ruangan/RuangGuru3/Dekorasi" unique_id=460093443]
+z_index = -4
+position = Vector2(510, -56)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakDinding_RuangGuru3_3" type="Sprite2D" parent="Ruangan/RuangGuru3/Dekorasi" unique_id=466751222]
+z_index = -4
+position = Vector2(307, 33.000004)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakLantai_RuangGuru3_0" type="Sprite2D" parent="Ruangan/RuangGuru3/Dekorasi" unique_id=873165597]
+z_index = -4
+position = Vector2(402.6, 40.2)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakLantai_RuangGuru3_1" type="Sprite2D" parent="Ruangan/RuangGuru3/Dekorasi" unique_id=308539119]
+z_index = -4
+position = Vector2(495.7, 31.6)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakLantai_RuangGuru3_2" type="Sprite2D" parent="Ruangan/RuangGuru3/Dekorasi" unique_id=151478085]
+z_index = -4
+position = Vector2(429.6, 29.7)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="Kelas3A" type="Node2D" parent="Ruangan" unique_id=737373218]
+
+[node name="Dinding" type="TextureRect" parent="Ruangan/Kelas3A" unique_id=632807612]
+z_index = -6
+offset_left = 572.0
+offset_top = -64.0
+offset_right = 1010.0
+offset_bottom = 48.0
+mouse_filter = 2
+texture = ExtResource("39_wall_kel")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Dekorasi" type="Node2D" parent="Ruangan/Kelas3A" unique_id=399831308]
+
+[node name="PapanTulis" type="Sprite2D" parent="Ruangan/Kelas3A/Dekorasi" unique_id=778374654]
+z_index = -5
+position = Vector2(650, 16)
+texture = ExtResource("42_blackboa")
+centered = false
+offset = Vector2(-48, -48)
+
+[node name="MejaGuru" type="Sprite2D" parent="Ruangan/Kelas3A/Dekorasi" unique_id=944917812]
+z_index = -5
+position = Vector2(710, 48)
+texture = ExtResource("43_teacher_")
+centered = false
+offset = Vector2(-32, -25)
+
+[node name="Jendela1" type="Sprite2D" parent="Ruangan/Kelas3A/Dekorasi" unique_id=900300308]
+z_index = -5
+position = Vector2(760, 24)
+texture = ExtResource("36_window")
+centered = false
+offset = Vector2(-24, -48)
+
+[node name="Jendela2" type="Sprite2D" parent="Ruangan/Kelas3A/Dekorasi" unique_id=216958346]
+z_index = -5
+position = Vector2(880, 24)
+texture = ExtResource("36_window")
+centered = false
+offset = Vector2(-24, -48)
+
+[node name="MejaMurid1" type="Sprite2D" parent="Ruangan/Kelas3A/Dekorasi" unique_id=848691805]
+z_index = -5
+position = Vector2(790, 48)
+texture = ExtResource("44_desk")
+centered = false
+offset = Vector2(-32, -19)
+
+[node name="KursiMurid1" type="Sprite2D" parent="Ruangan/Kelas3A/Dekorasi" unique_id=308387945]
+z_index = -5
+position = Vector2(790, 46)
+texture = ExtResource("45_chair_fr")
+centered = false
+offset = Vector2(-7, -24)
+
+[node name="MejaRusak" type="Sprite2D" parent="Ruangan/Kelas3A/Dekorasi" unique_id=384484494]
+z_index = -5
+position = Vector2(860, 48)
+texture = ExtResource("46_desk_bro")
+centered = false
+offset = Vector2(-16, -19)
+
+[node name="RakBuku" type="Sprite2D" parent="Ruangan/Kelas3A/Dekorasi" unique_id=513398885]
+z_index = -5
+position = Vector2(990, 48)
+texture = ExtResource("47_bookshel")
+centered = false
+offset = Vector2(-16, -47)
+
+[node name="LampuGantung1" type="Sprite2D" parent="Ruangan/Kelas3A/Dekorasi" unique_id=274827923]
+z_index = -4
+position = Vector2(740, -40)
+texture = ExtResource("30_lamp_han")
+centered = false
+offset = Vector2(-6, -24)
+
+[node name="LampuGantung2" type="Sprite2D" parent="Ruangan/Kelas3A/Dekorasi" unique_id=933570750]
+z_index = -4
+position = Vector2(900, -40)
+texture = ExtResource("30_lamp_han")
+centered = false
+offset = Vector2(-6, -24)
+
+[node name="RetakDinding_Kelas3A_1" type="Sprite2D" parent="Ruangan/Kelas3A/Dekorasi" unique_id=357681913]
+z_index = -4
+position = Vector2(972, -55)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakDinding_Kelas3A_2" type="Sprite2D" parent="Ruangan/Kelas3A/Dekorasi" unique_id=596416542]
+z_index = -4
+position = Vector2(778, -62)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakDinding_Kelas3A_3" type="Sprite2D" parent="Ruangan/Kelas3A/Dekorasi" unique_id=101692619]
+z_index = -4
+position = Vector2(560, -69)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakDinding_Kelas3A_5" type="Sprite2D" parent="Ruangan/Kelas3A/Dekorasi" unique_id=823814180]
+z_index = -4
+position = Vector2(691, -68)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakLantai_Kelas3A_0" type="Sprite2D" parent="Ruangan/Kelas3A/Dekorasi" unique_id=399688280]
+z_index = -4
+position = Vector2(769.9, 28.2)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakLantai_Kelas3A_1" type="Sprite2D" parent="Ruangan/Kelas3A/Dekorasi" unique_id=961669870]
+z_index = -4
+position = Vector2(625.3, 33.5)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakLantai_Kelas3A_2" type="Sprite2D" parent="Ruangan/Kelas3A/Dekorasi" unique_id=240139007]
+z_index = -4
+position = Vector2(692.2, 31.2)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakLantai_Kelas3A_3" type="Sprite2D" parent="Ruangan/Kelas3A/Dekorasi" unique_id=694119082]
+z_index = -4
+position = Vector2(989.7, 35.7)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="Aula3" type="Node2D" parent="Ruangan" unique_id=785549678]
+
+[node name="Dinding" type="TextureRect" parent="Ruangan/Aula3" unique_id=142267982]
+z_index = -6
+offset_left = 1022.0
+offset_top = -64.0
+offset_right = 1253.0
+offset_bottom = 48.0
+mouse_filter = 2
+texture = ExtResource("48_wall_min")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Dekorasi" type="Node2D" parent="Ruangan/Aula3" unique_id=932137533]
+
+[node name="PapanPutih" type="Sprite2D" parent="Ruangan/Aula3/Dekorasi" unique_id=928178865]
+z_index = -5
+position = Vector2(1302, 48)
+texture = ExtResource("52_whiteboa")
+centered = false
+offset = Vector2(-18, -37)
+
+[node name="TempatTidur1" type="Sprite2D" parent="Ruangan/Aula3/Dekorasi" unique_id=252014476]
+z_index = -5
+position = Vector2(1060, 48)
+texture = ExtResource("50_bed_uks")
+centered = false
+offset = Vector2(-24, -20)
+
+[node name="TempatTidur2" type="Sprite2D" parent="Ruangan/Aula3/Dekorasi" unique_id=484397966]
+z_index = -5
+position = Vector2(1120, 48)
+texture = ExtResource("50_bed_uks")
+centered = false
+offset = Vector2(-24, -20)
+
+[node name="Jendela" type="Sprite2D" parent="Ruangan/Aula3/Dekorasi" unique_id=707210404]
+z_index = -5
+position = Vector2(1160, 24)
+texture = ExtResource("36_window")
+centered = false
+offset = Vector2(-24, -48)
+
+[node name="PetaDinding" type="Sprite2D" parent="Ruangan/Aula3/Dekorasi" unique_id=643334320]
+z_index = -5
+position = Vector2(1050, 0)
+texture = ExtResource("37_poster_m")
+centered = false
+offset = Vector2(-16, -32)
+
+[node name="LampuGantung" type="Sprite2D" parent="Ruangan/Aula3/Dekorasi" unique_id=602541071]
+z_index = -4
+position = Vector2(1140, -40)
+texture = ExtResource("30_lamp_han")
+centered = false
+offset = Vector2(-6, -24)
+
+[node name="RetakDinding_Aula3_2" type="Sprite2D" parent="Ruangan/Aula3/Dekorasi" unique_id=305641373]
+z_index = -4
+position = Vector2(1059, -64)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakLantai_Aula3_0" type="Sprite2D" parent="Ruangan/Aula3/Dekorasi" unique_id=929776411]
+z_index = -4
+position = Vector2(1048.7, 34.3)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakLantai_Aula3_1" type="Sprite2D" parent="Ruangan/Aula3/Dekorasi" unique_id=190320690]
+z_index = -4
+position = Vector2(1109.3, 31)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="Perpustakaan3" type="Node2D" parent="Ruangan" unique_id=236906366]
+
+[node name="Dinding" type="TextureRect" parent="Ruangan/Perpustakaan3" unique_id=419477558]
+z_index = -6
+offset_left = 1265.0
+offset_top = -64.0
+offset_right = 1710.0
+offset_bottom = 48.0
+mouse_filter = 2
+texture = ExtResource("39_wall_kel")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Dekorasi" type="Node2D" parent="Ruangan/Perpustakaan3" unique_id=880576930]
+
+[node name="RakBuku1" type="Sprite2D" parent="Ruangan/Perpustakaan3/Dekorasi" unique_id=907855993]
+z_index = -5
+position = Vector2(1370, 48)
+texture = ExtResource("47_bookshel")
+centered = false
+offset = Vector2(-16, -47)
+
+[node name="RakBuku2" type="Sprite2D" parent="Ruangan/Perpustakaan3/Dekorasi" unique_id=761441491]
+z_index = -5
+position = Vector2(1410, 48)
+texture = ExtResource("47_bookshel")
+centered = false
+offset = Vector2(-16, -47)
+
+[node name="MejaBaca" type="Sprite2D" parent="Ruangan/Perpustakaan3/Dekorasi" unique_id=698207843]
+z_index = -5
+position = Vector2(1450, 48)
+texture = ExtResource("44_desk")
+centered = false
+offset = Vector2(-32, -19)
+
+[node name="RakBuku3" type="Sprite2D" parent="Ruangan/Perpustakaan3/Dekorasi" unique_id=721027212]
+z_index = -5
+position = Vector2(1490, 48)
+texture = ExtResource("47_bookshel")
+centered = false
+offset = Vector2(-16, -47)
+
+[node name="RakRoboh" type="Sprite2D" parent="Ruangan/Perpustakaan3/Dekorasi" unique_id=314766367]
+z_index = -4
+position = Vector2(1560, 48)
+texture = ExtResource("53_bookshel")
+centered = false
+offset = Vector2(-23.5, -32)
+
+[node name="Jendela1" type="Sprite2D" parent="Ruangan/Perpustakaan3/Dekorasi" unique_id=399053132]
+z_index = -5
+position = Vector2(1449, 23)
+texture = ExtResource("36_window")
+centered = false
+offset = Vector2(-24, -48)
+
+[node name="Jendela2" type="Sprite2D" parent="Ruangan/Perpustakaan3/Dekorasi" unique_id=662275578]
+z_index = -5
+position = Vector2(1600, 24)
+texture = ExtResource("36_window")
+centered = false
+offset = Vector2(-24, -48)
+
+[node name="PetaDinding" type="Sprite2D" parent="Ruangan/Perpustakaan3/Dekorasi" unique_id=781388329]
+z_index = -5
+position = Vector2(1340, 0)
+texture = ExtResource("37_poster_m")
+centered = false
+offset = Vector2(-16, -32)
+
+[node name="RakBuku4" type="Sprite2D" parent="Ruangan/Perpustakaan3/Dekorasi" unique_id=593682602]
+z_index = -5
+position = Vector2(1680, 48)
+texture = ExtResource("47_bookshel")
+centered = false
+offset = Vector2(-16, -47)
+
+[node name="LampuGantung1" type="Sprite2D" parent="Ruangan/Perpustakaan3/Dekorasi" unique_id=920078246]
+z_index = -4
+position = Vector2(1380, -40)
+texture = ExtResource("30_lamp_han")
+centered = false
+offset = Vector2(-6, -24)
+
+[node name="LampuGantung2" type="Sprite2D" parent="Ruangan/Perpustakaan3/Dekorasi" unique_id=816304266]
+z_index = -4
+position = Vector2(1600, -40)
+texture = ExtResource("30_lamp_han")
+centered = false
+offset = Vector2(-6, -24)
+
+[node name="RetakDinding_Perpustakaan3_0" type="Sprite2D" parent="Ruangan/Perpustakaan3/Dekorasi" unique_id=374696868]
+z_index = -4
+position = Vector2(1276, -57)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakDinding_Perpustakaan3_1" type="Sprite2D" parent="Ruangan/Perpustakaan3/Dekorasi" unique_id=963343134]
+z_index = -4
+position = Vector2(1233, -65)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakDinding_Perpustakaan3_2" type="Sprite2D" parent="Ruangan/Perpustakaan3/Dekorasi" unique_id=110694620]
+z_index = -4
+position = Vector2(1553, -70)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakDinding_Perpustakaan3_3" type="Sprite2D" parent="Ruangan/Perpustakaan3/Dekorasi" unique_id=294726199]
+z_index = -4
+position = Vector2(1688, -68)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakDinding_Perpustakaan3_4" type="Sprite2D" parent="Ruangan/Perpustakaan3/Dekorasi" unique_id=417022339]
+z_index = -4
+position = Vector2(1301, -70)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakDinding_Perpustakaan3_5" type="Sprite2D" parent="Ruangan/Perpustakaan3/Dekorasi" unique_id=562232603]
+z_index = -4
+position = Vector2(1503, -60)
+texture = ExtResource("80_wall_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakLantai_Perpustakaan3_0" type="Sprite2D" parent="Ruangan/Perpustakaan3/Dekorasi" unique_id=473501786]
+z_index = -4
+position = Vector2(1455.9, 30)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakLantai_Perpustakaan3_1" type="Sprite2D" parent="Ruangan/Perpustakaan3/Dekorasi" unique_id=675933074]
+z_index = -4
+position = Vector2(1608.9, 27.9)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakLantai_Perpustakaan3_2" type="Sprite2D" parent="Ruangan/Perpustakaan3/Dekorasi" unique_id=172848418]
+z_index = -4
+position = Vector2(1424.3, 31.6)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-8, -8)
+
+[node name="RetakLantai_Perpustakaan3_3" type="Sprite2D" parent="Ruangan/Perpustakaan3/Dekorasi" unique_id=479196558]
+z_index = -4
+position = Vector2(1538.9, 28)
+texture = ExtResource("81_ground_crack")
+centered = false
+offset = Vector2(-8, -8)
+
 [node name="Barang" type="Node2D" parent="." unique_id=815207856]
 
 [node name="PapanKayu" parent="Barang" unique_id=603351997 instance=ExtResource("3_pickup_l")]
-position = Vector2(179, 287)
+position = Vector2(460, 32)
 
 [node name="Linggis" parent="Barang" unique_id=80216357 instance=ExtResource("39_aq8m8")]
-position = Vector2(128, 286)
+position = Vector2(302, 285)
 
 [node name="Dongkrak" parent="Barang" unique_id=1731382707 instance=ExtResource("40_ql2cu")]
-position = Vector2(422, 156)
+position = Vector2(1485, 156)
 
 [node name="Tangga" type="Node2D" parent="." unique_id=2094225586]
 
 [node name="TanggaKeLantai2" parent="Tangga" unique_id=110590520 instance=ExtResource("57_ladder")]
 position = Vector2(330, 300)
+height = 126.0
+top_offset = 126.0
+
+[node name="TanggaKeLantai3" parent="Tangga" unique_id=441238209 instance=ExtResource("57_ladder")]
+position = Vector2(1180, 174)
 height = 126.0
 top_offset = 126.0
 
@@ -1000,6 +2577,9 @@ position = Vector2(840, 300)
 
 [node name="Reruntuhan_UKS" parent="Rintangan" unique_id=1372889540 instance=ExtResource("72_hchairs")]
 position = Vector2(1090, 300)
+
+[node name="Reruntuhan_Kantin" parent="Rintangan" unique_id=1430790185 instance=ExtResource("72_hchairs")]
+position = Vector2(1380, 300)
 
 [node name="Reruntuhan_Lorong2" parent="Rintangan" unique_id=869105417 instance=ExtResource("73_hlocker")]
 position = Vector2(380, 174)
@@ -1020,22 +2600,58 @@ position = Vector2(566, 174)
 position = Vector2(540, 300)
 
 [node name="BalokDito" parent="Rintangan" unique_id=2114363950 instance=ExtResource("61_obstacle")]
-position = Vector2(690, 300)
+position = Vector2(800, 174)
 
 [node name="BetonBuSari" parent="Rintangan" unique_id=1359361604 instance=ExtResource("60_obstacle")]
-position = Vector2(940, 300)
+position = Vector2(1510, 300)
+
+[node name="Reruntuhan_Kelas2" parent="Rintangan" unique_id=453451083 instance=ExtResource("71_hdesk")]
+position = Vector2(860, 174)
+
+[node name="Reruntuhan_Kelas2b" parent="Rintangan" unique_id=157876609 instance=ExtResource("72_hchairs")]
+position = Vector2(960, 174)
+
+[node name="Reruntuhan_Lab" parent="Rintangan" unique_id=386594944 instance=ExtResource("70_hchunk")]
+position = Vector2(1040, 174)
+
+[node name="Reruntuhan_Lab2" parent="Rintangan" unique_id=171281304 instance=ExtResource("73_hlocker")]
+position = Vector2(1235, 174)
+
+[node name="Reruntuhan_Aula2" parent="Rintangan" unique_id=371556068 instance=ExtResource("72_hchairs")]
+position = Vector2(1380, 174)
+
+[node name="Reruntuhan_Aula2b" parent="Rintangan" unique_id=229190509 instance=ExtResource("71_hdesk")]
+position = Vector2(1560, 174)
+
+[node name="Reruntuhan_RuangGuru3" parent="Rintangan" unique_id=771781760 instance=ExtResource("71_hdesk")]
+position = Vector2(420, 48)
+
+[node name="Reruntuhan_Kelas3" parent="Rintangan" unique_id=273892056 instance=ExtResource("73_hlocker")]
+position = Vector2(700, 48)
+
+[node name="Reruntuhan_Kelas3b" parent="Rintangan" unique_id=356996231 instance=ExtResource("70_hchunk")]
+position = Vector2(900, 48)
+
+[node name="Reruntuhan_Aula3" parent="Rintangan" unique_id=337254674 instance=ExtResource("74_hshelf")]
+position = Vector2(1080, 48)
+
+[node name="Reruntuhan_Perpus3" parent="Rintangan" unique_id=320753159 instance=ExtResource("74_hshelf")]
+position = Vector2(1450, 48)
+
+[node name="Reruntuhan_Perpus3b" parent="Rintangan" unique_id=593808672 instance=ExtResource("72_hchairs")]
+position = Vector2(1650, 48)
 
 [node name="SarNPC" type="Node2D" parent="." unique_id=1289839208]
 
 [node name="SAR_Medis" parent="SarNPC" unique_id=1230813820 instance=ExtResource("75_npc")]
-position = Vector2(-18.999996, 305.00003)
+position = Vector2(139.00002, 305.00003)
 scale = Vector2(1.25, 1.25)
 npc_name = "Dokter Lina"
 role = "Medic"
 lines = Array[String](["Korban yang terjepit jangan ditarik paksa!", "Singkirkan dulu beban yang menimpanya."])
 
 [node name="SAR_Anggota" parent="SarNPC" unique_id=1642461909 instance=ExtResource("75_npc")]
-position = Vector2(231.00006, 305.00003)
+position = Vector2(230.0001, 306)
 scale = Vector2(1.25, 1.25)
 npc_name = "Anggota Rian"
 face_left = true
@@ -1044,16 +2660,16 @@ lines = Array[String](["Lantai atas rawan retak, melangkahlah hati-hati.", "Lomp
 [node name="Korban" type="Node2D" parent="." unique_id=727545850]
 
 [node name="Rani" parent="Korban" unique_id=1785610922 instance=ExtResource("2_victim_l")]
-position = Vector2(800, 300)
+position = Vector2(800, 48)
 victim_name = "Rani"
 
 [node name="Sinta" parent="Korban" unique_id=1190903754 instance=ExtResource("2_victim_l")]
-position = Vector2(665, 174)
+position = Vector2(1600, 48)
 sheet_row = 2
 victim_name = "Sinta"
 
 [node name="BuSari" parent="Korban" unique_id=692188601 instance=ExtResource("2_victim_l")]
-position = Vector2(940, 300)
+position = Vector2(1510, 300)
 trapped = true
 sheet_row = 3
 victim_name = "Bu Sari"
@@ -1064,12 +2680,13 @@ sheet_row = 6
 victim_name = "Ayu"
 
 [node name="Dito" parent="Korban" unique_id=1942971233 instance=ExtResource("2_victim_l")]
-position = Vector2(690, 300)
+position = Vector2(800, 174)
 trapped = true
 sheet_row = 4
 victim_name = "Dito"
 
 [node name="Catatan" type="Node2D" parent="." unique_id=1627391574]
+visible = false
 
 [node name="Posko" type="Label" parent="Catatan" unique_id=892520549]
 z_index = 3
@@ -1205,6 +2822,30 @@ position = Vector2(745, 300)
 
 [node name="UKS" type="Marker2D" parent="TitikPulih" unique_id=393938048]
 position = Vector2(1040, 300)
+
+[node name="Kantin" type="Marker2D" parent="TitikPulih" unique_id=667818942]
+position = Vector2(1450, 300)
+
+[node name="Kelas2" type="Marker2D" parent="TitikPulih" unique_id=212496909]
+position = Vector2(760, 174)
+
+[node name="Lab2" type="Marker2D" parent="TitikPulih" unique_id=316801073]
+position = Vector2(1085, 174)
+
+[node name="Aula2" type="Marker2D" parent="TitikPulih" unique_id=839937603]
+position = Vector2(1320, 174)
+
+[node name="RuangGuru3" type="Marker2D" parent="TitikPulih" unique_id=554374771]
+position = Vector2(300, 48)
+
+[node name="Kelas3" type="Marker2D" parent="TitikPulih" unique_id=173422554]
+position = Vector2(620, 48)
+
+[node name="Aula3" type="Marker2D" parent="TitikPulih" unique_id=805826986]
+position = Vector2(1150, 48)
+
+[node name="Perpus3" type="Marker2D" parent="TitikPulih" unique_id=511996097]
+position = Vector2(1400, 48)
 
 [node name="ZonaKeluar" parent="." unique_id=1327838425 instance=ExtResource("65_exit_zon")]
 position = Vector2(-4, 200)

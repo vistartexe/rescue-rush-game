@@ -276,7 +276,7 @@ offset_top = 12.0
 offset_right = 800.0
 offset_bottom = 35.0
 theme_override_font_sizes/font_size = 18
-text = "Waktu: 4:00"
+text = "Waktu: 0:00"
 
 [node name="ResultPanel" type="Node2D" parent="HUD" unique_id=1563120953]
 visible = false

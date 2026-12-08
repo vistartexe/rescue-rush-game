@@ -2,9 +2,10 @@ extends Node2D
 # Skrip level. Tambahkan Player, HUD, korban, pintu, dll sebagai node di editor.
 
 const SAVE_PATH := "user://rescue_rush.cfg"
-# Batas waktu bintang (detik): 3 bintang <= PAR_3, 2 bintang <= PAR_2, selain itu 1 bintang.
-const PAR_3 := 150.0
-const PAR_2 := 240.0
+# Batas waktu bintang (detik): 3 bintang <= PAR_3, 2 bintang <= PAR_2,
+# dan 1 bintang setelah semua korban selamat.
+const PAR_3 := 240.0   # 4:00  (3 bintang = lebih cepat, lebih sulit)
+const PAR_2 := 300.0   # 5:00  (2 bintang = lebih longgar)
 
 const Sfx = preload("res://scripts/shared/sfx.gd")
 # Suara tangisan korban per jenis (nama korban -> berkas @victim_help_cry_<jenis>)

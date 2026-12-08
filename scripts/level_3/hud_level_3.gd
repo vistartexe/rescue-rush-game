@@ -53,7 +53,7 @@ func _ready() -> void:
 
 	set_health(3, 3)
 	set_progress(0, 1)
-	set_time("4:00", false)
+	set_time("0:00", false)
 	set_carry(0, 1)
 
 

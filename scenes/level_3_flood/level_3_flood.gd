@@ -2,8 +2,11 @@ extends Node2D
 ## Pengatur Level 3 (Bendungan Jebol dan Banjir).
 ## Alur: cutscene intro -> game -> laporan hasil (Restart / Lanjutkan) -> edukasi -> menu.
 
-@export var time_limit: float = 240.0    # batas waktu misi (detik). Habis = misi berakhir
-@export var star_time: float = 120.0      # semua selamat sebelum detik ini = bintang "Cepat"
+const SAVE_PATH := "user://rescue_rush.cfg"
+
+@export var time_limit: float = 300.0    # batas waktu misi (detik). Habis = misi berakhir
+@export var star_time: float = 300.0      # 3 bintang: semua selamat <= 5:00
+@export var star_time_2: float = 360.0    # 2 bintang: semua selamat <= 6:00
 @export var star_on_texture: Texture2D   # gambar bintang menyala (star_rating_00)
 @export var star_off_texture: Texture2D  # gambar bintang mati (star_rating_01)
 @export_file("*.tscn") var edukasi_scene: String = "res://scenes/level_3_flood/edukasi_level_3.tscn"
@@ -59,7 +62,7 @@ func _ready() -> void:
 	boat.destroyed.connect(_on_boat_destroyed)
 	_refresh_status()
 	_update_timer_label()
-	_show_message("A/D gerak, W/S pindah antar 3 jalur, E tolong korban. Waktu terbatas!", 7.0)
+	_show_message("A/D gerak, W/S pindah antar 3 jalur, E tolong korban. Waktu terus berjalan, cepatlah!", 7.0)
 
 # Mengatur posisi, ukuran, font, dan warna isi panel hasil.
 # Mengatur posisi, ukuran, font, dan warna isi panel hasil.
@@ -241,11 +244,15 @@ func _enable_report_buttons() -> void:
 
 # Menghitung bintang dan mengisi panel laporan hasil.
 func _fill_report(destroyed: bool, saved: int, total: int, time_used: float) -> void:
-	var all_saved: bool = saved >= total
-	var star_done: bool = (not destroyed) and saved >= 1
-	var star_all: bool = (not destroyed) and all_saved
-	var star_fast: bool = star_all and time_used <= star_time
-	var earned: Array = [star_done, star_all, star_fast]
+	var all_saved: bool = (not destroyed) and saved >= total
+	var star_2: bool = all_saved and time_used <= star_time_2
+	var star_3: bool = all_saved and time_used <= star_time
+	var earned: Array = [all_saved, star_2, star_3]
+	var count: int = 0
+	for ok in earned:
+		if ok:
+			count += 1
+	_save_result(count, time_used)
 
 	for i in range(stars.size()):
 		if star_on_texture != null and star_off_texture != null:
@@ -260,11 +267,11 @@ func _fill_report(destroyed: bool, saved: int, total: int, time_used: float) -> 
 	else:
 		title_label.text = "MISI GAGAL"
 
-	detail_label.text = "1. Misi selesai: %s\n2. Semua selamat (%d/%d): %s\n3. Cepat (maks %d dtk): %s\nWaktumu: %d dtk" % [
-		_yes_no(star_done),
-		saved, total, _yes_no(star_all),
-		int(star_time), _yes_no(star_fast),
-		int(time_used),
+	detail_label.text = "1. Semua selamat (%d/%d): %s\n2. Semua selamat dalam %s: %s\n3. Semua selamat dalam %s: %s\nWaktumu: %s" % [
+		saved, total, _yes_no(all_saved),
+		_fmt(star_time_2), _yes_no(star_2),
+		_fmt(star_time), _yes_no(star_3),
+		_fmt(time_used),
 	]
 
 	_restart_button.disabled = true
@@ -272,20 +279,41 @@ func _fill_report(destroyed: bool, saved: int, total: int, time_used: float) -> 
 	result_panel.visible = true
 
 
+# Simpan bintang terbaik Level 3 supaya muncul di halaman pilih misi.
+func _save_result(n: int, time_used: float) -> void:
+	var cfg := ConfigFile.new()
+	cfg.load(SAVE_PATH)
+	var best: int = int(cfg.get_value("level3", "stars", 0))
+	var best_t: float = float(cfg.get_value("level3", "best_time", 99999.0))
+	if n > best:
+		cfg.set_value("level3", "stars", n)
+	if n > 0 and time_used < best_t:
+		cfg.set_value("level3", "best_time", time_used)
+	cfg.set_value("level3", "last_stars", n)
+	cfg.set_value("level3", "last_time", time_used)
+	cfg.save(SAVE_PATH)
+
+
 func _yes_no(value: bool) -> String:
 	return "YA" if value else "BELUM"
 
 
+func _fmt(t: float) -> String:
+	return "%d:%02d" % [int(t / 60.0), int(t) % 60]
+
+
 func _update_timer_label() -> void:
-	var t: int = maxi(ceili(time_limit - elapsed), 0)
-	var minutes: int = floori(t / 60.0)
-	var seconds: int = t % 60
+	# Timer menghitung naik dari 0:00 sesuai lama waktu bermain.
+	var shown: int = int(elapsed)
+	var minutes: int = floori(shown / 60.0)
+	var seconds: int = shown % 60
+	var remaining: float = time_limit - elapsed
 	timer_label.text = "Waktu: %d:%02d" % [minutes, seconds]
 	timer_label.visible = hud_visual == null   # label lama disembunyikan kalau HUD baru ada
-	if t <= 30:
+	if remaining <= 30.0:
 		timer_label.add_theme_color_override("font_color", Color(1.0, 0.35, 0.35))
 	if hud_visual != null:
-		hud_visual.set_time("%d:%02d" % [minutes, seconds], t <= 30)
+		hud_visual.set_time("%d:%02d" % [minutes, seconds], remaining <= 30.0)
 
 
 func _refresh_status() -> void:

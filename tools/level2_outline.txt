@@ -1,0 +1,222 @@
+﻿Level2 [Node2D] 
+Latar [Node2D] 
+Latar/Langit [ColorRect] off=-500.0,-300.0,1800.0,420.0
+Latar/Debu [ColorRect] off=-500.0,-300.0,1800.0,420.0
+Latar/GedungLatar [Node2D] 
+Latar/GedungLatar/Tembok1 [Sprite2D] pos=-128,300
+Latar/GedungLatar/Tembok2 [Sprite2D] pos=-64,300
+Latar/GedungLatar/Tembok3 [Sprite2D] pos=0,300
+Latar/GedungLatar/Tembok4 [Sprite2D] pos=64,300
+Latar/Posko [Node2D] 
+Latar/Posko/Tenda [Sprite2D] pos=-110,300
+Latar/Posko/Bendera [Sprite2D] pos=-44,300
+Latar/Posko/PapanEvakuasi [Sprite2D] pos=26,300
+Latar/Posko/Tandu [Sprite2D] pos=-20,300
+Struktur [Node2D] 
+Struktur/Fondasi [ColorRect] off=-700.0,300.0,1800.0,500.0
+Struktur/BatasKiri [StaticBody2D] pos=-170,-200
+Struktur/BatasKiri/CollisionShape2D [CollisionShape2D] shape=Rect_11_10x600 pos=5,300
+Struktur/Halaman [StaticBody2D] pos=-160,300
+Struktur/Halaman/CollisionShape2D [CollisionShape2D] shape=Rect_12_220x32 pos=110,16
+Struktur/Halaman/Tekstur [TextureRect] off=,,220.0,32.0
+Struktur/TanahKiri [TextureRect] off=-700.0,300.0,-160.0,332.0
+Struktur/TanahKanan [TextureRect] off=1722.0,300.0,1800.0,332.0
+Struktur/PelatLantai2 [Node2D] 
+Struktur/PelatLantai2/KiriTangga [StaticBody2D] pos=60,174
+Struktur/PelatLantai2/KiriTangga/CollisionShape2D [CollisionShape2D] shape=Rect_14_256x14 pos=128,7
+Struktur/PelatLantai2/KiriTangga/Tekstur [TextureRect] off=,,256.0,14.0
+Struktur/PelatLantai2/KananTangga [StaticBody2D] pos=344,174
+Struktur/PelatLantai2/KananTangga/CollisionShape2D [CollisionShape2D] shape=Rect_16_1366x14 pos=683,7
+Struktur/PelatLantai2/KananTangga/Tekstur [TextureRect] off=,,1366.0,14.0
+Struktur/DindingLuar [Node2D] 
+Struktur/DindingLuar/AmbangDepan [StaticBody2D] pos=60,188
+Struktur/DindingLuar/AmbangDepan/CollisionShape2D [CollisionShape2D] shape=Rect_17_12x64 pos=6,32
+Struktur/DindingLuar/AmbangDepan/Tekstur [TextureRect] off=,,12.0,64.0
+Struktur/DindingLuar/DindingKanan [StaticBody2D] pos=1710,188
+Struktur/DindingLuar/DindingKanan/CollisionShape2D [CollisionShape2D] shape=Rect_19_12x112 pos=6,56
+Struktur/DindingLuar/DindingKanan/Tekstur [TextureRect] off=,,12.0,112.0
+Struktur/LantaiAtas [Node2D] 
+Struktur/LantaiAtas/DindingKiri [StaticBody2D] pos=240,62
+Struktur/LantaiAtas/DindingKiri/CollisionShape2D [CollisionShape2D] shape=Rect_19_12x112 pos=6,56
+Struktur/LantaiAtas/DindingKiri/Tekstur [TextureRect] off=,,12.0,112.0
+Struktur/LantaiAtas/DindingKanan [StaticBody2D] pos=708,62
+Struktur/LantaiAtas/DindingKanan/CollisionShape2D [CollisionShape2D] shape=Rect_19_12x112 pos=6,56
+Struktur/LantaiAtas/DindingKanan/Tekstur [TextureRect] off=,,12.0,112.0
+Struktur/LantaiAtas/Atap [StaticBody2D] pos=240,48
+Struktur/LantaiAtas/Atap/CollisionShape2D [CollisionShape2D] shape=Rect_20_480x14 pos=240,7
+Struktur/LantaiAtas/Atap/Tekstur [TextureRect] off=,,480.0,14.0
+Struktur/LantaiAtas/PartisiD2 [StaticBody2D] pos=560,62
+Struktur/LantaiAtas/PartisiD2/CollisionShape2D [CollisionShape2D] shape=Rect_17_12x64 pos=6,32
+Struktur/LantaiAtas/PartisiD2/Tekstur [TextureRect] off=,,12.0,64.0
+Struktur/Partisi [Node2D] 
+Struktur/Partisi/LobiLorong [StaticBody2D] pos=250,188
+Struktur/Partisi/LobiLorong/CollisionShape2D [CollisionShape2D] shape=Rect_17_12x64 pos=6,32
+Struktur/Partisi/LobiLorong/Tekstur [TextureRect] off=,,12.0,64.0
+Struktur/Partisi/LorongKelas_D1 [StaticBody2D] pos=714,188
+Struktur/Partisi/LorongKelas_D1/CollisionShape2D [CollisionShape2D] shape=Rect_17_12x64 pos=6,32
+Struktur/Partisi/LorongKelas_D1/Tekstur [TextureRect] off=,,12.0,64.0
+Struktur/Partisi/KelasUKS [StaticBody2D] pos=1010,188
+Struktur/Partisi/KelasUKS/CollisionShape2D [CollisionShape2D] shape=Rect_17_12x64 pos=6,32
+Struktur/Partisi/KelasUKS/Tekstur [TextureRect] off=,,12.0,64.0
+Ruangan [Node2D] 
+Ruangan/Lobi [Node2D] 
+Ruangan/Lobi/Dinding [TextureRect] off=72.0,188.0,250.0,300.0
+Ruangan/Lobi/Lantai [Node2D] 
+Ruangan/Lobi/Lantai/Segmen_60 [StaticBody2D] pos=60,300
+Ruangan/Lobi/Lantai/Segmen_60/CollisionShape2D [CollisionShape2D] shape=Rect_22_190x24 pos=95,12
+Ruangan/Lobi/Lantai/Segmen_60/Tekstur [TextureRect] off=,,190.0,24.0
+Ruangan/Lobi/Dekorasi [Node2D] 
+Ruangan/Lobi/Dekorasi/MesinMinuman [Sprite2D] pos=100,300
+Ruangan/Lobi/Dekorasi/LokerOranye [Sprite2D] pos=138,300
+Ruangan/Lobi/Dekorasi/LokerKuning [Sprite2D] pos=154,300
+Ruangan/Lobi/Dekorasi/PemadamApi [Sprite2D] pos=186,268
+Ruangan/Lobi/Dekorasi/TandaKeluar [Sprite2D] pos=120,214
+Ruangan/Lobi/Dekorasi/Tiang [Sprite2D] pos=224,300
+Ruangan/Lobi/Dekorasi/LampuGantung [Sprite2D] pos=150,212
+Ruangan/Lorong1 [Node2D] 
+Ruangan/Lorong1/Dinding [TextureRect] off=262.0,188.0,714.0,300.0
+Ruangan/Lorong1/Lantai [Node2D] 
+Ruangan/Lorong1/Lantai/Segmen_250 [StaticBody2D] pos=250,300
+Ruangan/Lorong1/Lantai/Segmen_250/CollisionShape2D [CollisionShape2D] shape=Rect_31_150x24 pos=75,12
+Ruangan/Lorong1/Lantai/Segmen_250/Tekstur [TextureRect] off=,,150.0,24.0
+Ruangan/Lorong1/Lantai/Segmen_440 [StaticBody2D] pos=440,300
+Ruangan/Lorong1/Lantai/Segmen_440/CollisionShape2D [CollisionShape2D] shape=Rect_32_100x24 pos=50,12
+Ruangan/Lorong1/Lantai/Segmen_440/Tekstur [TextureRect] off=,,100.0,24.0
+Ruangan/Lorong1/Lantai/Segmen_660 [StaticBody2D] pos=660,300
+Ruangan/Lorong1/Lantai/Segmen_660/CollisionShape2D [CollisionShape2D] shape=Rect_33_66x24 pos=33,12
+Ruangan/Lorong1/Lantai/Segmen_660/Tekstur [TextureRect] off=,,66.0,24.0
+Ruangan/Lorong1/Dekorasi [Node2D] 
+Ruangan/Lorong1/Dekorasi/LokerAbu1 [Sprite2D] pos=276,300
+Ruangan/Lorong1/Dekorasi/LokerAbu2 [Sprite2D] pos=292,300
+Ruangan/Lorong1/Dekorasi/MesinMinumanBiru [Sprite2D] pos=372,300
+Ruangan/Lorong1/Dekorasi/Jendela1 [Sprite2D] pos=480,276
+Ruangan/Lorong1/Dekorasi/Jendela2 [Sprite2D] pos=600,276
+Ruangan/Lorong1/Dekorasi/PemadamApi [Sprite2D] pos=520,268
+Ruangan/Lorong1/Dekorasi/PetaDinding [Sprite2D] pos=440,252
+Ruangan/Lorong1/Dekorasi/LokerAbuEmpat [Sprite2D] pos=690,300
+Ruangan/Lorong1/Dekorasi/LampuGantung1 [Sprite2D] pos=300,212
+Ruangan/Lorong1/Dekorasi/LampuGantung2 [Sprite2D] pos=420,212
+Ruangan/Lorong1/Dekorasi/LampuGantung3 [Sprite2D] pos=560,212
+Ruangan/Lorong1/Dekorasi/LampuGantung4 [Sprite2D] pos=650,212
+Ruangan/Kelas1A [Node2D] 
+Ruangan/Kelas1A/Dinding [TextureRect] off=726.0,188.0,1010.0,300.0
+Ruangan/Kelas1A/Lantai [Node2D] 
+Ruangan/Kelas1A/Lantai/Segmen_726 [StaticBody2D] pos=726,300
+Ruangan/Kelas1A/Lantai/Segmen_726/CollisionShape2D [CollisionShape2D] shape=Rect_40_284x24 pos=142,12
+Ruangan/Kelas1A/Lantai/Segmen_726/Tekstur [TextureRect] off=,,284.0,24.0
+Ruangan/Kelas1A/Dekorasi [Node2D] 
+Ruangan/Kelas1A/Dekorasi/PapanTulis [Sprite2D] pos=790,268
+Ruangan/Kelas1A/Dekorasi/MejaGuru [Sprite2D] pos=850,300
+Ruangan/Kelas1A/Dekorasi/Jendela1 [Sprite2D] pos=890,276
+Ruangan/Kelas1A/Dekorasi/Jendela2 [Sprite2D] pos=960,276
+Ruangan/Kelas1A/Dekorasi/MejaMurid1 [Sprite2D] pos=770,300
+Ruangan/Kelas1A/Dekorasi/KursiMurid1 [Sprite2D] pos=770,298
+Ruangan/Kelas1A/Dekorasi/MejaRusak [Sprite2D] pos=900,300
+Ruangan/Kelas1A/Dekorasi/RakBuku [Sprite2D] pos=995,300
+Ruangan/Kelas1A/Dekorasi/LampuGantung [Sprite2D] pos=860,212
+Ruangan/UKS [Node2D] 
+Ruangan/UKS/Dinding [TextureRect] off=1022.0,188.0,1253.0,300.0
+Ruangan/UKS/Lantai [Node2D] 
+Ruangan/UKS/Lantai/Segmen_1010 [StaticBody2D] pos=1010,300
+Ruangan/UKS/Lantai/Segmen_1010/CollisionShape2D [CollisionShape2D] shape=Rect_49_238x24 pos=119,12
+Ruangan/UKS/Lantai/Segmen_1010/Tekstur [TextureRect] off=,,255.0,24.0
+Ruangan/UKS/Dekorasi [Node2D] 
+Ruangan/UKS/Dekorasi/TempatTidur1 [Sprite2D] pos=1068,300
+Ruangan/UKS/Dekorasi/TempatTidur2 [Sprite2D] pos=1122,300
+Ruangan/UKS/Dekorasi/LemariP3K [Sprite2D] pos=1215,300
+Ruangan/UKS/Dekorasi/Jendela [Sprite2D] pos=1100,276
+Ruangan/UKS/Dekorasi/PapanPutih [Sprite2D] pos=1172,270
+Ruangan/UKS/Dekorasi/PetaDinding [Sprite2D] pos=1048,252
+Ruangan/UKS/Dekorasi/LampuGantung [Sprite2D] pos=1150,212
+Ruangan/Kantin [Node2D] 
+Ruangan/Kantin/Dinding [TextureRect] off=1253.0,188.0,1710.0,300.0
+Ruangan/Kantin/Lantai [Node2D] 
+Ruangan/Kantin/Lantai/Segmen_1248 [StaticBody2D] pos=1248,300
+Ruangan/Kantin/Lantai/Segmen_1248/CollisionShape2D [CollisionShape2D] shape=Rect_200_462x24 pos=231,12
+Ruangan/Kantin/Lantai/Segmen_1248/Tekstur [TextureRect] off=,,462.0,24.0
+Ruangan/Kantin/Dekorasi [Node2D] 
+Ruangan/Kantin/Dekorasi/MesinMinumanMerah [Sprite2D] pos=1290,300
+Ruangan/Kantin/Dekorasi/MesinMinumanBiru [Sprite2D] pos=1322,300
+Ruangan/Kantin/Dekorasi/MejaKantin1 [Sprite2D] pos=1440,300
+Ruangan/Kantin/Dekorasi/KursiKantin1 [Sprite2D] pos=1440,298
+Ruangan/Kantin/Dekorasi/MejaKantin2 [Sprite2D] pos=1580,300
+Ruangan/Kantin/Dekorasi/KursiKantin2 [Sprite2D] pos=1580,298
+Ruangan/Kantin/Dekorasi/MejaRusak [Sprite2D] pos=1660,300
+Ruangan/Kantin/Dekorasi/Jendela1 [Sprite2D] pos=1480,276
+Ruangan/Kantin/Dekorasi/Jendela2 [Sprite2D] pos=1620,276
+Ruangan/Kantin/Dekorasi/PetaDinding [Sprite2D] pos=1370,252
+Ruangan/Kantin/Dekorasi/PemadamApi [Sprite2D] pos=1700,268
+Ruangan/Kantin/Dekorasi/LampuGantung1 [Sprite2D] pos=1370,212
+Ruangan/Kantin/Dekorasi/LampuGantung2 [Sprite2D] pos=1600,212
+Ruangan/Lorong2 [Node2D] 
+Ruangan/Lorong2/Dinding [TextureRect] off=252.0,62.0,560.0,174.0
+Ruangan/Lorong2/Lantai [Node2D] 
+Ruangan/Lorong2/Dekorasi [Node2D] 
+Ruangan/Lorong2/Dekorasi/LokerAbu1 [Sprite2D] pos=276,174
+Ruangan/Lorong2/Dekorasi/LokerAbu2 [Sprite2D] pos=292,174
+Ruangan/Lorong2/Dekorasi/Jendela1 [Sprite2D] pos=400,150
+Ruangan/Lorong2/Dekorasi/Jendela2 [Sprite2D] pos=500,150
+Ruangan/Lorong2/Dekorasi/MejaRusak [Sprite2D] pos=360,174
+Ruangan/Lorong2/Dekorasi/TandaKeluar [Sprite2D] pos=440,96
+Ruangan/Lorong2/Dekorasi/LampuGantung1 [Sprite2D] pos=340,86
+Ruangan/Lorong2/Dekorasi/LampuGantung2 [Sprite2D] pos=440,86
+Ruangan/Lorong2/Dekorasi/LampuGantung3 [Sprite2D] pos=530,86
+Ruangan/Perpustakaan [Node2D] 
+Ruangan/Perpustakaan/Dinding [TextureRect] off=572.0,62.0,708.0,174.0
+Ruangan/Perpustakaan/Lantai [Node2D] 
+Ruangan/Perpustakaan/Dekorasi [Node2D] 
+Ruangan/Perpustakaan/Dekorasi/RakBuku1 [Sprite2D] pos=592,174
+Ruangan/Perpustakaan/Dekorasi/RakBuku2 [Sprite2D] pos=628,174
+Ruangan/Perpustakaan/Dekorasi/RakRoboh [Sprite2D] pos=664,174
+Ruangan/Perpustakaan/Dekorasi/Jendela [Sprite2D] pos=690,150
+Ruangan/Perpustakaan/Dekorasi/MejaBaca [Sprite2D] pos=640,174
+Ruangan/Perpustakaan/Dekorasi/LampuGantung [Sprite2D] pos=640,86
+Barang [Node2D] 
+Barang/PapanKayu [None] inst=3_pickup_l pos=284,160
+Barang/Linggis [None] inst=39_aq8m8 pos=201,284
+Barang/Dongkrak [None] inst=40_ql2cu pos=686,158
+Tangga [Node2D] 
+Tangga/TanggaKeLantai2 [None] inst=57_ladder pos=330,300
+Rintangan [Node2D] 
+Rintangan/Reruntuhan_Lorong1 [None] inst=70_hchunk pos=377,300
+Rintangan/Reruntuhan_Kelas [None] inst=71_hdesk pos=840,300
+Rintangan/Reruntuhan_UKS [None] inst=72_hchairs pos=1090,300
+Rintangan/Reruntuhan_Kantin [None] inst=72_hchairs pos=1380,300
+Rintangan/Reruntuhan_Lorong2 [None] inst=73_hlocker pos=380,174
+Rintangan/Reruntuhan_Perpus [None] inst=74_hshelf pos=612,174
+Rintangan/BetonLorong [None] inst=58_obstacle pos=490,300
+Rintangan/PintuD1 [None] inst=59_obstacle pos=720,300
+Rintangan/PintuD2 [None] inst=59_obstacle pos=566,174
+Rintangan/Jembatan [None] inst=62_bridge pos=540,300
+Rintangan/BalokDito [None] inst=61_obstacle pos=690,300
+Rintangan/BetonBuSari [None] inst=60_obstacle pos=1510,300
+SarNPC [Node2D] 
+SarNPC/SAR_Medis [None] inst=75_npc pos=-18.999996,305.00003
+SarNPC/SAR_Anggota [None] inst=75_npc pos=163.00006,305.00003
+Korban [Node2D] 
+Korban/Rani [None] inst=2_victim_l pos=900,300
+Korban/Sinta [None] inst=2_victim_l pos=665,174
+Korban/BuSari [None] inst=2_victim_l pos=1510,300
+Korban/Ayu [None] inst=2_victim_l pos=1160,300
+Korban/Dito [None] inst=2_victim_l pos=690,300
+Catatan [Node2D] 
+Catatan/Posko [Label] off=-160.0,222.0,-60.0,242.0
+Catatan/Masuk [Label] off=81.0,223.0,201.0,243.0
+Catatan/Alat [Label] off=106.0,236.0,236.0,256.0
+Catatan/Tangga [Label] off=269.0,221.0,316.0,248.0
+Catatan/Retakan [Label] off=355.0,221.0,487.0,248.0
+Catatan/Jurang [Label] off=532.0,226.0,662.0,246.0
+Catatan/Dongkrak [Label] off=357.0,102.0,487.0,129.0
+Catatan/Pintu [Label] off=483.0,102.0,593.0,129.0
+TitikPulih [Node2D] 
+TitikPulih/Posko [Marker2D] pos=40,300
+TitikPulih/Lobi [Marker2D] pos=120,300
+TitikPulih/Lorong1 [Marker2D] pos=280,300
+TitikPulih/Lorong2 [Marker2D] pos=300,174
+TitikPulih/SeberangJurang [Marker2D] pos=670,300
+TitikPulih/Kelas1A [Marker2D] pos=745,300
+TitikPulih/UKS [Marker2D] pos=1040,300
+TitikPulih/Kantin [Marker2D] pos=1450,300
+ZonaKeluar [None] inst=65_exit_zon pos=-4,200
+Pemain [None] inst=66_player_s pos=40,300
+HUD [None] inst=67_hud
